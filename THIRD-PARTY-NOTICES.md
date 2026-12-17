@@ -32,6 +32,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+## T3 Code
+
+The [T3 Code logo](https://github.com/pingdotgg/t3code/blob/4b9c478906b610f49924c54b6fb1c61f0e2bad36/assets/prod/logo.svg)
+in `assets/media/t3-code.svg`. Copyright (c) 2026 T3 Tools Inc. Licensed under the MIT License reproduced above.
+
 ## The modules' story canvas
 
 `assets/js/story-canvas.js` is a generated bundle of the following packages (only the parts the story uses). Each is

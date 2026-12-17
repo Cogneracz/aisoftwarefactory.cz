@@ -74,6 +74,6 @@ export const MODULES_PAGE = {
     lead: ["Moduly přidávají k ", { text: "Forge", page: "forge" }, " průzkum, zadání, ověření a nasazení. Všechny stojí na společném základu."],
   },
   indexLabel: "Moduly na této stránce",
-  moreLabel: (name) => `Více o modulu ${name} na cognera.cz`,
+  moreLabel: (name, slug) => slug === "harness" ? "Více o Harnessu na cognera.cz" : `Více o modulu ${name} na cognera.cz`,
   closing: { heading: "Celá továrna mluví jedním jazykem.", lead: "Ukázku domluvíte přes formulář na cognera.cz." },
 };

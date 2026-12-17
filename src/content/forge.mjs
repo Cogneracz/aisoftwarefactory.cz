@@ -1,6 +1,5 @@
 /**
- * The Forge page: what the core does, its six steps from a brief to a merge, and how it works. Every sentence is one
- * cognera.cz uses for Forge.
+ * The Forge page: what the core does, its six steps from a brief to a merge, and how we use it at Cognera.
  */
 export const FORGE = {
   meta: {
@@ -29,6 +28,10 @@ export const FORGE = {
   work: {
     eyebrow: "Práce",
     heading: "Jak Forge pracuje.",
+    lead: [
+      { text: "Cognera Harness", href: "/moduly/#harness" },
+      " nám doporučí vhodného agenta. V T3 Code pak porovnáme změny se zadáním a zkontrolujeme výsledky testů.",
+    ],
     items: [
       { title: "Schválíte i z telefonu.", body: "Úloha čeká na schválení a plán vidíte rozepsaný do kroků i v telefonu." },
       { title: "Od opravy po celý backlog.", body: "Navazující úlohy běží jako dávka nebo řetězec." },

@@ -69,6 +69,52 @@ test("edge: in motion all three screens are stacked in place, so the second and 
 
 const line = (locale = "cs", extra) => withLocale(locale, () => lineStory(content().line, extra));
 
+test("expected: both stories show a single T3 Code example in Harness, outside the rotating steps", () => {
+  for (const [locale, title, body] of [
+    ["cs", "T3 Code ve Forge", "Kód porovnáváme se zadáním."],
+    ["en", "T3 Code in Forge", "We compare code to the brief."],
+  ]) {
+    for (const html of [line(locale), story(locale)]) {
+      const harness = chapter(html, "harness");
+      assert.equal((html.match(/class="story__practice"/g) ?? []).length, 1);
+      assert.match(harness, /<\/ol>\s*<p class="story__practice">/);
+      assert.ok(plain(harness).includes(`${title} ${body}`));
+      assert.ok(harness.includes(productMark("forge")));
+      assert.match(harness, /<img src="\/assets\/media\/t3-code\.svg" alt="" aria-hidden="true"/);
+    }
+  }
+});
+
+test("edge: the example is escaped and only the modules page links out to Harness", () => {
+  const note = content("cs").story.harnessNote;
+  const original = { ...note };
+  try {
+    note.title = "T3 Code & Forge";
+    note.body = "<check>";
+    const example = chapter(line(), "harness");
+    assert.match(example, /T3&nbsp;Code &amp; Forge/);
+    assert.match(example, /&lt;check&gt;/);
+    assert.doesNotMatch(example, /<a /);
+    assert.ok(plain(chapter(story("cs"), "harness")).includes("Více o Harnessu na cognera.cz"));
+    assert.ok(plain(chapter(story("en"), "harness")).includes("Harness on cognera.cz"));
+  } finally {
+    Object.assign(note, original);
+  }
+});
+
+test("error: an incomplete Harness example fails the build with a field name", () => {
+  const data = content("en").story;
+  const original = data.harnessNote;
+  try {
+    data.harnessNote = undefined;
+    assert.throws(() => line("en"), /Harness example title is required/);
+    data.harnessNote = { ...original, body: " " };
+    assert.throws(() => story("en"), /Harness example text is required/);
+  } finally {
+    data.harnessNote = original;
+  }
+});
+
 test("expected: the line's story has the five steps in order, each under its decision, then the base, each with two published steps and their screens", () => {
   const html = line();
   assert.deepEqual([...html.matchAll(/<section class="story__chapter" id="([a-z]+)"/g)].map((m) => m[1]), LINE_CHAPTERS);

@@ -1,0 +1,83 @@
+/* Keep the tools together as a single illustration of the team's workflow. */
+.story__practice {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  margin-top: var(--spacing-300);
+  font: var(--body-3);
+  color: var(--ink-2);
+}
+
+.story__practice strong {
+  display: block;
+  font: var(--body-1);
+  color: var(--ink);
+}
+
+.story__tools {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+
+.story__tools > :is(.mark, img) {
+  width: var(--spacing-400);
+  height: var(--spacing-400);
+}
+
+.story__tools img {
+  margin-left: calc(-1 * var(--spacing-50));
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 767px), (max-height: 600px) {
+  .story__practice {
+    gap: var(--spacing-75);
+    margin-top: var(--spacing-75);
+    font: var(--body-6);
+  }
+
+  .story__practice strong {
+    font: var(--body-4);
+  }
+
+  .story__tools > :is(.mark, img) {
+    width: var(--spacing-300);
+    height: var(--spacing-300);
+  }
+}
+
+/* Leave the screenshot and the chapter navigation their own space on short screens. */
+@media (orientation: landscape) and (min-height: 481px) and (max-height: 600px) {
+  html.js .story.is-motion #harness .story__identity {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  html.js .story.is-motion #harness .story__logo {
+    width: var(--spacing-600);
+  }
+
+  html.js .story.is-motion #harness .story__headline {
+    font: var(--heading-5);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  html.js .story.is-motion #harness {
+    padding-bottom: var(--spacing-700);
+  }
+
+  html.js .story.is-motion #harness .story__grid {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  html.js .story.is-motion #harness .story__headline {
+    margin-top: var(--spacing-50);
+    font: var(--body-1);
+  }
+
+  html.js .story.is-motion #harness .story__step-title {
+    font: var(--body-6);
+  }
+}

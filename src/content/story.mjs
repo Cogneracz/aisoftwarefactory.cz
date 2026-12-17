@@ -16,6 +16,7 @@ export const STORY_MEDIA = [
 export const STORY_SCRIPTS = ["/assets/js/story.js", "/assets/js/story-math.js", "/assets/js/story-canvas.js"];
 
 export const STORY = {
+  harnessNote: { title: "T3 Code ve Forge", body: "Kód porovnáváme se zadáním." },
   steps: {
     bellows: [
       { title: "Směry průzkumu", screen: "bellows-step-b" },

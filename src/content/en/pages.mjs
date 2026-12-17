@@ -107,6 +107,10 @@ export const FORGE_EN = {
   work: {
     eyebrow: "Work",
     heading: "How Forge works.",
+    lead: [
+      { text: "Cognera Harness", href: "/en/modules/#harness" },
+      " recommends an agent for the task. We use T3 Code to compare the changes with the brief and review the test results.",
+    ],
     items: [
       { title: "Approve on a phone too.", body: "A task waits for approval, and you see its plan broken down into steps on a phone as well." },
       { title: "A fix or a whole backlog.", body: "Linked tasks run as a batch or a chain." },
@@ -182,7 +186,7 @@ export const MODULES_PAGE_EN = {
     lead: ["The modules add research, specs, verification, and deployment to ", { text: "Forge", page: "forge" }, ". They all stand on a shared foundation."],
   },
   indexLabel: "Modules on this page",
-  moreLabel: (name) => `More about the ${name} module on cognera.cz`,
+  moreLabel: (name, slug) => slug === "harness" ? "Harness on cognera.cz" : `More about the ${name} module on cognera.cz`,
   closing: { heading: "The whole factory speaks one language.", lead: "You can book a demo through the form on cognera.cz." },
 };
 

@@ -40,3 +40,17 @@ test("edge: consecutive short words, identifiers and grouped numbers", () => {
   assert.equal(typo("krok"), "krok");
   assert.equal(typo(""), "");
 });
+
+test("expected: T3 Code stays together in both languages and after a Czech preposition", () => {
+  assert.equal(t("V T3 Code kontrolujeme kód."), "V&nbsp;T3&nbsp;Code kontrolujeme kód.");
+  assert.equal(t("Use T3 Code."), "Use T3&nbsp;Code.");
+});
+
+test("edge: only the complete product name is bound and a second pass is harmless", () => {
+  assert.equal(typo("XT3 Code, T3 Codebase, T3 Tools"), "XT3 Code, T3 Codebase, T3 Tools");
+  assert.equal(typo(typo("T3 Code")), `T3${NBSP}Code`);
+});
+
+test("error: missing or structured product names cannot become page text", () => {
+  for (const value of [undefined, null, { title: "T3 Code" }]) assert.throws(() => t(value), /string/);
+});

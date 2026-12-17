@@ -13,6 +13,7 @@ export function typo(text) {
   // Twice: in "a v továrně" the second word starts where the first match ended.
   for (let pass = 0; pass < 2; pass += 1) out = out.replace(ONE_LETTER, `$1$2${NBSP}`);
   return out
+    .replace(/\bT3 (?=Code\b)/g, `T3${NBSP}`)
     .replace(/\b(IČO|DIČ) (?=\S)/g, `$1${NBSP}`)
     .replace(/(\d) (?=\d)/g, `$1${NBSP}`)
     .replace(/ (s\.r\.o\.)/g, `${NBSP}$1`);

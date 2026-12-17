@@ -34,6 +34,19 @@ test("edge: two picture shapes share the sequence; claims stay as published", ()
   for (const word of ["vždy zkontroluje", "každou změnu", "automaticky sloučí", "pull request"]) assert.equal(text.includes(word), false, word);
 });
 
+test("expected: Forge links agent selection to the local Harness chapter and describes human review in T3 Code", () => {
+  for (const [path, destination, selection, review] of [
+    ["/forge/", "/moduly/", "nám doporučí vhodného agenta", "V T3 Code pak porovnáme změny se zadáním a zkontrolujeme výsledky testů."],
+    ["/en/forge/", "/en/modules/", "recommends an agent", "We use T3 Code to compare the changes with the brief and review the test results."],
+  ]) {
+    const work = main(built(path)).split('id="prace"')[1].split("</section>")[0];
+    assert.ok(work.includes(`href="${destination}#harness">Cognera Harness</a>`));
+    assert.ok(plain(work).includes(`Cognera Harness ${selection}`));
+    assert.ok(plain(work).includes(review));
+    assert.ok(main(built(destination)).includes('id="harness"'));
+  }
+});
+
 test("error: a step whose screen is missing stops the page", () => {
   const broken = FORGE.steps.items.map((s, i) => (i === 3 ? { ...s, screen: "forge-step-z" } : s));
   assert.throws(() => stepSequence({ id: "postup", heading: FORGE.steps.heading, steps: broken }), /Unknown screen: "forge-step-z"/);

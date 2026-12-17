@@ -477,3 +477,9 @@ html.js .story.is-motion .story__mark:hover {
     min-height: 48px;
   }
 }
+
+@media (min-width: 480px) {
+  html.js .story.is-motion .story__mark-name {
+    white-space: nowrap;
+  }
+}

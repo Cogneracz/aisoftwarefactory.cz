@@ -26,6 +26,14 @@ import { screenFrame } from "./screen-frame.mjs";
 export const STORY_STEPS = 3;
 export const LINE_STEPS = 2;
 
+/** A team example that stays visible while the Harness captions change. */
+function harnessExample({ title, body } = {}) {
+  return `<p class="story__practice">
+<span class="story__tools">${productMark("forge")}<img src="/assets/media/t3-code.svg" alt="" aria-hidden="true" width="32" height="32"></span>
+<span><strong>${t(need(title, "The Harness example title"))}</strong> ${t(need(body, "The Harness example text"))}</span>
+</p>`;
+}
+
 /** Render the same sequence of captions and real screens for both the static and animated layouts. */
 function chapter({ slug, name, headline, steps, more }, count, level) {
   if (!Array.isArray(steps) || steps.length !== count) throw new Error(`${name} needs ${count} steps in the story`);
@@ -34,13 +42,14 @@ function chapter({ slug, name, headline, steps, more }, count, level) {
     return `<li${attrs({ class: cls("story__step", index === 0 && "is-current") })}><h${level + 1} class="story__step-title">${t(step.title)}</h${level + 1}></li>`;
   }).join("");
   const screens = steps.map((s, k) => screenFrame(s.screen, { className: cls("story__screen", k === 0 && "is-current") })).join("");
+  const note = slug === "harness" ? `\n${harnessExample(content().story.harnessNote)}` : "";
   const link = more ? `\n<a class="link link--out story__more" href="${t(more.href)}">${arrowLabel(more.label, icon("arrow-up-right", { size: 14 }))}</a>` : "";
   return `<section class="story__chapter" id="${slug}" aria-labelledby="${slug}-title">
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity">${productMark(slug, { className: "story__logo", tile: false })}<h${level} class="story__name" id="${slug}-title">${t(name)}</h${level}></div>
 <p class="story__headline">${t(need(headline, `The headline of ${name}`))}</p>
-<ol class="story__steps">${list}</ol>${link}
+<ol class="story__steps">${list}</ol>${note}${link}
 </div>
 <div class="story__screens">${screens}</div>
 </div>
@@ -79,7 +88,7 @@ export function moduleStory(modules, { moreLabel, label } = {}) {
     name: m.name,
     headline: m.headline,
     steps: steps[m.slug],
-    more: { href: c.cognera.product(m.slug), label: moreLabel(m.name) },
+    more: { href: c.cognera.product(m.slug), label: moreLabel(m.name, m.slug) },
   }));
   return stage(chapters, { steps: STORY_STEPS, level: 2, label: label ?? c.assembly?.eyebrow });
 }
