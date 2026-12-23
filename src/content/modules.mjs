@@ -1,79 +1,87 @@
-/**
- * Forge's five modules in the family's order: the line's order, the base last. `line` is the one sentence of a card;
- * `headline`, `statement` and `guarantees` tell the module's story in its section. Every sentence is one cognera.cz
- * uses for that module.
- */
-export const MODULE_ORDER = ["bellows", "anvil", "temper", "rivet", "harness"];
-
+/** Only optional Forge modules belong in this directory. Harness is part of the core. */
+export const MODULE_ORDER = ["intake", "bellows", "anvil", "temper", "rivet", "marketing"];
 export const MODULE_TAG = "Modul";
 
 export const MODULES = [
   {
+    slug: "intake",
+    name: "Intake",
+    role: "Požadavky",
+    line: "Propojí požadavek zákazníka s interními úkoly na GitHubu.",
+    headline: "Zákazník sleduje jeden požadavek.",
+    body: "Hlášení chyby nebo návrh změny může přijít z odděleného repozitáře bez zdrojového kódu. Zákazník v něm dostane otázky i zprávy o postupu. Přístup do Forge nepotřebuje.",
+    steps: [
+      { title: "Přijetí", body: "Po odpovědi zákazníka můžete hned načíst změny z GitHubu. Jakmile tým požadavek přijme, Intake založí interní úkol. Anvil může navrhnout, jak ho rozdělit." },
+      { title: "Vývoj", body: "Forge řeší nezávislé části souběžně a navazující části postupně. Výsledek se kontroluje i jako celek." },
+      { title: "Převzetí", body: "U propojeného prostředí naváže ověření v Temperu a nasazení přes Rivet. Povinné ruční kontroly čekají na záznam od člověka." },
+    ],
+    link: { page: "forge", text: "Jak Forge zpracuje zadání" },
+  },
+  {
     slug: "bellows",
     name: "Bellows",
     role: "Průzkum",
-    line: "Najde, co stojí za to postavit.",
-    headline: "Ověří, co má smysl postavit.",
-    statement: "Bellows hledá, co stojí za to postavit. Nápady podloží ověřenými zdroji, a když nic nenajde, řekne to na rovinu.",
-    guarantees: ["Každé tvrzení má zdroj.", "Nula příležitostí je platný výsledek.", "O nápadu vždy rozhodne člověk."],
-    screen: "bellows-step-c",
+    line: "Dohledá zdroje, o které se můžete při rozhodování opřít.",
+    headline: "Od tvrzení přímo ke zdroji.",
   },
   {
     slug: "anvil",
     name: "Anvil",
-    role: "Zadání",
-    line: "Ujasní zadání dřív, než vznikne kód.",
-    headline: "Nejdřív otázky. Potom kód.",
-    statement:
-      "Anvil přečte zadání a porovná ho se skutečným kódem projektu. Kde něco chybí nebo si zadání odporuje, položí otázku a nabídne odpověď. Zadání upraví až s vaším souhlasem.",
-    guarantees: ["Ke každé nejasnosti otázka.", "Anvil nepíše kód ani nespouští úlohy.", "Zadání změní jen s vaším souhlasem."],
-    screen: "anvil-step-c",
+    role: "Specifikace",
+    line: "Porovná zadání s kódem a navrhne, jak ověřit výsledek.",
+    headline: "Vyjasní rozpory ještě před vývojem.",
   },
   {
     slug: "temper",
     name: "Temper",
     role: "Ověření",
-    line: "Ověří, že aplikace funguje.",
-    headline: "Co test viděl, uvidíte i vy.",
-    statement:
-      "Temper projde vaši aplikaci jako člověk, klik po kliku ve skutečném prohlížeči. Když se rozhraní změní, test se sám přizpůsobí. Na konci víte, jestli aplikace funguje.",
-    guarantees: ["Snímek u každého kroku.", "Vizuální změny schvaluje člověk.", "Přístupové údaje do scénáře nepatří."],
-    screen: "temper-step-c",
+    line: "Projde scénáře v prohlížeči a ukáže, co zbývá ověřit ručně.",
+    headline: "Uvidíte, kde test prošel a kde selhal.",
   },
   {
     slug: "rivet",
     name: "Rivet",
     role: "Nasazení",
-    line: "Nasazení pod kontrolou.",
-    headline: "Poběží přesně to, co jste schválili.",
-    statement: "Rivet nasadí jen to, co prošlo ověřením a co schválil člověk. Hotovo je teprve ve chvíli, kdy Rivet zkontroluje i živé prostředí.",
-    guarantees: ["Produkce chce druhé potvrzení.", "Nejistý výsledek se nevydává za úspěch.", "Dvě nasazení do jednoho prostředí neběží souběžně."],
-    screen: "rivet-step-d",
+    line: "Spojí plán nasazení s ověřenou verzí a zkontroluje její běh.",
+    headline: "Která verze skutečně běží?",
   },
   {
-    slug: "harness",
-    name: "Cognera Harness",
-    role: "Základ",
-    line: "Jeden jazyk pro všechny agenty.",
-    headline: "Společný základ pro Forge i moduly.",
-    statement: "Cognera Harness je základ, na kterém stojí Forge i ostatní moduly. Pro každou úlohu doporučí vhodného agenta a kvalitu nesníží bez upozornění.",
-    guarantees: ["Agenta můžete vždy určit sami.", "Každé rozhodnutí se dá zpětně vysvětlit."],
-    screen: "harness-step-b",
+    slug: "marketing",
+    name: "Marketing",
+    role: "Kampaně",
+    line: "Propojí průzkum trhu, schvalování příspěvků a výsledky kampaně.",
+    headline: "Co přinesla nová funkce zákazníkům?",
+    body: "Když funkci představujete veřejně, připravíte kampaň ze schválených podkladů. Veřejné příspěvky můžete porovnat podle tématu nebo značky a stanovit si měřitelný cíl.",
+    steps: [
+      { title: "Plán", body: "Vyberete publikum a cíl. V kalkulátoru odhadnete, kolik bude stát příprava obrázků a videí." },
+      { title: "Publikace", body: "Pro připojený účet na LinkedIn schválíte přesné znění, obrázek a termín. Úprava příspěvku vyžaduje nové schválení." },
+      { title: "Měření", body: "Po připojení Search Console a GA4 vidíte, jak lidé web hledají a jaké akce po příchodu z kampaně provedli." },
+    ],
+    link: { page: "harness", text: "Jak pracují agenti v modulech" },
   },
 ];
 
 export const MODULES_PAGE = {
   meta: {
-    title: "Moduly Forge: od průzkumu po nasazení",
-    description: "Bellows, Anvil, Temper, Rivet a Cognera Harness: pět modulů, které k Forge přidávají průzkum, zadání, ověření, nasazení a společný základ.",
+    title: "Moduly Forge pro vývoj a provoz softwaru",
+    description: "Šest volitelných modulů Forge propojuje požadavky z GitHubu, průzkum, zadání, testy v prohlížeči, nasazení a produktové kampaně.",
   },
   hero: {
-    eyebrow: "Moduly",
-    title: ["Jedno jádro.", "Pět modulů."],
-    /** `{forge}` becomes a link to the Forge page. */
-    lead: ["Moduly přidávají k ", { text: "Forge", page: "forge" }, " průzkum, zadání, ověření a nasazení. Všechny stojí na společném základu."],
+    eyebrow: "Moduly Forge",
+    title: ["Jedno jádro.", "Šest volitelných modulů."],
+    lead: ["Ve ", { text: "Forge", page: "forge" }, " zapnete jen moduly, které váš projekt potřebuje. ", { text: "Cognera Harness", page: "harness" }, " je součástí jádra. Propojuje prostředí, ve kterých pracují vaši AI agenti."],
+  },
+  projects: {
+    eyebrow: "Sdílení projektů",
+    heading: "Co se mezi moduly sdílí?",
+    lead: "U každého projektu si vyberete, které moduly ho mají znát. Můžete propojit i rozpracovaný projekt a zachovat jeho dosavadní historii.",
+    items: [
+      { title: "Nejdřív porovnáte záznamy", body: "Forge ukáže, kde už projekt existuje a v čem se jednotlivé záznamy liší. Pokud najde víc možných shod, zvolíte tu správnou." },
+      { title: "Propojíte jen vybrané projekty", body: "Anvil, Bellows, Temper a Rivet si ponechají vlastní nastavení a historii. Samostatný projekt, třeba test webu v Temperu, může zůstat jen v daném modulu." },
+      { title: "Znovu použijete stejný repozitář", body: "Bellows a Rivet mohou pracovat přímo s kopií repozitáře registrovanou ve Forge. Propojením s Rivetem ještě žádné nasazení nespouštíte." },
+    ],
   },
   indexLabel: "Moduly na této stránce",
   moreLabel: (name, slug) => slug === "harness" ? "Více o Harnessu na cognera.cz" : `Více o modulu ${name} na cognera.cz`,
-  closing: { heading: "Celá továrna mluví jedním jazykem.", lead: "Ukázku domluvíte přes formulář na cognera.cz." },
+  closing: { heading: "Kde chcete začít?", lead: "Na ukázku si můžete přinést konkrétní požadavek nebo scénář, který dnes testujete ručně." },
 };

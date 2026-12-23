@@ -40,7 +40,9 @@ export function button(action, { variant = "primary", size = "md", arrow = true,
   if (!["primary", "secondary"].includes(variant)) throw new Error(`Unknown button variant: ${JSON.stringify(variant)}`);
   if (!["sm", "md", "lg"].includes(size)) throw new Error(`Unknown button size: ${JSON.stringify(size)}`);
   const classes = cls("button", `button--${variant}`, `button--${size}`, className);
-  return `<a${attrs({ class: classes, href: hrefOf(action) })}><span>${t(action.label)}</span>${arrow ? icon("arrow-right", { size: size === "sm" ? 14 : 16, className: "icon button__icon" }) : ""}</a>`;
+  const href = hrefOf(action);
+  const direction = href.startsWith("https://") ? "arrow-up-right" : "arrow-right";
+  return `<a${attrs({ class: classes, href })}><span>${t(action.label)}</span>${arrow ? icon(direction, { size: size === "sm" ? 14 : 16, className: "icon button__icon" }) : ""}</a>`;
 }
 
 /** A section's heading block: an optional caption above, the `h2`, an optional lead. */

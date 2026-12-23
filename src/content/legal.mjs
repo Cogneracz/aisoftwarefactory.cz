@@ -3,6 +3,7 @@
  * by the site's own consent controls or quoted from the service provider's documentation.
  * A paragraph is a list of plain strings and links.
  */
+import { LEGAL_FRAGMENTS } from "../i18n/index.mjs";
 import { COGNERA, GITHUB_PRIVACY, MICROSOFT_PRIVACY, CLARITY_PROJECT_ID, CLOUDFLARE_ANALYTICS_TOKEN, CLOUDFLARE_PRIVACY, PRIMARY_ACTION, imprintLine } from "./site.mjs";
 
 export const LEGAL = {
@@ -14,7 +15,7 @@ export const LEGAL = {
   lead: "Kdo tento web provozuje a co se při jeho návštěvě děje s vašimi údaji.",
   sections: [
     {
-      id: "provozovatel",
+      id: LEGAL_FRAGMENTS.operator.cs,
       heading: "Provozovatel",
       paragraphs: [
         [`Web aisoftwarefactory.cz provozuje společnost ${imprintLine()}`],
@@ -22,7 +23,7 @@ export const LEGAL = {
       ],
     },
     {
-      id: "soukromi",
+      id: LEGAL_FRAGMENTS.privacy.cs,
       heading: "Soukromí",
       list: [
         ...(CLARITY_PROJECT_ID ? [

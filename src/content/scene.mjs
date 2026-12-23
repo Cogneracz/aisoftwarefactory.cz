@@ -16,7 +16,7 @@ export const ASSEMBLY_STOPS = ["forge", "anvil", "temper", "bellows", "rivet", "
 
 export const ASSEMBLY = {
   eyebrow: "Moduly",
-  heading: "Jedno jádro. Pět modulů.",
+  heading: "Vývoj a ověření ve Forge.",
   lead: "Forge je jádro továrny. Moduly k němu přidávají průzkum, zadání, ověření a nasazení a všechny stojí na společném základu.",
   label:
     "Forge stojí sám na svém dílu skleněné desky. Při posouvání stránky k němu jeden po druhém dojedou Anvil, Temper, Bellows a Rivet, každý se svým dílem desky. Nakonec stojí celá linka na společném základu.",
@@ -33,12 +33,11 @@ export const ASSEMBLY = {
 };
 
 /** The assembly's captions: each stop's product name and sentence. Throws when a stop has no sentence. */
-export function assemblyCaptions({ line, modules, assembly }) {
-  const base = modules.find((m) => m.slug === line.base.slug);
+export function assemblyCaptions({ line, assembly }) {
   return ASSEMBLY_STOPS.map((slug, k) => {
     const step = line.steps.find((s) => s.slug === slug);
     const name = step?.name ?? (slug === line.base.slug ? line.base.name : undefined);
-    const title = step?.does ?? (slug === line.base.slug ? base?.headline : undefined);
+    const title = step?.does ?? (slug === line.base.slug ? line.base.headline : undefined);
     if (!name || !title) throw new Error(`The assembly has no caption for the stop ${JSON.stringify(slug)}`);
     return { slug, name, title, alt: assembly.stills[k] };
   });

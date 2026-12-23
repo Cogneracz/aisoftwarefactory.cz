@@ -1,0 +1,254 @@
+/* The home page names the integrations in a row. The Harness page shows their relationship. */
+.harness-strip,
+.harness-strip figcaption,
+.harness-adapters a {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-75);
+}
+
+.harness-strip {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding-bottom: var(--spacing-600);
+  gap: var(--spacing-100) var(--spacing-400);
+}
+
+.harness-strip figcaption {
+  font: var(--body-4);
+  color: var(--ink-2);
+}
+
+.harness-strip .harness-adapters,
+.harness-strip ul {
+  display: flex;
+  flex-wrap: wrap;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--spacing-75) var(--spacing-300);
+}
+
+.harness-strip ul {
+  font: var(--heading-6);
+  letter-spacing: var(--tracking-tight);
+}
+
+.harness-adapters a {
+  min-height: 44px;
+  color: var(--accent);
+  font: var(--body-4);
+  text-decoration: none;
+}
+
+.harness-adapters a:hover span,
+.harness-adapters a:focus-visible span {
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-50);
+}
+
+.harness-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--spacing-600);
+}
+
+.harness-map figcaption {
+  display: grid;
+  min-width: 0;
+  padding: var(--spacing-100) var(--spacing-75);
+  background: var(--panel);
+  border-radius: var(--radius-2xl);
+  justify-items: center;
+  gap: var(--spacing-100);
+  text-align: center;
+  font: var(--heading-5);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.harness-map .mark {
+  width: var(--spacing-700);
+  height: var(--spacing-700);
+  border-radius: var(--radius-2xl);
+  background: var(--panel);
+}
+
+.harness-choice {
+  display: none;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: var(--body-4);
+  letter-spacing: normal;
+}
+
+@supports selector(:has(input:checked)) {
+  .harness-choice {
+    display: grid;
+  }
+}
+
+.harness-choice legend {
+  margin-inline: auto;
+  padding: 0;
+  color: var(--ink-3);
+  font: var(--body-5);
+}
+
+.harness-choice label {
+  display: flex;
+  gap: var(--spacing-75);
+  align-items: center;
+  min-height: 44px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--radius-lg);
+}
+
+.harness-choice input {
+  flex: none;
+  margin: 0;
+  width: var(--spacing-200);
+  height: var(--spacing-200);
+  accent-color: var(--accent);
+}
+
+.harness-choice label:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.harness-map .harness-adapters,
+.harness-map ul {
+  display: grid;
+  gap: var(--spacing-100);
+}
+
+.harness-map li,
+.harness-map a {
+  position: relative;
+  min-height: var(--spacing-600);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: var(--spacing-75);
+  background: var(--panel);
+  border-radius: var(--radius-xl);
+}
+
+.harness-map li {
+  font: var(--body-1);
+}
+
+.harness-map:has([value="build"]:checked) #example-build,
+.harness-map:has([value="review"]:checked) #example-review {
+  color: var(--panel);
+  background: var(--ink);
+  outline: 2px solid transparent;
+}
+
+.harness-map:has([value="build"]:checked) #example-build::before,
+.harness-map:has([value="review"]:checked) #example-review::before {
+  background: var(--accent);
+  height: 3px;
+}
+
+.harness-map a {
+  gap: var(--spacing-50);
+  padding-inline: var(--spacing-50);
+  border: 1px dashed var(--accent);
+  background: transparent;
+}
+
+.harness-map a .icon {
+  flex: none;
+}
+
+/* Lines are decorative. The caption and list carry the whole meaning without CSS. */
+.harness-map .harness-adapters {
+  position: relative;
+}
+
+.harness-map .harness-adapters::before,
+.harness-map .harness-adapters::after,
+.harness-map li::before,
+.harness-map a::before {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--spacing-300));
+  top: 50%;
+  width: var(--spacing-300);
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.harness-map .harness-adapters::before {
+  top: var(--spacing-300);
+  height: calc(100% - var(--spacing-600));
+  width: 1px;
+}
+
+.harness-map .harness-adapters::after {
+  left: calc(-1 * var(--spacing-600));
+  height: 3px;
+  background: var(--accent);
+}
+
+/* Follow the selected branch from the centre of the hub to its destination. */
+.harness-map:has(input:checked) ul::after {
+  content: "";
+  position: absolute;
+  left: calc(-1 * var(--spacing-300));
+  bottom: 50%;
+  height: calc(50% - var(--spacing-300));
+  width: 3px;
+  transform: translateY(3px);
+  background: var(--accent);
+}
+
+.harness-map:has([value="review"]:checked) ul::after {
+  height: calc(50% - var(--spacing-300) - var(--spacing-600) - var(--spacing-100));
+}
+
+@media (forced-colors: active) {
+  .harness-map:has([value="build"]:checked) #example-build,
+  .harness-map:has([value="review"]:checked) #example-review {
+    outline-color: Highlight;
+  }
+}
+
+@media (min-width: 720px) {
+  .harness-strip ul {
+    justify-content: space-evenly;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero--split .hero__grid:has(.harness-map) {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+}
+
+@media (max-width: 479px) {
+  .harness-strip ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    font: var(--body-1);
+  }
+
+  .harness-map {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  }
+
+  .harness-map figcaption {
+    font: var(--heading-6);
+  }
+
+  .harness-map li {
+    font: var(--body-4);
+  }
+}

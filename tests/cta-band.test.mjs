@@ -8,7 +8,7 @@ import { PRIMARY_ACTION } from "../src/content/site.mjs";
 test("expected: the band holds a heading, a sentence and the site's one action", () => {
   const html = ctaBand(HOME.closing);
   assert.equal((html.match(/<h2 /g) ?? []).length, 1);
-  assert.ok(html.includes("Ukažte nám svůj backlog."));
+  assert.ok(html.includes(HOME.closing.heading));
   assert.equal((html.match(/button--primary/g) ?? []).length, 1);
   assert.ok(html.includes('href="https://cognera.cz/#contact-form"') && html.includes("<span>Domluvit ukázku</span>"));
   assert.deepEqual(PRIMARY_ACTION, { label: "Domluvit ukázku", href: "https://cognera.cz/#contact-form" });

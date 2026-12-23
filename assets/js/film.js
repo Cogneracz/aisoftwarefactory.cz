@@ -51,6 +51,10 @@ function mount(figure, narrow) {
   ).observe(figure);
 }
 
+// A quick scroll past the hero or a link followed immediately should not start a movie download.
+const VISIBLE_SHARE = 0.25;
+const AUTOPLAY_DELAY_MS = 200;
+
 /** The native hero player stays usable with sound when automatic playback is unavailable. */
 function watchPromo(video, doc, win, reducedMotion) {
   const connection = win.navigator.connection;
@@ -59,14 +63,22 @@ function watchPromo(video, doc, win, reducedMotion) {
 
   let visible = false;
   let attempted = false;
+  let pending = null;
   const listeners = new AbortController();
   const options = { signal: listeners.signal };
   const observer = new win.IntersectionObserver((entries) => {
-    visible = entries.at(-1).isIntersecting;
+    const entry = entries.at(-1);
+    visible = entry.isIntersecting && entry.intersectionRatio >= VISIBLE_SHARE;
     update();
-  });
+  }, { threshold: VISIBLE_SHARE });
+
+  function cancelStart() {
+    if (pending !== null) win.clearTimeout(pending);
+    pending = null;
+  }
 
   function release() {
+    cancelStart();
     listeners.abort();
     observer.disconnect();
   }
@@ -74,6 +86,7 @@ function watchPromo(video, doc, win, reducedMotion) {
   function update() {
     if (listeners.signal.aborted) return;
     if (!visible || doc.hidden || prefersStill()) {
+      cancelStart();
       // Only an untouched, automatically started film belongs to the page.
       if (attempted) {
         release();
@@ -81,7 +94,13 @@ function watchPromo(video, doc, win, reducedMotion) {
       }
       return;
     }
-    if (attempted) return;
+    if (!attempted && pending === null) pending = win.setTimeout(start, AUTOPLAY_DELAY_MS);
+  }
+
+  function start() {
+    pending = null;
+    if (!visible || doc.hidden || prefersStill() || listeners.signal.aborted) return;
+    if (!video.paused || video.currentTime !== 0) return release();
     attempted = true;
     const previousMute = video.muted;
     video.muted = true;
@@ -93,7 +112,7 @@ function watchPromo(video, doc, win, reducedMotion) {
   }
 
   // Once the visitor uses the controls, scrolling and tab switches are theirs too.
-  for (const event of ["pointerdown", "keydown", "pause", "ended"]) video.addEventListener(event, release, options);
+  for (const event of ["pointerdown", "keydown", "seeking", "pause", "ended"]) video.addEventListener(event, release, options);
   video.addEventListener("play", () => { if (!attempted) release(); }, options);
   video.addEventListener("volumechange", () => { if (!video.muted) release(); }, options);
   doc.addEventListener("visibilitychange", update, options);

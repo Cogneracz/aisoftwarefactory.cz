@@ -1,17 +1,23 @@
 /**
- * The home page: the landing page of the site. Every factual sentence comes from copy Cognera publishes for Forge and
- * its modules; the wording is this site's own.
+ * Czech landing page and the one-minute film.
  */
+import { CHAPTERS } from "./film-chapters.mjs";
+
 export const HOME = {
   meta: {
     title: "AI továrna na software | Forge od Cognery",
-    description: "Forge je AI továrna na software od Cognery. Zadání dovede k hotovému, prověřenému kódu a moduly přidají průzkum, ověření i nasazení. Rozhodujete vy.",
+    description: "Forge je AI továrna na software od Cognery. Propojuje zadání, prototypy, vývoj, testy a nasazení. Přes Cognera Harness zapojíte i vlastní AI harness.",
   },
   hero: {
     title: ["Od nápadu", "k fungující aplikaci."],
-    lead: "Forge rozdělí zadání na úkoly. Kód i výsledky testů si projdete před nasazením.",
+    lead: ["Forge řídí vývoj aplikací s AI agenty od zadání po nasazení. ", { text: "Cognera Harness", page: "harness" }, " propojuje prostředí, ve kterých už vaši agenti pracují. Forge můžete ", { text: "ovládat přes vlastního agenta", href: "/harness/#operator" }, "."],
   },
-  promo: { heading: "Forge v jedné minutě.", download: "Stáhnout film" },
+  promo: {
+    chapters: CHAPTERS,
+    heading: "Forge v jedné minutě",
+    description: "Jak zabránit tomu, aby po druhém pokusu o export vznikla dvě PDF? Podívejte se, jak Forge dovede požadavek přes vývoj a test až k nasazení.",
+    download: "Stáhnout film",
+  },
   tagline: ["Agenti odvedou rutinu.", "Seniorní vývojáři hlídají architekturu.", "Kde je potřeba rozhodnout, továrna počká na člověka."],
   proof: {
     eyebrow: "V Cogneře",
@@ -20,5 +26,5 @@ export const HOME = {
     link: { label: "Reference Cognery", cognera: "references" },
   },
   faqHeading: "Časté otázky",
-  closing: { heading: "Ukažte nám svůj backlog.", lead: "Ukázku domluvíte přes formulář na cognera.cz." },
+  closing: { heading: "Co chcete ve své aplikaci změnit?", lead: "Na příkladu z vašeho projektu ukážeme, jak Forge postupuje od zadání po ověření výsledku. Termín si domluvíte na cognera.cz." },
 };

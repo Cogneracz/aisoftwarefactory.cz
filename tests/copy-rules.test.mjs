@@ -10,7 +10,13 @@ test("expected: the site's copy keeps the rules in every language", () => {
     const c = content(locale);
     const strings = [...copyOf(c), ...copyOf(assemblyCaptions(c)), ...copyOf(lineCaptions(c))];
     assert.ok(strings.length > 200, `${locale}: only ${strings.length} strings`);
-    for (const text of strings) assert.deepEqual(copyProblems(text, locale), [], `${locale}: ${text}`);
+    for (const text of strings) {
+      // Exact client names belong to the operator example. Product copy elsewhere still excludes vendor claims.
+      const { lead, items } = c.harness.connections;
+      const prose = text === lead ? text.replace(/\b(?:Codex|Claude Code|ChatGPT Dots)\b/g, "client")
+        : items.some((item) => item.body === text) ? text.replace(/\bforge-operator\b/g, "skill") : text;
+      assert.deepEqual(copyProblems(prose, locale), [], `${locale}: ${text}`);
+    }
   }
 });
 

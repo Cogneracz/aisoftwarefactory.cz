@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { stepSequence } from "../src/components/step-sequence.mjs";
+import { t } from "../src/lib/html.mjs";
 import { FORGE } from "../src/content/forge.mjs";
 
 const step = (n) => ({ title: `Krok ${n}.`, body: `Co se v kroku ${n} stane.`, screen: "forge-step-a" });
@@ -17,7 +18,7 @@ test("expected: Forge's six steps render as an ordered list with numbers, titles
     [...html.matchAll(/<h3 class="step__title">([^<]+)</g)].map((m) => m[1]),
     ["Zadání.", "Plán ke schválení.", "Kód a&nbsp;testy.", "Kontrola kódu.", "Ověření v&nbsp;prohlížeči.", "Sloučení."],
   );
-  assert.ok(html.includes("Změny sloučí až člověk"));
+  for (const { body } of FORGE.steps.items) assert.ok(html.includes(t(body)));
 });
 
 test("edge: two and nine steps are the bounds; the visible number is hidden from assistive technology", () => {

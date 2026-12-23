@@ -32,6 +32,19 @@
   background: var(--surface);
 }
 
+/* The brief occupies only the top half of this demo. Keep the whole capture in the viewer. */
+.step .screen img[src$="/forge-step-a.webp"] {
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+}
+
+@media (min-width: 768px) {
+  .step .screen img[src$="/forge-step-a.webp"] {
+    aspect-ratio: 2.8;
+  }
+}
+
 @media (min-width: 1024px) {
   .steps {
     gap: var(--spacing-800);

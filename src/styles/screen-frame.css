@@ -1,5 +1,6 @@
 /* A real screen in its frame. The background is the plate colour of the pictures, so a picture has no visible edge. */
 .screen {
+  position: relative;
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: var(--radius-2xl);
@@ -8,4 +9,153 @@
 
 .screen img {
   width: 100%;
+}
+
+.screen__zoom:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  width: 100%;
+  padding: var(--spacing-100);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.screen__zoom:focus-visible,
+.screen-view__viewport:focus-visible {
+  outline-offset: -4px;
+}
+
+.screen__zoom svg {
+  padding: var(--spacing-100);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.screen__zoom:is(:hover, :focus-visible) svg {
+  background: var(--accent);
+}
+
+/* A fading screen must not steal taps or receive focus while the next one is on top. */
+.story.is-motion .story__screen:not(.is-current) {
+  pointer-events: none;
+}
+
+.story.is-motion .story__chapter:not(.is-current) .screen__zoom,
+.story.is-motion .story__screen:not(.is-current) .screen__zoom {
+  display: none;
+}
+
+html:has(.screen-view[open]) {
+  overflow: hidden;
+}
+
+.screen-view {
+  width: min(94vw, var(--container));
+  height: min(92dvh, 960px);
+  max-width: 100%;
+  max-height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-2xl);
+  box-shadow: var(--shadow-float);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.screen-view[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.screen-view:not([open]) {
+  display: none;
+}
+
+.screen-view::backdrop {
+  background: var(--ink-muted);
+}
+
+.screen-view__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-75);
+  padding: var(--spacing-100) var(--spacing-200);
+  font: var(--heading-6);
+}
+
+.screen-view__header span {
+  margin-right: auto;
+}
+
+.screen-view__header button {
+  min-height: 44px;
+  font: var(--button-sm);
+  padding: var(--spacing-75) var(--spacing-200);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-full);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.screen-view__header [data-close] {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.screen-view__header button:hover {
+  background: var(--accent);
+  color: var(--panel);
+}
+
+.screen-view__viewport {
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+}
+
+.screen-view__viewport img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.screen-view__viewport.is-zoomed img {
+  width: auto;
+  max-width: none;
+  height: auto;
+}
+
+#viewer-caption {
+  max-height: 24dvh;
+  overflow: auto;
+  padding: var(--spacing-200);
+  font: var(--body-4);
+  color: var(--ink-2);
+}
+
+@media (max-width: 767px) {
+  .screen-view__viewport.is-zoomed img {
+    width: 1080px;
+  }
+}
+
+@media (max-width: 510px), (max-height: 480px) {
+  .screen-view__header {
+    justify-content: space-between;
+    padding: var(--spacing-75) var(--spacing-100);
+  }
+
+  .screen-view__header span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
 }

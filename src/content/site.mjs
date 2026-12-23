@@ -12,6 +12,9 @@ export const SITE = {
   statement: "Forge je AI továrna na software od Cognery.",
 };
 
+/** Proper names from Forge's built-in adapter registry, identical across languages. */
+export const BUILT_IN_HARNESSES = ["Claude Code", "Codex", "OpenCode", "Antigravity"];
+
 /** The site's one action. Hero, navigation and the closing band all read it, so it cannot differ between them. */
 export const PRIMARY_ACTION = { label: "Domluvit ukázku", href: "https://cognera.cz/#contact-form" };
 

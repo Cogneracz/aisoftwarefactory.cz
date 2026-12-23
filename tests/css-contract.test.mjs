@@ -4,6 +4,38 @@ import { test } from "node:test";
 import { ROOT, STYLES } from "../build.mjs";
 import { parseRules, tokenViolations, tokens, violations } from "./lib/css-contract.mjs";
 
+test("only the expanding FAQ answer can animate its grid track", () => {
+  const transition = "transition: grid-template-rows var(--dur-move) var(--ease);";
+  assert.deepEqual(violations(`.faq__item::details-content { ${transition} }`), []);
+  assert.deepEqual(violations(".faq__item::details-content { transition: none; }"), []);
+  for (const other of [".faq__item", ".faq__question", ".hero"]) {
+    assert.match(violations(`${other} { ${transition} }`).join(), /grid-template-rows/);
+  }
+});
+
+test("the pinned presentations use the height of the compact or full navigation", async () => {
+  const styles = async (name) => readFile(new URL("../src/styles/" + name + ".css", import.meta.url), "utf8");
+  const offsets = parseRules(await styles("tokens")).flatMap((rule) =>
+    rule.declarations.filter((d) => d.prop === "--stage-offset").map((d) => [rule.context, d.value]));
+  assert.deepEqual(offsets, [
+    [[], "var(--spacing-800)"],
+    [["@media (min-width: 64em) and (min-height: 40em)"], "var(--spacing-900)"],
+  ]);
+  for (const name of ["scroll-scene", "module-story"]) {
+    const sticky = parseRules(await styles(name)).find((r) => r.declarations.some((d) => d.prop === "position" && d.value === "sticky"));
+    assert.ok(sticky.declarations.some((d) => d.prop === "top" && d.value === "var(--stage-offset)"));
+    assert.ok(sticky.declarations.some((d) => d.prop === "height" && d.value === "calc(100svh - var(--stage-offset))"));
+  }
+});
+
+test("the header offset cannot introduce a new spacing value or replace arbitrary spacing", () => {
+  assert.deepEqual(violations(".stage { top: var(--stage-offset); }"), []);
+  assert.match(violations(".item { padding: var(--stage-offset); }").join(), /spacing token/);
+  for (const value of ["99px", "var(--spacing-500)", "var(--other)"]) {
+    assert.match(violations(`:root { --stage-offset: ${value}; }`, { tokensFile: true }).join(), /header spacing/);
+  }
+});
+
 test("expected: rules built from tokens pass the contract", () => {
   const css = `
     .card { padding: var(--spacing-300) var(--spacing-400); border-radius: var(--radius-2xl); font: var(--body-3); border: 1px solid var(--line); }

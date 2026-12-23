@@ -39,7 +39,7 @@ export const SCREENS = {
   "anvil-step-c": step("anvil-step-c", "Odpovědi na otázky Anvilu: k formátu exportu je vybraná doporučená odpověď CSV pro účetní, vedle ní možnost XLSX a vlastní odpověď."),
   "temper-step-c": step("temper-step-c", "Kroky běhu v Temperu: u každého výsledek PASSED a u kontrolního kroku snímek obrazovky ukázkového obchodu."),
   "rivet-step-d": step("rivet-step-d", "Průběh nasazení v Rivetu: zařazení do fronty, nasazení, ověření, kontrola Temperem a výsledek Ověřeno."),
-  "harness-step-b": step("harness-step-b", "Doporučení Harnessu pro běh testu v Temperu: doporučeno, s důvody, proč úloze stačí standardní kvalita."),
+  "harness-step-b": step("harness-step-b", "Cognera Harness doporučuje, jak spustit scénář v Temperu. Uvádí složitost, riziko a důvody výběru."),
 
   // The modules' story (src/content/story.mjs): the other steps it tells.
   "bellows-step-b": step("bellows-step-b", "Výzkum v Bellows: průběh od přípravy po posouzení příležitostí a dva agenti, každý s vlastním tématem."),
@@ -49,7 +49,7 @@ export const SCREENS = {
   "temper-step-b": step("temper-step-b", "Kontrola nahraného testu v Temperu: devět kroků scénáře z nahrávky, heslo zůstává skryté, a tlačítko pro uložení scénáře."),
   "temper-step-e": step("temper-step-e", "Vizuální snímky v Temperu: nový snímek banneru čeká na schválení, katalog a košík už člověk schválil."),
   "rivet-step-a": step("rivet-step-a", "Plán vydání v Rivetu: prostředí, artefakt a jeho přesná verze, platnost plánu a záznam o schválení plánu i produkce."),
-  "rivet-step-c": step("rivet-step-c", "Schválení produkce v Rivetu: spuštění do produkčního prostředí povolí až druhé potvrzení s názvem prostředí."),
+  "rivet-step-c": step("rivet-step-c", "Formulář pro ruční schválení produkce v Rivetu. Před potvrzením je třeba zadat název cílového prostředí."),
   "harness-step-a": step("harness-step-a", "Plán směrování v Harnessu: úlohy z Bellows, Forge a Temperu popsané stejnými poli, složitostí, požadovanou kvalitou a důvodem."),
   "harness-step-c": step("harness-step-c", "Další pokus v Harnessu: výsledek prvního pokusu neprošel ověřením (verifier_failed), proto druhý pokus požaduje vyšší kvalitu."),
 

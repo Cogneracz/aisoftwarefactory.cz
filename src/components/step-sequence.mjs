@@ -17,7 +17,7 @@ export function stepSequence({ id, eyebrow, heading, lead, steps }) {
       need(s?.screen, `The screen of step ${number} (${s.title})`);
       return `<li class="step reveal">
 <div class="step__copy"><span class="step__number" aria-hidden="true">${number}</span><h3 class="step__title">${t(s.title)}</h3><p class="step__body">${t(s.body)}</p></div>
-<div class="step__media">${screenFrame(s.screen)}</div>
+<div class="step__media">${screenFrame(s.screen, { title: s.title })}</div>
 </li>`;
     })
     .join("\n");

@@ -1,52 +1,63 @@
-/**
- * The questions a buyer asks about an AI software factory. Every answer is made of sentences cognera.cz publishes
- * about Forge and its modules; none adds a claim. `mark` identifies the product logo shown with the answer.
- * Questions about the whole line use the Forge logo.
- */
+/** Buyer questions shared by the visible disclosures and their structured data. */
 export const FAQ = [
   {
     mark: "factory",
     q: "Co je AI továrna na software?",
-    a: "Forge je AI továrna na software od Cognery. Zadání dovede k hotovému, prověřenému kódu. Moduly k němu přidávají průzkum, zadání, ověření a nasazení.",
+    a: "Forge je AI továrna na software od Cognery. Řídí práci AI agentů od požadavku na GitHubu po změnu kódu. Tým na jednom místě vidí zadání, rozhodnutí, výsledky testů i to, co ještě musí ověřit.",
   },
   {
     mark: "rivet",
-    q: "Kdo rozhoduje o tom, co se sloučí a nasadí?",
-    a: "Vždy člověk. Bez schválení se nic nesloučí a změny slučuje člověk. Nasazení do produkce chce druhé potvrzení.",
+    q: "Kdo rozhoduje o sloučení a nasazení?",
+    a: "Ve výchozím nastavení rozhoduje člověk. Vlastník projektu může v Intake povolit automatické sloučení ověřené změny. Pro produkci je třeba samostatný souhlas. Předem ho lze udělit jen zvláštním pravidlem, které vyžaduje úspěšné ověření v Temperu a žádný blokující nález.",
   },
   {
-    mark: "forge",
-    q: "Co udělá Forge sám a kde čeká na mě?",
-    a: "Podle zadání připraví plán, napíše kód i testy a sám si práci zkontroluje. Kde je potřeba rozhodnout, počká na vás.",
+    mark: "intake",
+    q: "Musí zákazník dostat přístup ke zdrojovému kódu?",
+    a: "Nemusí. Intake může přijímat požadavky přes oddělený repozitář na GitHubu bez zdrojového kódu. Zákazník tam vidí stav i dotazy. Tým pracuje v repozitáři s kódem.",
   },
   {
     mark: "anvil",
     q: "Co když zadání není jasné?",
-    a: "Anvil přečte zadání a porovná ho se skutečným kódem projektu. Kde něco chybí nebo si zadání odporuje, položí otázku a nabídne odpověď. Zadání upraví až s vaším souhlasem.",
+    a: "Anvil porovná požadavek s kódem a zeptá se na nejasnosti. Třeba zda měsíční export zahrnuje i neuhrazené faktury. Odpověď se promítne do návrhu zadání a podmínek převzetí.",
+  },
+  {
+    mark: "forge",
+    q: "Můžeme si návrh vyzkoušet před vývojem?",
+    a: "Ano. Forge umí připravit klikací prototyp s ukázkovými daty. Zákazník projde scénáře i bez přístupu do Forge a předá týmu soubor s připomínkami ke konkrétní verzi návrhu.",
+  },
+  {
+    mark: "harness",
+    q: "Musíme přejít na nový AI harness?",
+    a: "Nemusíte. Forge můžete ovládat z libovolného harnessu s přístupem k příkazové řádce Forge nebo k soukromému API Supervisoru. Pokyny můžete zadat v jednom prostředí a kód nechat napsat v jiném. Agenta pro každý krok vybírá Cognera Harness. Další vývojový harness připojíte přes adaptér.",
+  },
+  {
+    mark: "harness",
+    q: "Jak Cognera Harness vybírá AI agenta?",
+    a: "Pro každý krok zohlední typ práce, riziko, potřebnou kvalitu a dostupnost účtů. Agenta a model můžete také zvolit sami. Pokud žádná dostupná volba nesplňuje pravidla, práce počká.",
   },
   {
     mark: "temper",
-    q: "Jak poznáme, že hotová aplikace funguje?",
-    a: "Temper ji projde jako člověk, klik po kliku ve skutečném prohlížeči, a u každého kroku pořídí snímek. Vizuální změny schvaluje člověk.",
+    q: "Co dokládá úspěšný test?",
+    a: "Temper ukazuje, které scénáře v prohlížeči prošly a co zachytil na snímcích. Pokud zadání vyžaduje i ruční kontrolu, Intake před uzavřením požadavku počká na její výsledek.",
   },
   {
     mark: "rivet",
-    q: "Jak probíhá nasazení?",
-    a: "Rivet nasadí jen to, co prošlo ověřením a co schválil člověk. Hotovo je teprve ve chvíli, kdy Rivet zkontroluje i živé prostředí. Nejistý výsledek se nevydává za úspěch.",
+    q: "Jak zjistíme, která verze běží v produkci?",
+    a: "V propojeném projektu Temper ověří konkrétní verzi a Rivet k ní připraví plán pro cílové prostředí. Po nasazení Rivet zkontroluje běžící aplikaci. V historii najdete výsledek i použitý plán.",
   },
   {
     mark: "bellows",
-    q: "Jak se pozná, co má smysl stavět?",
-    a: "Bellows hledá, co stojí za to postavit, a nápady podloží ověřenými zdroji. Když nic nenajde, řekne to na rovinu. O nápadu vždy rozhodne člověk.",
+    q: "Musíme mít hotové zadání?",
+    a: "Nemusíte. Bellows může nejdřív prozkoumat příležitost a dohledat zdroje. Když podklady nápad nepotvrdí, můžete se rozhodnout do vývoje vůbec neinvestovat.",
+  },
+  {
+    mark: "marketing",
+    q: "Co se dá po vydání nové funkce změřit?",
+    a: "Marketing propojí kampaň s konkrétním cílem. Po připojení GA4 lze sledovat třeba návštěvy z označených odkazů a vybrané akce návštěvníků. Chybějící údaje zůstanou odlišné od naměřené nuly.",
   },
   {
     mark: "factory",
-    q: "Kdo za Forge stojí?",
-    a: "Cognera. Forge vznikl v naší dílně a používáme ho na vlastní práci.",
-  },
-  {
-    mark: "factory",
-    q: "Jak začít?",
-    a: "Domluvte si ukázku přes formulář na cognera.cz.",
+    q: "Kde Forge běží?",
+    a: "Forge běží pod účtem jednoho uživatele na důvěryhodném počítači, případně v soukromé síti. Zákazník může zadávat požadavky přes GitHub a zkoušet prototypy u sebe, aniž by potřeboval přístup k tomuto počítači.",
   },
 ];

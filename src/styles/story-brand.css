@@ -31,7 +31,7 @@ html.js .story.is-motion .story__brand {
   }
 }
 
-@media print, (forced-colors: active) {
+@media print, (forced-colors: active), (max-height: 700px) {
   html.js .story.is-motion .story__brand {
     display: none;
   }

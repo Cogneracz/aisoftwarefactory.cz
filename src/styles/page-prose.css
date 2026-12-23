@@ -9,9 +9,9 @@
 }
 
 .prose__section {
+  scroll-margin-top: var(--spacing-200);
   display: grid;
   gap: var(--spacing-200);
-  scroll-margin-top: var(--spacing-900);
 }
 
 .prose__heading {

@@ -44,11 +44,102 @@
 }
 
 .promo__player {
-  scroll-margin-top: var(--spacing-900);
+  scroll-margin-top: var(--spacing-200);
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-xl);
   background: var(--surface);
+}
+
+.promo__guide {
+  margin-top: var(--spacing-75);
+  color: var(--ink-2);
+  font: var(--body-5);
+}
+
+.promo__guide .promo__captions {
+  float: right;
+}
+
+.promo__captions:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-50);
+  color: var(--ink-3);
+}
+
+.promo__captions select {
+  min-height: 44px;
+  padding-inline-end: var(--spacing-75);
+  color: var(--ink);
+  font: var(--body-4);
+  border: 0;
+  background: var(--bg);
+  cursor: pointer;
+}
+
+.promo__chapters summary {
+  width: fit-content;
+}
+
+.promo__chapters summary,
+.promo__chapters button {
+  min-height: 44px;
+  padding: var(--spacing-100) var(--spacing-50);
+  cursor: pointer;
+  font: var(--body-4);
+  color: var(--ink);
+}
+
+.promo__chapters summary time {
+  margin-left: var(--spacing-50);
+  color: var(--ink-3);
+}
+
+.promo__chapters button {
+  display: flex;
+  gap: var(--spacing-100);
+  border: 0;
+  background: transparent;
+}
+
+.promo__chapters button:disabled {
+  cursor: default;
+}
+
+.promo__chapters button:enabled time {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-50);
+}
+
+.promo__chapters button:hover:enabled,
+.promo__chapters summary:hover {
+  color: var(--accent);
+}
+
+.promo__chapters ol {
+  clear: both;
+  display: grid;
+  gap: var(--spacing-100);
+  padding: var(--spacing-100) var(--spacing-200) var(--spacing-300);
+  background: var(--panel);
+  border-radius: var(--radius-xl);
+}
+
+.promo__chapters p {
+  padding-inline: var(--spacing-50);
+}
+
+.promo__chapters > a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding-inline: var(--spacing-50);
+}
+
+.hero--promo .hero__grid:has(.promo__chapters[open]) {
+  align-items: start;
 }

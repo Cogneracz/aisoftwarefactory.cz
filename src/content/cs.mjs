@@ -1,7 +1,10 @@
 /** Everything the site says in Czech, in one object of the shape every language has (see ./index.mjs). */
+import { navigation } from "./navigation.mjs";
 import { FAQ } from "./faq.mjs";
 import { FORGE } from "./forge.mjs";
+import { HARNESS } from "./harness.mjs";
 import { HOME } from "./home.mjs";
+import { PROTOTYPE } from "./prototype.mjs";
 import { LEGAL, NOT_FOUND } from "./legal.mjs";
 import { LINE } from "./line.mjs";
 import { FILMS, OBJECTS } from "./media3d.mjs";
@@ -13,21 +16,26 @@ import { SCREENS } from "./screens.mjs";
 import { COGNERA, PRIMARY_ACTION, SITE, imprintLine } from "./site.mjs";
 
 export const CS = {
-  site: { name: SITE.name, statement: SITE.statement },
+  site: { name: SITE.name, statement: SITE.statement, shareAlt: "Forge od Cognery. AI továrna na software, ve které rozhodujete vy." },
   action: PRIMARY_ACTION,
-  nav: [
-    { page: "forge", label: "Forge" },
-    { page: "modules", label: "Moduly" },
-  ],
+  nav: navigation("cs"),
   ui: {
     skip: "Přeskočit na obsah",
+    viewer: {
+      title: "Ukázka z aplikace",
+      open: "Zvětšit snímek",
+      zoom: "Zvětšit",
+      fit: "Přizpůsobit",
+      close: "Zavřít",
+      error: "Snímek se nepodařilo načíst. Zkuste ho otevřít znovu.",
+    },
     navLabel: "Hlavní",
     menu: "Menu",
     footerLabel: "Patička",
     footerSite: "Web",
     footerModules: "Moduly",
     footerCognera: "Cognera",
-    home: "Továrna",
+    onPage: "Na této stránce",
     cogneraHome: "cognera.cz",
     references: "Reference",
     privacy: "Zásady ochrany osobních údajů",
@@ -43,14 +51,16 @@ export const CS = {
     tagModule: MODULE_TAG,
     taglineLabel: "Princip",
     /** The link to this language from a page in another one. */
-    language: { short: "CS", name: "Česky", switchLabel: "Zobrazit tuto stránku česky" },
+    language: { name: "Česky" },
   },
   cognera: COGNERA,
   imprint: imprintLine(),
   home: HOME,
+  prototype: PROTOTYPE,
   line: LINE,
   assembly: ASSEMBLY,
   forge: FORGE,
+  harness: HARNESS,
   modules: MODULES,
   modulesPage: MODULES_PAGE,
   story: STORY,

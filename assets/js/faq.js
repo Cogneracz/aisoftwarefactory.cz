@@ -9,6 +9,28 @@ export function stagePart(pointed, open, shown) {
   return null;
 }
 
+/** A long answer closing above the chosen question can move it behind the sticky header. */
+export function followCollapse(previous, question, view = window) {
+  const title = previous?.querySelector("summary");
+  if (!title || !view.ResizeObserver) return;
+  const events = new AbortController();
+  const observer = new view.ResizeObserver(() => {
+    if (events.signal.aborted) return;
+    if (previous.open || !question.parentElement?.open) return stop();
+    question.scrollIntoView({ block: "nearest", behavior: "instant" });
+    if (previous.getBoundingClientRect().bottom <= title.getBoundingClientRect().bottom + 1) stop();
+  });
+  function stop() {
+    observer.disconnect();
+    events.abort();
+  }
+  // A new gesture takes precedence, even if the answer is still collapsing.
+  for (const event of ["pointerdown", "touchmove", "wheel", "keydown"]) {
+    view.addEventListener(event, stop, { signal: events.signal, passive: true });
+  }
+  observer.observe(previous);
+}
+
 export function initFaq() {
   const stage = document.querySelector(".faq__stage");
   const items = [...document.querySelectorAll(".faq__item")];
@@ -26,6 +48,10 @@ export function initFaq() {
   for (const item of items) {
     item.addEventListener("toggle", show);
     const question = item.querySelector("summary");
+    question?.addEventListener("click", () => {
+      const previous = items.find((other) => other.open);
+      if (previous && items.indexOf(previous) < items.indexOf(item)) followCollapse(previous, question);
+    });
     // A fine pointer previews a question's part; touch only opens.
     question?.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "mouse") return;

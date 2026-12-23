@@ -76,10 +76,10 @@ html.js .scene:not(.is-static) .scene__steps {
 
 html.js .scene:not(.is-static) .scene__sticky {
   position: sticky;
-  top: var(--spacing-800);
+  top: var(--stage-offset);
   display: block;
-  height: calc(100vh - var(--spacing-800));
-  height: calc(100svh - var(--spacing-800));
+  height: calc(100vh - var(--stage-offset));
+  height: calc(100svh - var(--stage-offset));
   overflow: hidden;
 }
 
@@ -95,7 +95,7 @@ html.js .scene:not(.is-static) .scene__sticky {
 .scene__frame {
   position: relative;
   align-self: end;
-  width: min(100vw, calc((100svh - var(--spacing-800) - var(--spacing-900)) * 16 / 9));
+  width: min(100vw, calc((100svh - var(--stage-offset) - var(--spacing-900)) * 16 / 9));
   aspect-ratio: 16 / 9;
 }
 
@@ -110,8 +110,8 @@ html.js .scene:not(.is-static) .scene__sticky {
     linear-gradient(
       to right,
       transparent,
-      black clamp(0px, calc((100vw - min(100vw, calc((100svh - var(--spacing-800) - var(--spacing-900)) * 16 / 9))) / 2), var(--spacing-800)),
-      black calc(100% - clamp(0px, calc((100vw - min(100vw, calc((100svh - var(--spacing-800) - var(--spacing-900)) * 16 / 9))) / 2), var(--spacing-800))),
+      black clamp(0px, calc((100vw - min(100vw, calc((100svh - var(--stage-offset) - var(--spacing-900)) * 16 / 9))) / 2), var(--spacing-800)),
+      black calc(100% - clamp(0px, calc((100vw - min(100vw, calc((100svh - var(--stage-offset) - var(--spacing-900)) * 16 / 9))) / 2), var(--spacing-800))),
       transparent
     );
   -webkit-mask-composite: source-in;
@@ -120,8 +120,8 @@ html.js .scene:not(.is-static) .scene__sticky {
     linear-gradient(
       to right,
       transparent,
-      black clamp(0px, calc((100vw - min(100vw, calc((100svh - var(--spacing-800) - var(--spacing-900)) * 16 / 9))) / 2), var(--spacing-800)),
-      black calc(100% - clamp(0px, calc((100vw - min(100vw, calc((100svh - var(--spacing-800) - var(--spacing-900)) * 16 / 9))) / 2), var(--spacing-800))),
+      black clamp(0px, calc((100vw - min(100vw, calc((100svh - var(--stage-offset) - var(--spacing-900)) * 16 / 9))) / 2), var(--spacing-800)),
+      black calc(100% - clamp(0px, calc((100vw - min(100vw, calc((100svh - var(--stage-offset) - var(--spacing-900)) * 16 / 9))) / 2), var(--spacing-800))),
       transparent
     );
   mask-composite: intersect;
@@ -240,7 +240,7 @@ html.js .scene:not(.is-static) .scene__sticky {
   .scene__frame {
     grid-row: 2;
     align-self: auto;
-    width: min(100vw, calc((100svh - var(--spacing-800) - var(--spacing-600) - var(--spacing-500)) * 4 / 5));
+    width: min(100vw, calc((100svh - var(--stage-offset) - var(--spacing-600) - var(--spacing-500)) * 4 / 5));
     aspect-ratio: 4 / 5;
   }
 

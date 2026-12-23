@@ -18,6 +18,8 @@ class Control extends EventTarget {
 function setup({ saved, project = "testid", blocked = false, failWrite = false, failRemove = false, cookie = "", origin = "https://aisoftwarefactory.cz" } = {}) {
   const panel = new Control({ project, origin: "https://aisoftwarefactory.cz" });
   const opener = new Control();
+  const footer = { append(element) { this.panel = element; } };
+  opener.closest = (selector) => selector === ".site-footer__legal" ? footer : null;
   const allow = new Control({ choice: "granted" });
   const decline = new Control({ choice: "denied" });
   const scripts = [];
@@ -47,21 +49,49 @@ function setup({ saved, project = "testid", blocked = false, failWrite = false, 
     },
   });
   initMeasurement(doc, win);
-  return { doc, win, opener, panel, allow, decline, scripts, cookieWrites, reloads: () => reloads, saved: () => record };
+  return { doc, win, opener, footer, panel, allow, decline, scripts, cookieWrites, reloads: () => reloads, saved: () => record };
 }
 const snapshot = (value, expires = Date.now() + 100000) => JSON.stringify({ value, expires });
+
+test("reopening before the first decision moves the same notice and preserves a blocked storage choice", () => {
+  const ctx = setup({ blocked: true });
+  ctx.opener.click();
+  assert.equal(ctx.footer.panel, ctx.panel);
+  assert.equal(ctx.decline.focused, true);
+  ctx.decline.click();
+  ctx.win.dispatchEvent(new Event("pageshow"));
+  assert.equal(ctx.panel.hidden, true);
+  assert.equal(ctx.opener.focused, true);
+  assert.deepEqual(ctx.scripts, []);
+});
+
+test("a missing footer wrapper leaves the choices usable in their original location", () => {
+  const ctx = setup({ saved: snapshot("denied") });
+  ctx.opener.closest = () => null;
+  ctx.opener.click();
+  assert.equal(ctx.panel.hidden, false);
+  assert.equal(ctx.decline.focused, true);
+  ctx.decline.click();
+  assert.equal(ctx.opener.focused, true);
+  assert.deepEqual(ctx.scripts, []);
+});
 
 test("the notice and footer offer consent again after refusal; nothing loads until acceptance", () => {
   const ctx = setup();
   assert.equal(ctx.panel.hidden, false);
+  assert.equal(ctx.opener.attributes["aria-expanded"], "false");
   assert.equal(ctx.win.clarity, undefined);
   ctx.decline.click();
   assert.equal(ctx.panel.hidden, true);
   assert.deepEqual(ctx.scripts, []);
   assert.equal(JSON.parse(ctx.saved()).value, "denied");
   ctx.opener.click();
+  assert.equal(ctx.footer.panel, ctx.panel);
+  assert.equal(ctx.opener.attributes["aria-expanded"], "true");
   assert.equal(ctx.decline.focused, true);
   ctx.allow.click();
+  assert.equal(ctx.opener.attributes["aria-expanded"], "false");
+  assert.equal(ctx.opener.focused, true);
   initMeasurement(ctx.doc, ctx.win);
   ctx.win.dispatchEvent(new Event("pageshow"));
   assert.equal(ctx.scripts.length, 1);
@@ -151,9 +181,9 @@ test("both languages render the matching privacy destination and choices only fo
   const cs = withLocale("cs", () => consentPanel("project123"));
   const en = withLocale("en", () => consentPanel("project123"));
   assert.match(cs, /Odmítnout/);
-  assert.match(cs, /href="\/provozovatel\/"/);
+  assert.match(cs, /href="\/provozovatel\/#soukromi"/);
   assert.match(en, /Decline/);
-  assert.match(en, /href="\/en\/operator\/"/);
+  assert.match(en, /href="\/en\/operator\/#privacy"/);
   for (const panel of [cs, en]) {
     assert.match(panel, /<details>\s*<summary id="measurement-title">Cookies<\/summary>\s*<p>[^<]*Microsoft Clarity[^<]*<a /);
     assert.match(panel, /<\/details>\s*<div class="consent-panel__actions">\s*<button [^>]*data-choice="denied"[^>]*>[^<]+<\/button>\s*<button [^>]*data-choice="granted"/);

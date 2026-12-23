@@ -15,6 +15,7 @@
 import { attrs, cls, need, t } from "../lib/html.mjs";
 import { content } from "../content/index.mjs";
 import { LINE_ORDER, LINE_STORY_STEPS } from "../content/line.mjs";
+import { STORY_ORDER } from "../content/story.mjs";
 import { STORY_ID, STORY_SCRIPT } from "../lib/lang-switch.mjs";
 import { icon } from "./icons.mjs";
 import { inModuleOrder } from "./module-card.mjs";
@@ -41,7 +42,7 @@ function chapter({ slug, name, headline, steps, more }, count, level) {
     for (const key of ["title", "screen"]) need(step?.[key], `Step ${index + 1} of ${name}: its ${key}`);
     return `<li${attrs({ class: cls("story__step", index === 0 && "is-current") })}><h${level + 1} class="story__step-title">${t(step.title)}</h${level + 1}></li>`;
   }).join("");
-  const screens = steps.map((s, k) => screenFrame(s.screen, { className: cls("story__screen", k === 0 && "is-current") })).join("");
+  const screens = steps.map((s, k) => screenFrame(s.screen, { title: s.title, className: cls("story__screen", k === 0 && "is-current") })).join("");
   const note = slug === "harness" ? `\n${harnessExample(content().story.harnessNote)}` : "";
   const link = more ? `\n<a class="link link--out story__more" href="${t(more.href)}">${arrowLabel(more.label, icon("arrow-up-right", { size: 14 }))}</a>` : "";
   return `<section class="story__chapter" id="${slug}" aria-labelledby="${slug}-title">
@@ -77,13 +78,14 @@ ${chapters.map((c) => chapter(c, steps, level)).join("\n")}
 <script>${STORY_SCRIPT}</script>`;
 }
 
-/** The story of `modules` (the five, in the line's order); throws for a missing step, screen or label. */
+/** The chapters with product screenshots. Intake and Marketing have separate walkthroughs. */
 export function moduleStory(modules, { moreLabel, label } = {}) {
   if (typeof moreLabel !== "function") throw new Error("The story needs the label of each chapter's outward link");
   const c = content();
   const steps = c.story?.steps;
   if (!steps) throw new Error("The story's steps are missing from the content");
-  const chapters = inModuleOrder(modules).map((m) => ({
+  const parts = [...inModuleOrder(modules), c.line.base];
+  const chapters = STORY_ORDER.map((slug) => parts.find((part) => part.slug === slug)).map((m) => ({
     slug: m.slug,
     name: m.name,
     headline: m.headline,

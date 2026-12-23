@@ -22,7 +22,8 @@ export function gateTransition(win) {
   var doc = win.document;
   var from = "";
   try {
-    from = new URL(doc.referrer).pathname;
+    var referrer = new URL(doc.referrer);
+    if (referrer.origin === win.location.origin) from = referrer.pathname;
   } catch (e) {
     from = "";
   }
@@ -45,12 +46,38 @@ export function gateTransition(win) {
     hold.setAttribute("blocking", "render");
     doc.head.appendChild(hold);
   }
+  // Both documents must opt in before capture. Ordinary links should never trigger a page snapshot.
+  if (!doc.head || !links.length || !("CSSViewTransitionRule" in win)) return switched;
+  var rule;
+  var leaving = false;
+  function optIn(active) {
+    if (!active && rule) {
+      rule.remove();
+      rule = null;
+    }
+    if (!active || rule || win.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    rule = doc.createElement("style");
+    rule.media = "(prefers-reduced-motion: no-preference)";
+    rule.textContent = "@view-transition { navigation: auto; }";
+    doc.head.appendChild(rule);
+  }
+  optIn(switched);
+  win.__setLanguageSwitch = function (active) {
+    leaving = active;
+    optIn(active);
+  };
   win.addEventListener("pageswap", function (event) {
-    if (event.viewTransition && !win.__lang) event.viewTransition.skipTransition();
-    win.__lang = false;
+    if (event.viewTransition && !leaving) event.viewTransition.skipTransition();
+    leaving = false;
   });
   win.addEventListener("pagereveal", function (event) {
-    if (event.viewTransition && !switched) event.viewTransition.skipTransition();
+    var transition = event.viewTransition;
+    if (transition && !switched) transition.skipTransition();
+    function settle() {
+      if (!leaving) optIn(false);
+    }
+    if (transition) transition.finished.then(settle, settle);
+    else settle();
   });
   return switched;
 }

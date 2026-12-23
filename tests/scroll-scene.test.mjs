@@ -33,8 +33,8 @@ test("expected: the line's six stops are the five steps with their decisions, th
     "Schválíte změny zadání.",
     "Rozhodnete, které změny se sloučí.",
     "Změny vzhledu schválíte podle snímků.",
-    "Nasazení do produkce potvrdíte podruhé.",
-    "Agenta vyberete sami nebo podle doporučení.",
+    "Zkontrolujete verzi i cílové prostředí.",
+    "Agenta vybere Harness nebo ho určíte sami.",
   ]);
   const english = lineCaptions(content("en"));
   assert.deepEqual(english.map((c) => c.name), ["Research", "Spec", "Build", "Verify", "Deploy", "Foundation"]);
@@ -62,11 +62,11 @@ test("expected: the line scene names its own frames, per language, and has no li
   assert.deepEqual(railOf(html), ["Průzkum", "Zadání", "Vývoj", "Ověření", "Nasazení", "Základ"]);
   assert.deepEqual([...html.matchAll(/data-at="([\d.]+)"/g)].map((x) => Number(x[1])), [0, 0.188, 0.349, 0.52, 0.681, 0.848]);
   assert.ok(html.includes("/assets/media/scenes/line-cs/steps/large-1.webp") && !html.includes("scene-more"));
-  assert.ok(plain(html).includes("Pět kroků. Pět rozhodnutí."));
+  assert.ok(plain(html).includes(content("cs").line.heading));
   const en = content("en");
   const english = withLocale("en", () => scrollScene({ id: "linka", scene: "line-en", eyebrow: en.line.eyebrow, heading: en.line.heading, lead: en.line.lead, label: en.line.label, captions: lineCaptions(en), manifest: sceneManifest("line-en") }));
   assert.ok(english.includes('data-scene="line-en"') && english.includes("/assets/media/scenes/line-en/steps/small-3.avif"));
-  assert.ok(plain(english).includes("Five steps. Five decisions.") && plain(english).includes("Build. You decide what gets merged."));
+  assert.ok(plain(english).includes(content("en").line.heading) && plain(english).includes("Build. You decide what gets merged."));
 });
 
 test("expected: a caption's words are separate units, the name leading, and read as the plain sentence", () => {

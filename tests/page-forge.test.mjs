@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { stepSequence } from "../src/components/step-sequence.mjs";
 import { FORGE } from "../src/content/forge.mjs";
-import { built, currentNav, h1, h2s, main, plain, primaryButtons, sectionIds } from "./lib/pages.mjs";
+import { built, currentNav, h1, h2s, hrefs, main, plain, primaryButtons, sectionIds } from "./lib/pages.mjs";
 
 const html = built("/forge/");
 
@@ -17,11 +17,11 @@ test("expected: the page opens with what Forge does and one action", () => {
 });
 
 test("expected: six steps from brief to merge, then how Forge works, proof and the closing action", () => {
-  assert.deepEqual(sectionIds(html), ["postup", "prace", "cognera", "ukazka"]);
-  assert.deepEqual(h2s(html), ["Od zadání po sloučení.", "Jak Forge pracuje.", "Továrna, ve které sami pracujeme.", "Ukažte nám svůj backlog."]);
+  assert.deepEqual(sectionIds(html), ["prototyp", "postup", "prace", "cognera", "ukazka"]);
+  assert.deepEqual(h2s(html), ["Nejdřív si změnu vyzkoušíte.", "Od zadání po sloučení.", "Když na sebe změny navazují.", "Továrna, ve které sami pracujeme.", FORGE.closing.heading]);
   const steps = [...html.matchAll(/<h3 class="step__title">([^<]+)</g)].map((m) => m[1].replace(/&nbsp;/g, " "));
   assert.deepEqual(steps, ["Zadání.", "Plán ke schválení.", "Kód a testy.", "Kontrola kódu.", "Ověření v prohlížeči.", "Sloučení."]);
-  assert.ok(plain(main(html)).includes("Změny sloučí až člověk tlačítkem „Merge“."));
+  assert.ok(plain(main(html)).includes(FORGE.steps.lead));
   const last = main(html).slice(main(html).lastIndexOf("<section"));
   assert.deepEqual(primaryButtons(last), [{ href: "https://cognera.cz/#contact-form", label: "Domluvit ukázku" }]);
 });
@@ -34,16 +34,17 @@ test("edge: two picture shapes share the sequence; claims stay as published", ()
   for (const word of ["vždy zkontroluje", "každou změnu", "automaticky sloučí", "pull request"]) assert.equal(text.includes(word), false, word);
 });
 
-test("expected: Forge links agent selection to the local Harness chapter and describes human review in T3 Code", () => {
-  for (const [path, destination, selection, review] of [
-    ["/forge/", "/moduly/", "nám doporučí vhodného agenta", "V T3 Code pak porovnáme změny se zadáním a zkontrolujeme výsledky testů."],
-    ["/en/forge/", "/en/modules/", "recommends an agent", "We use T3 Code to compare the changes with the brief and review the test results."],
-  ]) {
-    const work = main(built(path)).split('id="prace"')[1].split("</section>")[0];
-    assert.ok(work.includes(`href="${destination}#harness">Cognera Harness</a>`));
-    assert.ok(plain(work).includes(`Cognera Harness ${selection}`));
-    assert.ok(plain(work).includes(review));
-    assert.ok(main(built(destination)).includes('id="harness"'));
+test("expected: Forge links to the local Harness page and the example in the same language", () => {
+  for (const [path, destination, sample] of [["/forge/", "/harness/", "/#prototyp"], ["/en/forge/", "/en/harness/", "/en/#prototyp"]]) {
+    const body = main(built(path));
+    const work = body.split('id="prace"')[1].split("</section>")[0];
+    assert.ok(work.includes(`href="${destination}">Cognera Harness</a>`));
+    assert.ok(hrefs(work).includes(`${destination}#operator`));
+    assert.match(plain(work), /Supervisor/);
+    assert.ok(main(built(destination)).includes('id="operator"'));
+    assert.ok(main(built(destination)).includes('id="t3-code"'));
+    assert.ok(body.includes(`href="${sample}"`));
+    assert.ok(main(built(sample.split("#")[0])).includes('id="prototyp"'));
   }
 });
 

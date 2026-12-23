@@ -1,6 +1,6 @@
 /** The modules' story in English (src/content/story.mjs): short captions for the same product screens. */
 export const STORY_EN = {
-  harnessNote: { title: "T3 Code in Forge", body: "We compare code to the brief." },
+  harnessNote: { title: "One example", body: "We check Forge results in T3 Code." },
   steps: {
     bellows: [
       { title: "Research questions", screen: "bellows-step-b" },

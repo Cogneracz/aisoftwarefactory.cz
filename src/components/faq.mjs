@@ -42,7 +42,7 @@ export function partName(mark) {
   const c = content();
   if (mark === "factory") return { name: need(c.site?.name, "The site's name"), role: "", ghost: "Forge" };
   if (mark === "forge") return { name: "Forge", role: need(c.forge?.hero?.tag, "Forge's role"), ghost: "Forge" };
-  const module = c.modules.find((m) => m.slug === mark);
+  const module = mark === c.line.base.slug ? c.line.base : c.modules.find((m) => m.slug === mark);
   if (!module) throw new Error(`Not a part of the factory: ${JSON.stringify(mark)}`);
   return { name: module.name, role: module.role, ghost: module.name };
 }

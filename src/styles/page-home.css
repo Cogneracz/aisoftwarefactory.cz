@@ -41,6 +41,7 @@
 
 .line__head {
   padding-top: var(--spacing-700);
+  padding-bottom: var(--spacing-300);
 }
 
 .line__head .section__head {
@@ -48,6 +49,39 @@
   margin-bottom: var(--spacing-0);
   align-items: center;
   text-align: center;
+}
+
+@media (max-width: 550px) {
+  .line .story[data-story-steps]:not(.is-motion) .story__progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-50);
+  }
+
+  .line .story:not(.is-motion) .story__mark {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* Leave a full target for each of the six chapter links on narrow phones. */
+@media (max-width: 479px) and (orientation: portrait) {
+  html.js .line .story.is-motion .story__progress {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content;
+    gap: var(--spacing-50) var(--spacing-75);
+    bottom: var(--spacing-50);
+  }
+
+  html.js .line .story.is-motion .story__mark {
+    padding-block: var(--spacing-25);
+    align-content: center;
+    text-align: center;
+  }
+
+  html.js .line .story.is-motion .story__chapter {
+    padding-bottom: var(--spacing-900);
+  }
 }
 
 @media (min-width: 1024px) {

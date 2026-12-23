@@ -30,6 +30,10 @@
   color: var(--ink);
 }
 
+.hero__line {
+  display: block;
+}
+
 .hero__line + .hero__line {
   color: var(--ink-soft);
 }
@@ -79,7 +83,7 @@
 .hero--stacked .hero__copy {
   position: relative;
   z-index: 1;
-  width: min(100% - 2 * var(--spacing-200), var(--container));
+  width: min(var(--container), 100% - 2 * var(--spacing-200));
   margin-inline: auto;
 }
 
@@ -106,10 +110,14 @@
   padding-bottom: var(--spacing-500);
 }
 
-/* Entrance on load, CSS only: the copy rises in reading order; the picture moves but is never faded. */
+/* Keep the copy at full contrast while it rises. Links stay in their final position from the first paint. */
 .hero__copy > * {
   animation: rise var(--dur-move) var(--ease) both;
   animation-delay: calc(var(--i, 0) * var(--stagger));
+}
+
+.hero__copy > :has(a, button) {
+  animation: none;
 }
 
 .hero__media {
@@ -146,7 +154,7 @@ html.is-lang-arrival :is(.hero__copy > *, .hero__media) {
 
 @media (min-width: 768px) {
   .hero--stacked .hero__copy {
-    width: min(100% - 2 * var(--spacing-400), var(--container));
+    width: min(var(--container), 100% - 2 * var(--spacing-400));
   }
 
   .hero--stacked .film {
@@ -155,10 +163,6 @@ html.is-lang-arrival :is(.hero__copy > *, .hero__media) {
 
   .hero__title {
     font: var(--display-4);
-  }
-
-  .hero__line {
-    display: block;
   }
 
   .hero__lead {

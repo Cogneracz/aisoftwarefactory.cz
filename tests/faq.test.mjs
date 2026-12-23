@@ -14,13 +14,13 @@ const decode = (s) => s.replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(
 const visible = (html) =>
   [...html.matchAll(/<span class="faq__q">(.*?)<\/span>.*?<div class="faq__answer"><p>(.*?)<\/p>/gs)].map((m) => ({ q: decode(m[1]), a: decode(m[2]) }));
 
-test("expected: nine questions render as native disclosures sharing one name, the first open", () => {
+test("expected: twelve questions render as native disclosures sharing one name, the first open", () => {
   const html = faq({ heading: "Časté otázky", items: FAQ });
-  assert.equal(FAQ.length, 9);
-  assert.equal((html.match(/<details class="faq__item" name="faq"/g) ?? []).length, 9);
+  assert.equal(FAQ.length, 12);
+  assert.equal((html.match(/<details class="faq__item" name="faq"/g) ?? []).length, FAQ.length);
   assert.equal((html.match(/<details class="faq__item" name="faq" data-mark="[a-z]+" open>/g) ?? []).length, 1);
-  // Numbered in large type: 01 to 09.
-  assert.deepEqual([...html.matchAll(/<span class="faq__number" aria-hidden="true">(\d+)<\/span>/g)].map((m) => m[1]), ["01", "02", "03", "04", "05", "06", "07", "08", "09"]);
+  // Numbered in large type: 01 to 12.
+  assert.deepEqual([...html.matchAll(/<span class="faq__number" aria-hidden="true">(\d+)<\/span>/g)].map((m) => m[1]), ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]);
   assert.ok(html.indexOf(" open>") < html.indexOf("Kdo rozhoduje"));
 });
 
@@ -56,7 +56,7 @@ test("error: five or thirteen questions, a question without a question mark and 
 test("expected: the stage shows one layer per part the answers are about, the first question's part in front", () => {
   const html = faq({ heading: "Časté otázky", items: FAQ });
   const layers = [...html.matchAll(/<div class="faq__layer( is-current)?" data-mark="([a-z]+)">/g)].map((m) => [m[2], Boolean(m[1])]);
-  assert.deepEqual(layers, [["factory", true], ["rivet", false], ["forge", false], ["anvil", false], ["temper", false], ["bellows", false]]);
+  assert.deepEqual(layers, [["factory", true], ["rivet", false], ["intake", false], ["anvil", false], ["forge", false], ["harness", false], ["temper", false], ["bellows", false], ["marketing", false]]);
   assert.ok(html.includes('<div class="faq__stage" aria-hidden="true">'));
   // Each stage and narrow-screen answer uses the same official mark.
   for (const { mark } of FAQ) {
@@ -89,7 +89,7 @@ test("edge: English names the parts in English; with every question closed the s
   assert.equal(stagePart(null, null, "temper"), "temper");
   assert.equal(stagePart("", undefined, "temper"), "temper");
   assert.deepEqual(partName("forge").ghost, "Forge");
-  assert.deepEqual(FAQ_MARKS, ["factory", "forge", "bellows", "anvil", "temper", "rivet", "harness"]);
+  assert.deepEqual(FAQ_MARKS, ["factory", "forge", "bellows", "anvil", "temper", "rivet", "harness", "intake", "marketing"]);
 });
 
 test("error: a question without its part, or with a part the factory does not have, stops the build", () => {

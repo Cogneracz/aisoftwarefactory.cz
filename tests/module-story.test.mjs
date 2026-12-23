@@ -15,12 +15,12 @@ const mark = (slug) => productMark(slug, { className: "story__logo", tile: false
 const story = (locale, modules) => withLocale(locale, () => moduleStory(modules ?? content().modules, { moreLabel: content().modulesPage.moreLabel }));
 const chapter = (html, slug) => html.slice(html.indexOf(`id="${slug}"`), html.indexOf("</section>", html.indexOf(`id="${slug}"`)));
 
-test("expected: one chapter per module in the line's order, each with three published steps and their screens", () => {
+test("expected: one chapter per featured product in the line's order, each with three published steps and their screens", () => {
   const html = story("cs");
   assert.deepEqual([...html.matchAll(/<section class="story__chapter" id="([a-z]+)"/g)].map((m) => m[1]), STORY_ORDER);
   const rivet = chapter(html, "rivet");
   const text = plain(rivet);
-  for (const part of ["Rivet", "Poběží přesně to, co jste schválili.", "Plán nasazení", "Schválení verze", "Kontrola po nasazení", "Více o modulu Rivet na cognera.cz"]) assert.ok(text.includes(part), part);
+  for (const part of ["Rivet", "Která verze skutečně běží?", "Plán nasazení", "Schválení verze", "Kontrola po nasazení", "Více o modulu Rivet na cognera.cz"]) assert.ok(text.includes(part), part);
   for (const screen of ["rivet-step-a", "rivet-step-c", "rivet-step-d"]) assert.ok(rivet.includes(`/assets/media/screens/${screen}.webp`), screen);
   assert.ok(rivet.includes('href="https://cognera.cz/rivet"'));
   assert.equal((rivet.match(/<h2 /g) ?? []).length, 1);
@@ -70,10 +70,10 @@ test("edge: in motion all three screens are stacked in place, so the second and 
 const line = (locale = "cs", extra) => withLocale(locale, () => lineStory(content().line, extra));
 
 test("expected: both stories show a single T3 Code example in Harness, outside the rotating steps", () => {
-  for (const [locale, title, body] of [
-    ["cs", "T3 Code ve Forge", "Kód porovnáváme se zadáním."],
-    ["en", "T3 Code in Forge", "We compare code to the brief."],
-  ]) {
+  for (const locale of ["cs", "en"]) {
+    const { title, body } = content(locale).story.harnessNote;
+    assert.match(body, /T3 Code/);
+    assert.doesNotMatch(title, /T3 Code/);
     for (const html of [line(locale), story(locale)]) {
       const harness = chapter(html, "harness");
       assert.equal((html.match(/class="story__practice"/g) ?? []).length, 1);
@@ -141,7 +141,7 @@ test("edge: Forge stands in the middle as the core with its own steps; English t
   assert.ok(forge.includes(mark("forge")));
   assert.ok(forge.includes("/assets/media/screens/forge-plan.webp") && forge.includes("/assets/media/screens/forge-tile-a.webp"));
   const english = line("en");
-  assert.ok(plain(chapter(english, "rivet")).includes("Rivet Confirm again before production. Release approval Deployment checks"));
+  assert.ok(plain(chapter(english, "rivet")).includes("Rivet Review the release and its target. Release approval Deployment checks"));
   assert.deepEqual([...english.matchAll(/<section class="story__chapter" id="([a-z]+)"/g)].map((m) => m[1]), LINE_CHAPTERS);
   // Three steps are the default: the modules' story names no step count.
   const modules = story("cs");
@@ -220,7 +220,7 @@ test("error: on the stage a step never shows through a chapter that is off stage
 
 test("edge: Cognera Harness explains the choice of agent before showing the result check", () => {
   const harness = plain(chapter(line("en"), "harness"));
-  assert.ok(harness.includes("Cognera Harness Pick an agent or use the recommendation. Recommended agent Result check"));
+  assert.ok(harness.includes("Cognera Harness Let Harness choose or set the agent yourself. Recommended agent Result check"));
 });
 
 test("error: a line without its base, decision or two screen picks stops the build", () => {

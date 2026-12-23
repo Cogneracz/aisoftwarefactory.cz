@@ -28,10 +28,19 @@
 /* Modules already have an index. The static home story uses ordinary fragment links. */
 .story[data-story-steps]:not(.is-motion) .story__progress {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: var(--spacing-100) var(--spacing-300);
-  width: min(100% - 2 * var(--spacing-200), var(--container));
+  width: min(var(--container), 100% - 2 * var(--spacing-200));
   margin-inline: auto;
+}
+
+.story:not(.is-motion) .story__mark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font: var(--body-4);
+  text-underline-offset: 4px;
 }
 
 .story__identity {
@@ -105,13 +114,13 @@
 
 html.js .story.is-motion .story__track {
   position: relative;
-  height: calc(var(--chapters) * var(--steps, 3) * 60svh + 100svh - var(--spacing-800));
+  height: calc(var(--chapters) * var(--steps, 3) * 60svh + 100svh - var(--stage-offset));
 }
 
 html.js .story.is-motion .story__stage {
   position: sticky;
-  top: var(--spacing-800);
-  height: calc(100svh - var(--spacing-800));
+  top: var(--stage-offset);
+  height: calc(100svh - var(--stage-offset));
   overflow: hidden;
 }
 
@@ -244,7 +253,7 @@ html.js .story.is-motion .story__progress {
   grid-auto-flow: column;
   grid-auto-columns: minmax(min-content, 1fr);
   gap: var(--spacing-50);
-  width: min(100% - 2 * var(--spacing-75), var(--container));
+  width: min(var(--container), 100% - 2 * var(--spacing-75));
   transform: translateX(-50%);
 }
 
@@ -303,7 +312,7 @@ html.js .story.is-motion .story__mark:hover {
   html.js .story.is-motion .story__progress {
     bottom: var(--spacing-300);
     gap: var(--spacing-100);
-    width: min(100% - 2 * var(--spacing-400), var(--container));
+    width: min(var(--container), 100% - 2 * var(--spacing-400));
   }
 }
 

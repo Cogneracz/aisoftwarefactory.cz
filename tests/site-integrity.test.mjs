@@ -30,7 +30,7 @@ const idsOf = new Map([...html].map(([path, page]) => [path, ids(page)]));
 const context = (path, extra = {}) => ({ path, origin: SITE.origin, files, idsOf, allowedHosts: ALLOWED_EXTERNAL_HOSTS, ...extra });
 
 test("expected: every built page meets the baseline and every link, anchor and picture resolves", () => {
-  assert.equal(PAGES.length, 9);
+  assert.equal(PAGES.length, 13);
   for (const p of PAGES) assert.deepEqual(pageProblems(html.get(p.path), context(p.path, { noindex: p.path === "/404.html", lang: p.locale })), [], p.path);
 });
 
@@ -58,16 +58,20 @@ test("expected: all initial resources are local and only the consent controller 
   assert.equal(/@import/.test(css), false);
 });
 
-test("edge: the sitemap lists the four content pages in both languages, robots keeps crawlers out of the source", () => {
+test("edge: the sitemap lists the six content pages in both languages, robots keeps crawlers out of the source", () => {
   const locs = [...built.get("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepEqual(locs, [
     "https://aisoftwarefactory.cz/",
     "https://aisoftwarefactory.cz/forge/",
     "https://aisoftwarefactory.cz/moduly/",
+    "https://aisoftwarefactory.cz/harness/",
+    "https://aisoftwarefactory.cz/video/",
     "https://aisoftwarefactory.cz/provozovatel/",
     "https://aisoftwarefactory.cz/en/",
     "https://aisoftwarefactory.cz/en/forge/",
     "https://aisoftwarefactory.cz/en/modules/",
+    "https://aisoftwarefactory.cz/en/harness/",
+    "https://aisoftwarefactory.cz/en/video/",
     "https://aisoftwarefactory.cz/en/operator/",
   ]);
   const robots = built.get("robots.txt");
@@ -88,11 +92,15 @@ test("error: a third-party resource, a relative address, a dead anchor and an un
     [home.replace("<main", '<figure data-film-large="https://cdn.example.com/ambient.mp4"></figure><main'), /not root-relative: https:\/\/cdn\.example\.com/],
     [home.replace('poster="/assets/media/film/forge-relay-poster.webp"', 'poster="https://cdn.example.com/poster.webp"'), /resource is not root-relative/],
     [home.replace('src="/assets/media/film/forge-relay-en.vtt"', 'src="/assets/missing.vtt"'), /resource is missing on disk/],
+    [home.replace('src="/assets/media/film/forge-relay-cs.vtt"', 'src="/assets/missing.vtt"'), /resource is missing on disk/],
+    [home.replace('src="/assets/media/film/forge-relay-mobile.mp4"', 'src="/assets/missing.mp4"'), /resource is missing on disk/],
     [home.replace('src="/assets/media/film/forge-relay.mp4"', 'src="relative.mp4"'), /resource is not root-relative/],
     [home.replace('href="/assets/media/film/forge-relay.mp4" download', 'href="/assets/missing.mp4" download'), /download is missing on disk/],
     [home.replace("<main", "<h1>Druhý</h1><main"), /expected one h1, found 2/],
     [home.replace("<main", '<a href="https://example.com/">x</a><main'), /host that is not allowed/],
     [home.replace("<main", '<a href="/forge/" target="_blank">x</a><main'), /opens a new window/],
+    [home.replace("<main", '<a href="/video/?t=99">x</a><main'), /unknown internal query/],
+    [home.replace("<main", '<a href="/forge/?t=8">x</a><main'), /unknown internal query/],
     [home.replace("<main", "<p>napiste@example.com</p><main"), /e-mail address in plain text/],
     [home.replace("<main", '<button onclick="x()">x</button><main'), /inline event handler/],
     [home.replace('<html lang="cs">', '<html lang="en">'), /lang="cs"/],

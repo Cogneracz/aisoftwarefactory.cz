@@ -3,24 +3,35 @@ import { SITE } from "../site.mjs";
 import { FILMS_EN, OBJECTS_EN, SCREENS_EN } from "./media.mjs";
 import { REFERENCES_EN } from "./references.mjs";
 import { STORY_EN } from "./story.mjs";
-import { ACTION_EN, ASSEMBLY_EN, COGNERA_EN, FAQ_EN, FORGE_EN, HOME_EN, IMPRINT_EN, LEGAL_EN, LINE_EN, MODULES_EN, MODULES_PAGE_EN } from "./pages.mjs";
+import { ACTION_EN, ASSEMBLY_EN, COGNERA_EN, HOME_EN, IMPRINT_EN, LEGAL_EN, LINE_EN } from "./pages.mjs";
+import { MODULES_EN, MODULES_PAGE_EN } from "./modules.mjs";
+import { HARNESS_EN } from "./harness.mjs";
+import { FORGE_EN } from "./forge.mjs";
+import { navigation } from "../navigation.mjs";
+import { FAQ_EN } from "./faq.mjs";
+import { PROTOTYPE_EN } from "./prototype.mjs";
 
 export const EN = {
-  site: { name: SITE.name, statement: "Forge is the AI software factory from Cognera." },
+  site: { name: SITE.name, statement: "Forge is the AI software factory from Cognera.", shareAlt: "Forge by Cognera. The AI software factory where you decide." },
   action: ACTION_EN,
-  nav: [
-    { page: "forge", label: "Forge" },
-    { page: "modules", label: "Modules" },
-  ],
+  nav: navigation("en"),
   ui: {
     skip: "Skip to content",
+    viewer: {
+      title: "Product screenshot",
+      open: "Enlarge screenshot",
+      zoom: "Zoom in",
+      fit: "Fit to window",
+      close: "Close",
+      error: "The screenshot could not load. Try opening it again.",
+    },
     navLabel: "Main",
     menu: "Menu",
     footerLabel: "Footer",
     footerSite: "Site",
     footerModules: "Modules",
     footerCognera: "Cognera",
-    home: "Factory",
+    onPage: "On this page",
     cogneraHome: "cognera.cz",
     references: "Case studies",
     privacy: "Privacy policy",
@@ -35,14 +46,16 @@ export const EN = {
     },
     tagModule: "Module",
     taglineLabel: "Principle",
-    language: { short: "EN", name: "English", switchLabel: "View this page in English" },
+    language: { name: "English" },
   },
   cognera: COGNERA_EN,
   imprint: IMPRINT_EN,
   home: HOME_EN,
+  prototype: PROTOTYPE_EN,
   line: LINE_EN,
   assembly: ASSEMBLY_EN,
   forge: FORGE_EN,
+  harness: HARNESS_EN,
   modules: MODULES_EN,
   modulesPage: MODULES_PAGE_EN,
   story: STORY_EN,

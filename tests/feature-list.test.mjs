@@ -1,18 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { featureList } from "../src/components/feature-list.mjs";
+import { t } from "../src/lib/html.mjs";
 import { FORGE } from "../src/content/forge.mjs";
 
 const item = (n) => ({ title: `Tvrzení ${n}.`, body: `Podrobnost ${n}.` });
 const many = (n) => Array.from({ length: n }, (_, i) => item(i + 1));
 
-test("expected: four claims render as a heading and a list of four claims with their detail", () => {
-  const html = featureList({ id: "jistoty", ...FORGE.work });
-  assert.equal((html.match(/<h2 /g) ?? []).length, 1);
-  assert.equal((html.match(/<li class="feature reveal">/g) ?? []).length, 4);
-  assert.equal((html.match(/<h3 class="feature__title">/g) ?? []).length, 4);
-  assert.ok(html.includes('data-count="4"') && html.includes('id="jistoty"') && html.includes('aria-labelledby="jistoty-title"'));
-  assert.ok(html.includes("Slučuje vždy člověk."));
+test("the list reflects the actual count and renders every title and detail under one heading", () => {
+  for (const items of [many(4), FORGE.work.items]) {
+    const html = featureList({ id: "jistoty", ...FORGE.work, items });
+    assert.equal((html.match(/<h2 /g) ?? []).length, 1);
+    assert.equal((html.match(/<li class="feature reveal">/g) ?? []).length, items.length);
+    assert.equal((html.match(/<h3 class="feature__title">/g) ?? []).length, items.length);
+    assert.ok(html.includes(`data-count="${items.length}"`) && html.includes('id="jistoty"') && html.includes('aria-labelledby="jistoty-title"'));
+    for (const { title, body } of items) assert.ok(html.includes(t(title)) && html.includes(t(body)));
+  }
 });
 
 test("edge: two and six items are the bounds; six set three columns through data-count", () => {

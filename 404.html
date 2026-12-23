@@ -13,22 +13,29 @@
 <meta property="og:title" content="Stránka nenalezena | AI Software Factory">
 <meta property="og:description" content="Tahle stránka na webu aisoftwarefactory.cz není. Zkuste to z úvodní stránky, ze stránky Forge nebo z přehledu modulů.">
 <meta property="og:image" content="https://aisoftwarefactory.cz/assets/og.png">
+<meta property="og:image:alt" content="Forge od Cognery. AI továrna na software, ve které rozhodujete vy.">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Stránka nenalezena | AI Software Factory">
+<meta name="twitter:description" content="Tahle stránka na webu aisoftwarefactory.cz není. Zkuste to z úvodní stránky, ze stránky Forge nebo z přehledu modulů.">
+<meta name="twitter:image" content="https://aisoftwarefactory.cz/assets/og.png">
+<meta name="twitter:image:alt" content="Forge od Cognery. AI továrna na software, ve které rozhodujete vy.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 <script>(function(d){d.classList.add("js");setTimeout(function(){if(!window.__siteReady)d.classList.remove("js")},4000)})(document.documentElement)</script>
 <script>(function gateTransition(win) {
 var doc = win.document;
 var from = "";
 try {
-from = new URL(doc.referrer).pathname;
+var referrer = new URL(doc.referrer);
+if (referrer.origin === win.location.origin) from = referrer.pathname;
 } catch (e) {
 from = "";
 }
@@ -49,30 +56,58 @@ hold.href = "#konec";
 hold.setAttribute("blocking", "render");
 doc.head.appendChild(hold);
 }
+if (!doc.head || !links.length || !("CSSViewTransitionRule" in win)) return switched;
+var rule;
+var leaving = false;
+function optIn(active) {
+if (!active && rule) {
+rule.remove();
+rule = null;
+}
+if (!active || rule || win.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+rule = doc.createElement("style");
+rule.media = "(prefers-reduced-motion: no-preference)";
+rule.textContent = "@view-transition { navigation: auto; }";
+doc.head.appendChild(rule);
+}
+optIn(switched);
+win.__setLanguageSwitch = function (active) {
+leaving = active;
+optIn(active);
+};
 win.addEventListener("pageswap", function (event) {
-if (event.viewTransition && !win.__lang) event.viewTransition.skipTransition();
-win.__lang = false;
+if (event.viewTransition && !leaving) event.viewTransition.skipTransition();
+leaving = false;
 });
 win.addEventListener("pagereveal", function (event) {
-if (event.viewTransition && !switched) event.viewTransition.skipTransition();
+var transition = event.viewTransition;
+if (transition && !switched) transition.skipTransition();
+function settle() {
+if (!leaving) optIn(false);
+}
+if (transition) transition.finished.then(settle, settle);
+else settle();
 });
 return switched;
 })(window)</script>
-<script type="module" src="/assets/js/site.js?v=3"></script>
+<script type="module" src="/assets/js/site.js?v=9"></script>
 
 </head>
 <body>
 <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 <header class="site-header">
-<nav class="site-nav" aria-label="Hlavní">
+<div class="site-bar">
 <a class="site-nav__brand" href="/"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect x="4" y="4" width="504" height="504" rx="112" fill="#ffffff" stroke="rgba(0,0,0,0.1)" stroke-width="8"/><g transform="translate(286 226)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 50)" fill="#9a3412"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#ea580c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 -50)" fill="#f59e0b"/></g></svg><span>AI Software Factory</span></a>
+
 <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span></button>
 <div class="site-nav__menu" id="site-menu">
-<ul class="site-nav__links"><li style="--i:0"><a class="site-nav__link" href="/forge/">Forge</a></li><li style="--i:1"><a class="site-nav__link" href="/moduly/">Moduly</a></li><li style="--i:2"><a class="site-nav__link site-nav__lang" href="/en/" hreflang="en" lang="en" aria-label="View this page in English">EN</a></li></ul>
-<div class="site-nav__action" style="--i:3"><a class="button button--primary button--sm" href="https://cognera.cz/#contact-form"><span>Domluvit ukázku</span></a></div>
+<nav class="site-nav" aria-label="Hlavní"><ul class="site-nav__links"><li><a class="site-nav__link" href="/">Přehled</a></li><li><a class="site-nav__link" href="/forge/">Forge</a></li><li><a class="site-nav__link" href="/moduly/">Moduly</a></li><li><a class="site-nav__link" href="/harness/">Harness</a></li><li><a class="site-nav__link" href="/video/">Video</a></li><li><a class="site-nav__link" href="/provozovatel/">O&nbsp;webu</a></li></ul></nav>
+<div class="site-nav__action"><a class="site-nav__link site-nav__lang" href="/en/" hreflang="en" lang="en">English</a><a class="button button--primary button--sm" href="https://cognera.cz/#contact-form"><span>Domluvit ukázku</span><svg class="icon button__icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
+
 </div>
-</nav>
+</div>
 </header>
+
 <main id="obsah">
 <section class="hero hero--plain">
 <div class="container hero__grid">
@@ -89,13 +124,13 @@ return switched;
 <p class="site-footer__statement">Forge je AI továrna na software od Cognery.</p>
 </div>
 <nav class="site-footer__nav" aria-label="Patička">
-<div class="site-footer__col"><h2 class="site-footer__heading">Web</h2><ul><li><a class="site-footer__link" href="/">Továrna</a></li><li><a class="site-footer__link" href="/forge/">Forge</a></li><li><a class="site-footer__link" href="/moduly/">Moduly</a></li></ul></div>
-<div class="site-footer__col"><h2 class="site-footer__heading">Moduly</h2><ul><li><a class="site-footer__link" href="/moduly/#bellows">Bellows</a></li><li><a class="site-footer__link" href="/moduly/#anvil">Anvil</a></li><li><a class="site-footer__link" href="/moduly/#temper">Temper</a></li><li><a class="site-footer__link" href="/moduly/#rivet">Rivet</a></li><li><a class="site-footer__link" href="/moduly/#harness">Cognera Harness</a></li></ul></div>
+<div class="site-footer__col"><h2 class="site-footer__heading">Web</h2><ul><li><a class="site-footer__link" href="/">Přehled</a></li><li><a class="site-footer__link" href="/forge/">Forge</a></li><li><a class="site-footer__link" href="/moduly/">Moduly</a></li><li><a class="site-footer__link" href="/harness/">Harness</a></li><li><a class="site-footer__link" href="/video/">Video</a></li><li><a class="site-footer__link" href="/provozovatel/">O&nbsp;webu</a></li></ul></div>
+<div class="site-footer__col"><h2 class="site-footer__heading">Moduly</h2><ul><li><a class="site-footer__link" href="/moduly/#intake">Intake</a></li><li><a class="site-footer__link" href="/moduly/#bellows">Bellows</a></li><li><a class="site-footer__link" href="/moduly/#anvil">Anvil</a></li><li><a class="site-footer__link" href="/moduly/#temper">Temper</a></li><li><a class="site-footer__link" href="/moduly/#rivet">Rivet</a></li><li><a class="site-footer__link" href="/moduly/#marketing">Marketing</a></li></ul></div>
 <div class="site-footer__col"><h2 class="site-footer__heading">Cognera</h2><ul><li><a class="site-footer__link" href="https://cognera.cz/"><span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li><li><a class="site-footer__link" href="https://cognera.cz/reference"><span class="link__end">Reference<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li><li><a class="site-footer__link" href="https://cognera.cz/ochrana-osobnich-udaju">Zásady ochrany osobních <span class="link__end">údajů<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li></ul></div>
 </nav>
 <div class="site-footer__legal">
 <p class="site-footer__imprint">Cognera&nbsp;s.r.o., Panská 571, 391&nbsp;55 Chýnov, IČO&nbsp;23743514, DIČ&nbsp;CZ23743514. Společnost je zapsána v&nbsp;obchodním rejstříku vedeném Krajským soudem v&nbsp;Českých Budějovicích, oddíl C, vložka 35720.</p>
-<p class="site-footer__meta"><a class="site-footer__link" href="/provozovatel/">Provozovatel a&nbsp;soukromí</a><span>© 2026 Cognera&nbsp;s.r.o.</span></p>
+<p class="site-footer__meta"><a class="site-footer__link" href="/provozovatel/#soukromi">Podrobnosti o&nbsp;soukromí</a><span>© 2026 Cognera&nbsp;s.r.o.</span></p>
 </div>
 </div>
 </footer>

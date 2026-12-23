@@ -26,6 +26,7 @@ test("expected: the claim, then the four systems of cognera.cz's home page, each
   assert.ok(html.includes('<h3 class="ref__name"><span class="link__end">Centera<svg class="icon"'));
   assert.ok(html.includes('<h3 class="ref__name">Cognera <span class="link__end">Helpdesk<svg class="icon"'));
   assert.equal((html.match(/<h3 class="ref__name">/g) ?? []).length, 4);
+  assert.equal((html.match(/<div class="ref__text">\s*<span[^>]*>[^<]+<\/span>\s*<h3 /g) ?? []).length, 4);
   // A deck: every system is one wide card that knows its place in the deck; the script may let them stack.
   assert.ok(html.includes('<ul class="refs" data-stack>'));
   const cards = html.split('<li class="ref-item"').slice(1);

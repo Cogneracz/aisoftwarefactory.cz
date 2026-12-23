@@ -63,11 +63,13 @@ export function initMeasurement(doc = document, win = window) {
       return;
     }
     panel.hidden = Boolean(state) && !openedFromSettings;
-    settings.setAttribute("aria-expanded", String(!panel.hidden));
+    settings.setAttribute("aria-expanded", String(openedFromSettings));
   }
   settings.hidden = false;
   settings.addEventListener("click", () => {
     openedFromSettings = true;
+    // Keep the controls next to the button that reopened them, including at high zoom.
+    settings.closest(".site-footer__legal")?.append(panel);
     sync();
     panel.querySelector("[data-choice]").focus();
   });

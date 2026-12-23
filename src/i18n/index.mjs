@@ -17,10 +17,22 @@ export const ROUTES = {
   home: { cs: "/", en: "/en/" },
   forge: { cs: "/forge/", en: "/en/forge/" },
   modules: { cs: "/moduly/", en: "/en/modules/" },
+  harness: { cs: "/harness/", en: "/en/harness/" },
+  video: { cs: "/video/", en: "/en/video/" },
   operator: { cs: "/provozovatel/", en: "/en/operator/" },
 };
 
 export const PAGE_KEYS = Object.keys(ROUTES);
+
+/** Older links to the operator and privacy sections use translated fragments. */
+export const LEGAL_FRAGMENTS = {
+  operator: { cs: "provozovatel", en: "operator" },
+  privacy: { cs: "soukromi", en: "privacy" },
+};
+
+export function privacyPath(locale = currentLocale()) {
+  return `${pathOf("operator", locale)}#${LEGAL_FRAGMENTS.privacy[locale]}`;
+}
 
 /** The one page without language versions: GitHub Pages serves a single 404 file. */
 export const NOT_FOUND_PATH = "/404.html";

@@ -11,7 +11,7 @@ import { built, h1, hrefs, main, plain, primaryButtons } from "./lib/pages.mjs";
 test("expected: every page has an address in every language, Czech at the root", () => {
   assert.deepEqual(LOCALES, ["cs", "en"]);
   assert.equal(DEFAULT_LOCALE, "cs");
-  assert.deepEqual(PAGE_KEYS, ["home", "forge", "modules", "operator"]);
+  assert.deepEqual(PAGE_KEYS, ["home", "forge", "modules", "harness", "video", "operator"]);
   assert.equal(pathOf("modules", "cs"), "/moduly/");
   assert.equal(pathOf("modules", "en"), "/en/modules/");
   assert.deepEqual(routeOf("/en/forge/"), { key: "forge", locale: "en" });
@@ -61,7 +61,7 @@ test("expected: English has the shape of Czech: the same keys, lists of the same
   const { notFound, ...czech } = CONTENT.cs;
   assert.ok(notFound, "the one 404 page is Czech with a line of English");
   assert.deepEqual(shape(CONTENT.en), shape(czech));
-  assert.equal(CONTENT.en.faq.length, 9);
+  assert.equal(CONTENT.en.faq.length, 12);
   assert.equal(CONTENT.en.modulesPage.moreLabel("Rivet"), "More about the Rivet module on cognera.cz");
 });
 
@@ -77,10 +77,12 @@ test("expected: every page names its language versions, and the bar leads to the
       assert.ok(html.includes(`<link rel="alternate" hreflang="x-default" href="https://aisoftwarefactory.cz${pathOf(key, "cs")}">`), path);
       assert.ok(html.includes(`<link rel="canonical" href="https://aisoftwarefactory.cz${path}">`), path);
       const label = content(other).ui.language;
-      assert.ok(html.includes(`<a class="site-nav__link site-nav__lang" href="${pathOf(key, other)}" hreflang="${other}" lang="${other}" aria-label="${label.switchLabel}">${label.short}</a>`), `${path} -> ${other}`);
+      const link = html.match(/<a class="site-nav__link site-nav__lang"[^>]*>.*?<\/a>/)?.[0];
+      assert.ok(link?.includes(`href="${pathOf(key, other)}" hreflang="${other}" lang="${other}">${label.name}</a>`), `${path} -> ${other}`);
+      assert.doesNotMatch(link, /aria-label|aria-hidden/);
     }
   }
-  assert.deepEqual(withLocale("en", () => languageLinks("/en/modules/")).map((l) => [l.locale, l.href, l.short]), [["cs", "/moduly/", "CS"]]);
+  assert.deepEqual(withLocale("en", () => languageLinks("/en/modules/")).map((l) => [l.locale, l.href, l.name]), [["cs", "/moduly/", "Česky"]]);
 });
 
 test("expected: the English pages are English throughout", () => {
@@ -95,11 +97,11 @@ test("expected: the English pages are English throughout", () => {
   assert.ok(home.includes('data-story="bellows,anvil,forge,temper,rivet,harness"') && !home.includes('data-scene="'));
   assert.ok(built("/en/modules/").includes(`<section class="container module-index" id="skladani" aria-label="${CONTENT.en.modulesPage.indexLabel}">`));
   const text = plain(main(home));
-  for (const part of ["Five steps. Five decisions.", "You decide what gets merged.", "A factory we work in ourselves.", "Show us your backlog."]) assert.ok(text.includes(part), part);
+  for (const part of [CONTENT.en.line.heading, CONTENT.en.line.steps[2].decides, CONTENT.en.home.proof.heading, CONTENT.en.home.closing.heading]) assert.ok(text.includes(part), part);
   assert.equal(/[ěščřžůďťň]/i.test(text), false, "no Czech sentence on the English home page");
   const links = hrefs(home);
-  for (const href of ["/en/forge/", "/en/modules/", "/en/operator/", "/en/modules/#rivet", "https://cognera.cz/en/references", "https://cognera.cz/en/privacy"]) assert.ok(links.includes(href), href);
-  assert.equal(links.some((h) => h === "/forge/" || h === "/moduly/#rivet"), false, "an English page links English pages");
+  for (const href of ["/en/forge/", "/en/modules/", "/en/harness/", "/en/operator/", "/en/modules/#rivet", "https://cognera.cz/en/references", "https://cognera.cz/en/privacy"]) assert.ok(links.includes(href), href);
+  assert.equal(links.some((h) => h === "/forge/" || h === "/moduly/#rivet" || h === "/harness/"), false, "an English page links English pages");
   assert.ok(built("/en/modules/").includes("https://cognera.cz/en/products/rivet"));
   assert.ok(plain(built("/en/operator/")).includes("company ID (IČO) 23743514"));
   assert.equal(h1(built("/en/forge/")), "You approve the plan. Forge writes the code.");
@@ -112,8 +114,12 @@ test("edge: the one 404 page is Czech, offers English and belongs to no language
   assert.equal(html.includes('<link rel="alternate"'), false);
   assert.ok(html.includes('<a class="site-nav__link site-nav__lang" href="/en/" hreflang="en" lang="en"'));
   const sitemap = (await render()).get("sitemap.xml");
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 8);
-  assert.equal((sitemap.match(/<xhtml:link rel="alternate" hreflang="en"/g) ?? []).length, 8);
-  assert.ok(sitemap.includes('<url><loc>https://aisoftwarefactory.cz/en/modules/</loc><xhtml:link rel="alternate" hreflang="cs" href="https://aisoftwarefactory.cz/moduly/"/><xhtml:link rel="alternate" hreflang="en" href="https://aisoftwarefactory.cz/en/modules/"/></url>'));
-  assert.equal(PAGES.filter((p) => p.locale === "en").length, 4);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 12);
+  assert.equal((sitemap.match(/<xhtml:link rel="alternate" hreflang="en"/g) ?? []).length, 12);
+  const entry = sitemap.split("<url>").find((item) => item.startsWith("<loc>https://aisoftwarefactory.cz/en/modules/</loc>"));
+  for (const [lang, path] of [["cs", "/moduly/"], ["en", "/en/modules/"], ["x-default", "/moduly/"]]) {
+    assert.ok(entry.includes(`<xhtml:link rel="alternate" hreflang="${lang}" href="https://aisoftwarefactory.cz${path}"/>`));
+  }
+  assert.doesNotMatch(sitemap, /404/);
+  assert.equal(PAGES.filter((p) => p.locale === "en").length, 6);
 });

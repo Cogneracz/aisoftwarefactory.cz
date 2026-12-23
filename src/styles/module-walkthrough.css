@@ -1,0 +1,85 @@
+.module-walk {
+  background: var(--panel);
+}
+
+.module-walk__grid,
+.module-walk__copy,
+.module-walk__steps {
+  display: grid;
+  align-content: start;
+  gap: var(--spacing-400);
+}
+
+.module-walk__copy {
+  gap: var(--spacing-200);
+  justify-items: start;
+  color: var(--ink-2);
+  font: var(--title-2);
+}
+
+.module-walk__name {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-100);
+  color: var(--accent);
+  font: var(--heading-6);
+}
+
+.module-walk__name .mark {
+  width: var(--spacing-500);
+  height: var(--spacing-500);
+}
+
+.module-walk__title {
+  color: var(--ink);
+  font: var(--display-5);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.module-walk__steps li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--spacing-200);
+  color: var(--ink-2);
+}
+
+.module-walk__steps li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: var(--spacing-500);
+  bottom: calc(-1 * var(--spacing-300));
+  left: var(--spacing-200);
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.module-walk__steps span {
+  display: grid;
+  place-items: center;
+  width: var(--spacing-400);
+  height: var(--spacing-400);
+  background: var(--bg);
+  color: var(--accent);
+  font: var(--body-4);
+  border-radius: var(--radius-full);
+}
+
+.module-walk__steps h3 {
+  color: var(--ink);
+  font: var(--heading-6);
+  margin-bottom: var(--spacing-75);
+}
+
+@media (min-width: 900px) {
+  .module-walk__grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--spacing-800);
+    align-items: center;
+  }
+
+  .module-walk__title {
+    font: var(--display-4);
+  }
+}

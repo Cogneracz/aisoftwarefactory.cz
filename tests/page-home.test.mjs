@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { content } from "../src/content/index.mjs";
 import { FAQ } from "../src/content/faq.mjs";
 import { page } from "../src/layout.mjs";
 import { built, h1, h2s, hrefs, jsonLd, main, plain, primaryButtons, sectionIds } from "./lib/pages.mjs";
@@ -9,7 +10,8 @@ const html = built("/");
 test("expected: the first screen states the offer and shows the full Forge film", () => {
   assert.equal(h1(html), "Od nápadu k fungující aplikaci.");
   const hero = main(html).slice(0, main(html).indexOf("</section>"));
-  assert.ok(plain(hero).includes("Forge rozdělí zadání na úkoly."));
+  assert.ok(hrefs(hero).includes("/harness/"));
+  assert.match(plain(hero), /Forge .*Cognera Harness/);
   assert.equal(primaryButtons(hero).length, 1);
   assert.ok(hero.includes('src="/assets/media/film/forge-relay.mp4"'));
   assert.ok(html.includes('<link rel="preload" as="image" href="/assets/media/film/forge-relay-poster.webp" fetchpriority="high">'));
@@ -17,12 +19,13 @@ test("expected: the first screen states the offer and shows the full Forge film"
 });
 
 test("expected: the sections follow the argument, each under its own heading", () => {
-  assert.deepEqual(sectionIds(html), ["linka", "bellows", "anvil", "forge", "temper", "rivet", "harness", "cognera", "otazky", "ukazka"]);
+  assert.deepEqual(sectionIds(html), ["prototyp", "linka", "bellows", "anvil", "forge", "temper", "rivet", "harness", "cognera", "otazky", "ukazka"]);
   const body = main(html);
-  const order = ['class="hero hero--split hero--promo"', 'id="film"', 'id="linka"', 'class="story"', 'id="cognera"', 'id="otazky"', 'id="ukazka"'].map((part) => body.indexOf(part));
+  const order = ['class="hero hero--split hero--promo"', 'id="film"', 'id="prototyp"', 'id="linka"', 'class="story"', 'id="cognera"', 'id="otazky"', 'id="ukazka"'].map((part) => body.indexOf(part));
   assert.ok(order.every((at) => at >= 0));
   assert.deepEqual([...order].sort((a, b) => a - b), order);
-  assert.deepEqual(h2s(html), ["Pět kroků. Pět rozhodnutí.", "Továrna, ve které sami pracujeme.", "Časté otázky", "Ukažte nám svůj backlog."]);
+  const c = content("cs");
+  assert.deepEqual(h2s(html), [c.prototype.heading, c.line.heading, c.home.proof.heading, c.home.faqHeading, c.home.closing.heading]);
   assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1);
 });
 
@@ -34,7 +37,7 @@ test("expected: the line is one story of five chapters and its base, each under 
   assert.deepEqual([...line.matchAll(/<h3 class="story__name" id="[a-z]+-title">([^<]+)/g)].map((m) => m[1]), ["Bellows", "Anvil", "Forge", "Temper", "Rivet", "Cognera Harness"]);
   assert.deepEqual(
     [...line.matchAll(/<p class="story__headline">([^<]+)/g)].map((m) => m[1].replace(/&nbsp;/g, " ")),
-    ["Vyberete nápad podle ověřených zdrojů.", "Schválíte změny zadání.", "Rozhodnete, které změny se sloučí.", "Změny vzhledu schválíte podle snímků.", "Nasazení do produkce potvrdíte podruhé.", "Agenta vyberete sami nebo podle doporučení."],
+    ["Vyberete nápad podle ověřených zdrojů.", "Schválíte změny zadání.", "Rozhodnete, které změny se sloučí.", "Změny vzhledu schválíte podle snímků.", "Zkontrolujete verzi i cílové prostředí.", "Agenta vybere Harness nebo ho určíte sami."],
   );
   assert.equal((line.match(/<li class="story__step/g) ?? []).length, 12);
   assert.equal((line.match(/<figure class="screen story__screen/g) ?? []).length, 12);
@@ -65,23 +68,26 @@ test("expected: one primary action; the proof links Cognera's references; the pa
   assert.equal(buttons.length, 3);
   assert.ok(buttons.every((b) => b.label === "Domluvit ukázku" && b.href === "https://cognera.cz/#contact-form"));
   assert.ok(hrefs(main(html)).includes("https://cognera.cz/reference"));
-  const data = jsonLd(html);
-  assert.deepEqual(data.map((d) => d["@type"]), ["WebSite", "Organization", "FAQPage"]);
-  assert.equal(data[1].name, "Cognera s.r.o.");
-  assert.deepEqual(data[2].mainEntity.map((q) => q.name), FAQ.map((f) => f.q));
+  const [data] = jsonLd(html);
+  const graph = data["@graph"];
+  const faq = graph.find((e) => e["@type"] === "WebPage").hasPart;
+  assert.ok(graph.some((e) => e["@type"] === "WebSite"));
+  assert.equal(graph.find((e) => e["@type"] === "Organization").name, "Cognera s.r.o.");
+  assert.equal(faq["@type"], "FAQPage");
+  assert.deepEqual(faq.mainEntity.map((q) => q.name), FAQ.map((f) => f.q));
   assert.ok(html.includes("<title>AI továrna na software | Forge od Cognery</title>"));
   assert.ok(html.includes('<link rel="canonical" href="https://aisoftwarefactory.cz/">'));
 });
 
-test("edge: the modules are the story's chapters, not a second list of cards; no testimonial or number is shown", () => {
+test("edge: the modules are the story's chapters, not a second list of cards; no testimonial or percentage is shown", () => {
   // The owner (14. 11. 2026): the section of five module cards under the story was needless.
   assert.equal(html.includes('class="module-grid"') || html.includes('class="module-card"'), false);
   assert.equal(h2s(html).includes("Jedno jádro. Pět modulů."), false);
-  // The way to the modules page is the bar and the footer; the footer still leads to each module.
+  // The introduction links to both product pages. The footer links individual modules.
   assert.ok(hrefs(html).includes("/moduly/") && hrefs(html).includes("/moduly/#rivet"));
   // A chapter of the story has no link out: its only links are the row of chapters, each to a chapter on this page.
   const line = main(html).slice(main(html).indexOf('id="linka"'), main(html).indexOf('id="cognera"'));
-  assert.deepEqual(hrefs(line), ["#bellows", "#anvil", "#forge", "#temper", "#rivet", "#harness"]);
+  assert.deepEqual(hrefs(line), ["/moduly/", "/harness/", "#bellows", "#anvil", "#forge", "#temper", "#rivet", "#harness"]);
   assert.equal(/blockquote|testimonial/.test(html), false);
   assert.equal(/\d+ ?%/.test(plain(main(html))), false);
 });

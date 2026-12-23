@@ -77,10 +77,12 @@ export function violations(css, { file = "styles", tokensFile = false } = {}) {
       const where = `${file}: ${rule.selector} { ${prop}: ${value} }`;
       if (prop.startsWith("--")) {
         if (!tokensFile) found.push(`${where}: custom properties are defined in the tokens file only`);
+        if (prop === "--stage-offset" && !/^var\(--spacing-(800|900)\)$/.test(value)) found.push(`${where}: the stage offset must use a header spacing token`);
         continue;
       }
       if (inKeyframes && !ANIMATABLE.has(prop)) found.push(`${where}: keyframes may change only transform and opacity`);
-      if (SPACING_PROP.test(prop) && !tokens(value).every((v) => SPACING_VALUE.test(v))) found.push(`${where}: spacing must be a spacing token`);
+      const stageOffset = prop === "top" && value === "var(--stage-offset)";
+      if (SPACING_PROP.test(prop) && !stageOffset && !tokens(value).every((v) => SPACING_VALUE.test(v))) found.push(`${where}: spacing must be a spacing token`);
       if (["font-size", "line-height", "font-weight", "font-family"].includes(prop)) found.push(`${where}: use a named text style (font: var(--...))`);
       if (prop === "font" && !TEXT_STYLE.test(value)) found.push(`${where}: font must be a named text style`);
       if (prop === "font-style" && /italic|oblique/.test(value)) found.push(`${where}: no italic type`);
@@ -96,7 +98,7 @@ export function violations(css, { file = "styles", tokensFile = false } = {}) {
         if (!value.includes("var(--ease)")) found.push(`${where}: use the base curve`);
         if (prop === "transition") {
           // The accordion's opening height is the one size that may animate (faq.css, ::details-content only).
-          const allowed = rule.selector.includes("::details-content") ? new Set([...ANIMATABLE, "block-size", "content-visibility"]) : ANIMATABLE;
+          const allowed = rule.selector === ".faq__item::details-content" ? new Set([...ANIMATABLE, "grid-template-rows", "content-visibility"]) : ANIMATABLE;
           for (const part of value.split(/,(?![^(]*\))/)) {
             const name = part.trim().split(/\s+/)[0];
             if (!allowed.has(name)) found.push(`${where}: only transform, opacity and colours may transition (got ${name})`);

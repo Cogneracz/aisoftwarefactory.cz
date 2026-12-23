@@ -8,9 +8,9 @@ import { built, currentNav, h1, h2s, hrefs, main, plain, primaryButtons, section
 
 const html = built("/moduly/");
 
-test("expected: five addressable chapters of the story in the family's order", () => {
-  assert.deepEqual(sectionIds(html), ["skladani", "bellows", "anvil", "temper", "rivet", "harness", "ukazka"]);
-  assert.deepEqual(h2s(html).slice(0, 5), ["Bellows", "Anvil", "Temper", "Rivet", "Cognera Harness"]);
+test("expected: six addressable modules and the original Harness chapter", () => {
+  assert.deepEqual(sectionIds(html), ["skladani", "intake", "bellows", "anvil", "temper", "rivet", "harness", "marketing", "projekty", "ukazka"]);
+  assert.deepEqual(h2s(html).slice(0, 7), ["Intake", "Bellows", "Anvil", "Temper", "Rivet", "Cognera Harness", "Marketing"]);
   assert.deepEqual(currentNav(html), ["Moduly"]);
 });
 
@@ -28,22 +28,25 @@ test("expected: the original assembly bookmark now opens the accessible logo ind
 });
 
 test("expected: the page presents modules as parts of Forge and each leads to its detail", () => {
-  assert.equal(h1(html), "Jedno jádro. Pět modulů.");
+  assert.equal(h1(html), "Jedno jádro. Šest volitelných modulů.");
   const hero = main(html).slice(0, main(html).indexOf("</section>"));
   assert.ok(hero.includes('<a class="link" href="/forge/">Forge</a>'));
   const out = hrefs(main(html)).filter((h) => h.startsWith("https://cognera.cz/") && !h.includes("#"));
   assert.deepEqual(out, ["https://cognera.cz/bellows", "https://cognera.cz/anvil", "https://cognera.cz/temper", "https://cognera.cz/rivet", "https://cognera.cz/harness"]);
   const last = main(html).slice(main(html).lastIndexOf("<section"));
   assert.equal(primaryButtons(last).length, 1);
-  for (const slug of ["bellows", "anvil", "temper", "rivet", "harness"]) {
+  for (const { slug } of MODULES) {
     assert.ok(html.includes(productMark(slug, { className: "module-card__logo", tile: false })), `${slug} logo`);
+    assert.ok(main(html).includes(`id="${slug}-title"`));
+  }
+  for (const slug of ["bellows", "anvil", "temper", "rivet", "harness"]) {
     assert.ok(html.includes(productMark(slug, { className: "story__logo", tile: false })), `${slug} chapter logo`);
   }
 });
 
 test("edge: the in-page index jumps to the chapters; no module is called a tool or an application", () => {
-  const index = main(html).slice(main(html).indexOf("module-index"), main(html).indexOf('class="story"'));
-  assert.deepEqual(hrefs(index), ["#bellows", "#anvil", "#temper", "#rivet", "#harness"]);
+  const index = main(html).slice(main(html).indexOf("module-index"), main(html).indexOf('id="intake"'));
+  assert.deepEqual(hrefs(index), ["#intake", "#bellows", "#anvil", "#temper", "#rivet", "#marketing"]);
   const text = plain(main(html));
   assert.equal(/nástroj/i.test(text), false);
   assert.equal(/aplikac\S* (Bellows|Anvil|Temper|Rivet|Harness)/.test(text), false);
@@ -53,6 +56,6 @@ test("edge: the in-page index jumps to the chapters; no module is called a tool 
 test("error: a story without the link label or with a module missing stops the page", () => {
   withLocale("cs", () => {
     assert.throws(() => moduleStory(MODULES), /label of each chapter's outward link/);
-    assert.throws(() => moduleStory(MODULES.slice(1), { moreLabel: MODULES_PAGE.moreLabel }), /Missing modules: bellows/);
+    assert.throws(() => moduleStory(MODULES.slice(1), { moreLabel: MODULES_PAGE.moreLabel }), /Missing modules: intake/);
   });
 });

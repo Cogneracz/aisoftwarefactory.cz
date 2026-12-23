@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operator and privacy | AI Software Factory</title>
 <meta name="description" content="Who operates aisoftwarefactory.cz, how your visit data is used, and how to change your analytics consent.">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://aisoftwarefactory.cz/en/operator/">
 <link rel="alternate" hreflang="cs" href="https://aisoftwarefactory.cz/provozovatel/">
 <link rel="alternate" hreflang="en" href="https://aisoftwarefactory.cz/en/operator/">
@@ -18,22 +19,29 @@
 <meta property="og:description" content="Who operates aisoftwarefactory.cz, how your visit data is used, and how to change your analytics consent.">
 <meta property="og:url" content="https://aisoftwarefactory.cz/en/operator/">
 <meta property="og:image" content="https://aisoftwarefactory.cz/assets/og-en.png">
+<meta property="og:image:alt" content="Forge by Cognera. The AI software factory where you decide.">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Operator and privacy | AI Software Factory">
+<meta name="twitter:description" content="Who operates aisoftwarefactory.cz, how your visit data is used, and how to change your analytics consent.">
+<meta name="twitter:image" content="https://aisoftwarefactory.cz/assets/og-en.png">
+<meta name="twitter:image:alt" content="Forge by Cognera. The AI software factory where you decide.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 <script>(function(d){d.classList.add("js");setTimeout(function(){if(!window.__siteReady)d.classList.remove("js")},4000)})(document.documentElement)</script>
 <script>(function gateTransition(win) {
 var doc = win.document;
 var from = "";
 try {
-from = new URL(doc.referrer).pathname;
+var referrer = new URL(doc.referrer);
+if (referrer.origin === win.location.origin) from = referrer.pathname;
 } catch (e) {
 from = "";
 }
@@ -54,30 +62,72 @@ hold.href = "#konec";
 hold.setAttribute("blocking", "render");
 doc.head.appendChild(hold);
 }
+if (!doc.head || !links.length || !("CSSViewTransitionRule" in win)) return switched;
+var rule;
+var leaving = false;
+function optIn(active) {
+if (!active && rule) {
+rule.remove();
+rule = null;
+}
+if (!active || rule || win.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+rule = doc.createElement("style");
+rule.media = "(prefers-reduced-motion: no-preference)";
+rule.textContent = "@view-transition { navigation: auto; }";
+doc.head.appendChild(rule);
+}
+optIn(switched);
+win.__setLanguageSwitch = function (active) {
+leaving = active;
+optIn(active);
+};
 win.addEventListener("pageswap", function (event) {
-if (event.viewTransition && !win.__lang) event.viewTransition.skipTransition();
-win.__lang = false;
+if (event.viewTransition && !leaving) event.viewTransition.skipTransition();
+leaving = false;
 });
 win.addEventListener("pagereveal", function (event) {
-if (event.viewTransition && !switched) event.viewTransition.skipTransition();
+var transition = event.viewTransition;
+if (transition && !switched) transition.skipTransition();
+function settle() {
+if (!leaving) optIn(false);
+}
+if (transition) transition.finished.then(settle, settle);
+else settle();
 });
 return switched;
 })(window)</script>
-<script type="module" src="/assets/js/site.js?v=3"></script>
-
+<script type="module" src="/assets/js/site.js?v=9"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://aisoftwarefactory.cz/en/operator/#webpage","@type":"AboutPage","url":"https://aisoftwarefactory.cz/en/operator/","name":"Operator and privacy","description":"Who operates aisoftwarefactory.cz, how your visit data is used, and how to change your analytics consent.","inLanguage":"en","dateModified":"2026-11-26","isPartOf":{"@id":"https://aisoftwarefactory.cz/#website"},"publisher":{"@id":"https://cognera.cz/#organization"},"about":{"@id":"https://cognera.cz/#organization"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Software Factory","item":"https://aisoftwarefactory.cz/en/"},{"@type":"ListItem","position":2,"name":"Operator and privacy","item":"https://aisoftwarefactory.cz/en/operator/"}]}},{"@id":"https://cognera.cz/#organization","@type":"Organization","name":"Cognera s.r.o.","alternateName":"Cognera","url":"https://cognera.cz/","address":{"@type":"PostalAddress","streetAddress":"Panská 571","postalCode":"391 55","addressLocality":"Chýnov","addressCountry":"CZ"}},{"@id":"https://aisoftwarefactory.cz/#website","@type":"WebSite","url":"https://aisoftwarefactory.cz/","name":"AI Software Factory","inLanguage":["cs","en"],"publisher":{"@id":"https://cognera.cz/#organization"}}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#obsah">Skip to content</a>
 <header class="site-header">
-<nav class="site-nav" aria-label="Main">
+<div class="site-bar">
 <a class="site-nav__brand" href="/en/"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect x="4" y="4" width="504" height="504" rx="112" fill="#ffffff" stroke="rgba(0,0,0,0.1)" stroke-width="8"/><g transform="translate(286 226)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 50)" fill="#9a3412"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#ea580c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 -50)" fill="#f59e0b"/></g></svg><span>AI Software Factory</span></a>
+<span class="site-bar__current" aria-hidden="true">Site info</span>
 <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span></button>
 <div class="site-nav__menu" id="site-menu">
-<ul class="site-nav__links"><li style="--i:0"><a class="site-nav__link" href="/en/forge/">Forge</a></li><li style="--i:1"><a class="site-nav__link" href="/en/modules/">Modules</a></li><li style="--i:2"><a class="site-nav__link site-nav__lang" href="/provozovatel/" hreflang="cs" lang="cs" aria-label="Zobrazit tuto stránku česky">CS</a></li></ul>
-<div class="site-nav__action" style="--i:3"><a class="button button--primary button--sm" href="https://cognera.cz/en#contact-form"><span>Book a&nbsp;demo</span></a></div>
-</div>
+<nav class="site-nav" aria-label="Main"><ul class="site-nav__links"><li><a class="site-nav__link" href="/en/">Overview</a></li><li><a class="site-nav__link" href="/en/forge/">Forge</a></li><li><a class="site-nav__link" href="/en/modules/">Modules</a></li><li><a class="site-nav__link" href="/en/harness/">Harness</a></li><li><a class="site-nav__link" href="/en/video/">Video</a></li><li><a class="site-nav__link" href="/en/operator/" aria-current="page">Site info</a></li></ul></nav>
+<div class="site-nav__action"><a class="site-nav__link site-nav__lang" href="/provozovatel/" hreflang="cs" lang="cs">Česky</a><a class="button button--primary button--sm" href="https://cognera.cz/en#contact-form"><span>Book a&nbsp;demo</span><svg class="icon button__icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
+<nav class="page-nav" aria-label="On this page">
+<span class="page-nav__label" aria-hidden="true">On this page</span>
+<ul><li><a href="#operator">Site operator</a></li><li><a href="#privacy">Privacy</a></li></ul>
 </nav>
+</div>
+</div>
 </header>
+<div class="consent-slot">
+<div class="consent-panel" id="measurement-choice" role="complementary" aria-labelledby="measurement-title" data-project="zj7cr7zb5b" data-origin="https://aisoftwarefactory.cz" data-nosnippet hidden>
+<details>
+<summary id="measurement-title">Cookies</summary>
+<p>May we use Microsoft Clarity to see clicks, scrolling and session replays? It uses analytics cookies. <a href="/en/operator/#privacy" class="link">Privacy details</a></p>
+</details>
+<div class="consent-panel__actions">
+<button type="button" data-choice="denied">Decline</button>
+<button type="button" data-choice="granted">Allow analytics</button>
+</div>
+</div>
+</div>
 <main id="obsah">
 <section class="hero hero--plain">
 <div class="container hero__grid">
@@ -95,26 +145,17 @@ return switched;
 <p class="site-footer__statement">Forge is the AI software factory from Cognera.</p>
 </div>
 <nav class="site-footer__nav" aria-label="Footer">
-<div class="site-footer__col"><h2 class="site-footer__heading">Site</h2><ul><li><a class="site-footer__link" href="/en/">Factory</a></li><li><a class="site-footer__link" href="/en/forge/">Forge</a></li><li><a class="site-footer__link" href="/en/modules/">Modules</a></li></ul></div>
-<div class="site-footer__col"><h2 class="site-footer__heading">Modules</h2><ul><li><a class="site-footer__link" href="/en/modules/#bellows">Bellows</a></li><li><a class="site-footer__link" href="/en/modules/#anvil">Anvil</a></li><li><a class="site-footer__link" href="/en/modules/#temper">Temper</a></li><li><a class="site-footer__link" href="/en/modules/#rivet">Rivet</a></li><li><a class="site-footer__link" href="/en/modules/#harness">Cognera Harness</a></li></ul></div>
+<div class="site-footer__col"><h2 class="site-footer__heading">Site</h2><ul><li><a class="site-footer__link" href="/en/">Overview</a></li><li><a class="site-footer__link" href="/en/forge/">Forge</a></li><li><a class="site-footer__link" href="/en/modules/">Modules</a></li><li><a class="site-footer__link" href="/en/harness/">Harness</a></li><li><a class="site-footer__link" href="/en/video/">Video</a></li><li><a class="site-footer__link" href="/en/operator/">Site info</a></li></ul></div>
+<div class="site-footer__col"><h2 class="site-footer__heading">Modules</h2><ul><li><a class="site-footer__link" href="/en/modules/#intake">Intake</a></li><li><a class="site-footer__link" href="/en/modules/#bellows">Bellows</a></li><li><a class="site-footer__link" href="/en/modules/#anvil">Anvil</a></li><li><a class="site-footer__link" href="/en/modules/#temper">Temper</a></li><li><a class="site-footer__link" href="/en/modules/#rivet">Rivet</a></li><li><a class="site-footer__link" href="/en/modules/#marketing">Marketing</a></li></ul></div>
 <div class="site-footer__col"><h2 class="site-footer__heading">Cognera</h2><ul><li><a class="site-footer__link" href="https://cognera.cz/en"><span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li><li><a class="site-footer__link" href="https://cognera.cz/en/references">Case <span class="link__end">studies<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li><li><a class="site-footer__link" href="https://cognera.cz/en/privacy">Privacy <span class="link__end">policy<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li></ul></div>
 </nav>
 <div class="site-footer__legal">
 <p class="site-footer__imprint">Cognera&nbsp;s.r.o., Panská 571, 391&nbsp;55 Chýnov, company ID (IČO) 23743514, VAT ID (DIČ) CZ23743514. The company is registered in the commercial register kept by the Regional Court in České Budějovice, section C, insert 35720.</p>
-<p class="site-footer__meta"><a class="site-footer__link" href="/en/operator/">Operator and privacy</a><button type="button" class="site-footer__link" aria-controls="measurement-choice" aria-expanded="false" data-measurement-settings hidden>Analytics settings</button><span>© 2026 Cognera&nbsp;s.r.o.</span></p>
+<p class="site-footer__meta"><a class="site-footer__link" href="/en/operator/#privacy">Privacy details</a><button type="button" class="site-footer__link" aria-controls="measurement-choice" aria-expanded="false" data-measurement-settings hidden>Analytics settings</button><span>© 2026 Cognera&nbsp;s.r.o.</span></p>
 </div>
 </div>
 </footer>
-<aside class="consent-panel" id="measurement-choice" aria-labelledby="measurement-title" data-project="zj7cr7zb5b" data-origin="https://aisoftwarefactory.cz" hidden>
-<details>
-<summary id="measurement-title">Cookies</summary>
-<p>May we use Microsoft Clarity to see clicks, scrolling and session replays? It uses analytics cookies. <a href="/en/operator/" class="link">Privacy details</a></p>
-</details>
-<div class="consent-panel__actions">
-<button type="button" data-choice="denied">Decline</button>
-<button type="button" data-choice="granted">Allow analytics</button>
-</div>
-</aside>
+
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8d0bb44dd8d546cb9e1def25873a4a2b"}'></script>
 <script>(function(){var HANDOVER=0.18;
 function pinnedProgress(sectionTop, sectionHeight, stageTop, stageHeight, from = 0) {

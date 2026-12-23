@@ -17,6 +17,29 @@ const REST = 0.00005;
 const GLIDE_MS = 300;
 const GLIDE_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
+/** Footer links include the page path. Only take over navigation within the same pinned story. */
+export function storyDestination(href, pathname, slugs, event) {
+  if (!href || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return -1;
+  const hash = href.indexOf("#");
+  if (hash < 0 || (hash > 0 && href.slice(0, hash) !== pathname)) return -1;
+  return slugs.indexOf(href.slice(hash + 1));
+}
+
+/** Record an explicit chapter choice before moving, so Back can restore the point of departure. */
+export function visitChapter(win, slug, top) {
+  if (!slug || !Number.isFinite(top)) throw new TypeError("A chapter needs a slug and a scroll position");
+  const hash = `#${slug}`;
+  if (hash !== win.location.hash) win.history.pushState(null, "", hash);
+  win.scrollTo({ top, behavior: "instant" });
+}
+
+/** Only blend adjacent screenshots while moving. A reader can stop exactly at the chapter boundary. */
+export function blendPosition({ chapter, local }, chaptersPerSecond) {
+  const parked = Math.max(HANDOVER, Math.min(1 - HANDOVER, local));
+  const motion = Number.isFinite(chaptersPerSecond) ? Math.min(1, Math.abs(chaptersPerSecond)) : 0;
+  return chapter + parked + (local - parked) * motion;
+}
+
 export function initStory() {
   const root = document.querySelector(".story[data-story]");
   if (!root) return;
@@ -63,19 +86,22 @@ export function initStory() {
     chapter.querySelectorAll(".story__screen").forEach((s, k) => {
       s.classList.toggle("is-current", k === beat);
       s.classList.toggle("is-past", k < beat);
+      s.inert = k !== beat;
     });
   };
 
-  /** `g`: the story's position in chapters (0 to n). */
+  /** The rail tracks real scroll progress, even as the pictures finish their crossfade. */
   const show = (pos, g) => {
-    stage.style.setProperty("--story-progress", (g / n).toFixed(4));
+    stage.style.setProperty("--story-progress", ((pos.chapter + pos.local) / n).toFixed(4));
     if (shown !== pos.chapter) {
       if (shown >= 0) {
         chapters[shown].classList.remove("is-current");
+        chapters[shown].inert = true;
         chapters[shown].style.setProperty("--p", "0");
         chapters[shown].style.setProperty("--t", "0");
       }
       chapters[pos.chapter].classList.add("is-current");
+      chapters[pos.chapter].inert = false;
       // The row of chapters under the stage: the ones passed, the one on stage.
       marks.forEach((mark, i) => {
         mark.classList.toggle("is-done", i < pos.chapter);
@@ -85,6 +111,7 @@ export function initStory() {
       });
       shown = pos.chapter;
       shownBeat = -1;
+      root.dispatchEvent(new Event("storychange", { bubbles: true }));
     }
     const chapter = chapters[pos.chapter];
     if (shownBeat !== pos.beat) {
@@ -120,6 +147,7 @@ export function initStory() {
       if (!nearby.has(i)) {
         nearby.add(i);
         c.classList.add("is-near");
+        c.inert = true;
         markSteps(c, i < pos.chapter ? steps - 1 : 0);
       }
       c.style.setProperty("--p", crossPresence(g, i, n).toFixed(4));
@@ -131,7 +159,7 @@ export function initStory() {
     // Screens crossfade while each logo and its copy hand over together.
     const first = pos.chapter === 0;
     const lastChapter = pos.chapter === n - 1;
-    const turn = presence(pos.local, first, lastChapter).toFixed(4);
+    const turn = presence(g - pos.chapter, first, lastChapter).toFixed(4);
     chapter.style.setProperty("--p", crossPresence(g, pos.chapter, n).toFixed(4));
     chapter.style.setProperty("--t", turn);
     chapter.style.setProperty("--l", pos.local.toFixed(4));
@@ -146,7 +174,7 @@ export function initStory() {
     spring = Math.abs(target - spring.x) > 1 / n || !Number.isFinite(spring.x) ? { x: target, v: 0 } : springStep(spring, target, now - last, touch.matches ? OMEGA_TOUCH : OMEGA, REST);
     last = now;
     const pos = storyPosition(spring.x, n, steps);
-    show(pos, spring.x * n);
+    show(pos, blendPosition(pos, spring.v * n));
     if (spring.x !== target) raf = requestAnimationFrame(tick);
   };
   const request = () => {
@@ -158,21 +186,42 @@ export function initStory() {
   /** The scroll position of chapter `i`'s first step. */
   const chapterTop = (i) => {
     const top = track.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(stage).top || "0");
-    return top + (track.offsetHeight - stage.offsetHeight) * ((i + HANDOVER + 0.02) / n);
+    // Land halfway through the fully visible part of step one, allowing for native fragment alignment.
+    const firstStep = (HANDOVER + 1 / steps) / 2;
+    return top + (track.offsetHeight - stage.offsetHeight) * ((i + firstStep) / n);
   };
   const onClick = (event) => {
-    const link = event.target instanceof Element ? event.target.closest('a[href^="#"]') : null;
-    const i = link ? slugs.indexOf(link.getAttribute("href").slice(1)) : -1;
+    const link = event.target instanceof Element ? event.target.closest('a[href*="#"]') : null;
+    const i = storyDestination(link?.getAttribute("href"), location.pathname, slugs, event);
     if (i < 0) return;
     event.preventDefault();
-    window.scrollTo({ top: chapterTop(i) });
-    history.replaceState(null, "", `#${slugs[i]}`);
+    visitChapter(window, slugs[i], chapterTop(i));
+    // Let a keyboard user continue inside the requested chapter, including from the closed phone menu.
+    spring.x = Number.NaN;
+    request();
+    if (!rail?.contains(link)) {
+      requestAnimationFrame(() => {
+        if (shown !== i) return;
+        const heading = chapters[i].querySelector(".story__name");
+        if (!heading) return;
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+      });
+    }
   };
 
   window.addEventListener("scroll", request, { passive: true });
   window.addEventListener("resize", request);
   document.addEventListener("click", onClick);
-  const hashed = slugs.indexOf(location.hash.slice(1));
-  if (hashed >= 0) window.scrollTo({ top: chapterTop(hashed) });
+  const followHash = () => {
+    const hashed = slugs.indexOf(location.hash.slice(1));
+    if (hashed >= 0) {
+      spring.x = Number.NaN;
+      window.scrollTo({ top: chapterTop(hashed) });
+      request();
+    }
+  };
+  window.addEventListener("hashchange", followHash);
+  followHash();
   request();
 }

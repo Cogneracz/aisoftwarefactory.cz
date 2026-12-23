@@ -17,7 +17,8 @@ export function forgePage() {
     head: promoPosterPreload(),
     body: [
       hero({ ...c.forge.hero, layout: "split", action: c.action, promo: c.home.promo }),
-      stepSequence({ id: "postup", eyebrow: c.forge.steps.eyebrow, heading: c.forge.steps.heading, steps: c.forge.steps.items }),
+      featureList({ id: "prototyp", ...c.forge.prototype, surface: true }),
+      stepSequence({ id: "postup", ...c.forge.steps, steps: c.forge.steps.items }),
       featureList({ id: "prace", ...c.forge.work, surface: true }),
       proofSection({ id: "cognera", ...c.home.proof }),
       ctaBand(c.forge.closing),

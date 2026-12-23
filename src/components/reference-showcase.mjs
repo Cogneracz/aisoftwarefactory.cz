@@ -24,6 +24,7 @@ const srcset = (picture) => picture.files.map((f) => `${REFERENCE_DIR}/${f.file}
 function partName(mark) {
   if (!MARK_SLUGS.includes(mark)) throw new Error(`Not a part of the factory: ${JSON.stringify(mark)}`);
   const c = content();
+  if (mark === c.line.base.slug) return c.line.base.name;
   return mark === "forge" ? need(c.forge.hero.eyebrow, "Forge's name") : need(c.modules.find((m) => m.slug === mark)?.name, `The name of ${mark}`);
 }
 
@@ -52,7 +53,11 @@ export function referenceCard(item, { order = 0, builtWith } = {}) {
     .join("");
   const href = need(content().cognera.reference?.(item.slug), `The address of ${name}'s case study`);
   if (!Number.isInteger(order) || order < 0) throw new Error(`Invalid place in the deck: ${String(order)}`);
-  return `<li class="ref-item" style="--n: ${order}"><a class="ref" href="${t(href)}">${picture(system, item.alt)}<span class="ref__text"><span class="ref__field">${t(item.field)}</span><h3 class="ref__name">${arrowLabel(name, icon("arrow-up-right", { size: 14 }))}</h3><span class="ref__line">${t(item.line)}</span><span class="ref__built"><span class="ref__built-label">${t(builtWith)}</span>${parts}</span></span></a></li>`;
+  return `<li class="ref-item" style="--n: ${order}"><a class="ref" href="${t(href)}">${picture(system, item.alt)}
+<div class="ref__text"><span class="ref__field">${t(item.field)}</span>
+<h3 class="ref__name">${arrowLabel(name, icon("arrow-up-right", { size: 14 }))}</h3>
+<span class="ref__line">${t(item.line)}</span>
+<span class="ref__built"><span class="ref__built-label">${t(builtWith)}</span>${parts}</span></div></a></li>`;
 }
 
 export function referenceShowcase({ id = "cognera", eyebrow, heading, body, link, references, surface = false }) {

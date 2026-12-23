@@ -20,18 +20,19 @@ export const LINE_STORY_STEPS = {
 
 export const LINE = {
   eyebrow: "Linka",
-  heading: "Pět kroků. Pět rozhodnutí.",
-  lead: "Práce projde pěti kroky od nápadu po nasazení. V každém z nich rozhodujete vy.",
+  heading: "Kde rozhodujete vy?",
+  intro: ["Projděte si pět kroků od průzkumu po nasazení. Tým v tomto příkladu používá jádro Forge a čtyři ze ", { text: "šesti volitelných modulů", page: "modules" }, ". Pro všechny kroky vybírá agenty ", { text: "Cognera Harness", page: "harness" }, "."],
+  lead: "Takhle může vypadat cesta od nápadu přes vývoj a testy v prohlížeči až po nasazení.",
   label:
     "Kamera projíždí linkou Forge. U každého předmětu se za ním zvedne skutečná obrazovka: Bellows, Anvil, Forge, Temper a Rivet. Na konci stojí všech pět na společném základu Cognera Harness.",
   steps: [
     { slug: "bellows", name: "Bellows", role: "Průzkum", does: "Najde, co stojí za to postavit.", decides: "Vyberete nápad podle ověřených zdrojů." },
     { slug: "anvil", name: "Anvil", role: "Zadání", does: "Ujasní zadání dřív, než vznikne kód.", decides: "Schválíte změny zadání." },
     { slug: "forge", name: "Forge", role: "Vývoj", does: "Ze zadání udělá hotový, prověřený kód.", decides: "Rozhodnete, které změny se sloučí." },
-    { slug: "temper", name: "Temper", role: "Ověření", does: "Ověří, že aplikace funguje.", decides: "Změny vzhledu schválíte podle snímků." },
-    { slug: "rivet", name: "Rivet", role: "Nasazení", does: "Nasadí jen ověřenou a schválenou verzi.", decides: "Nasazení do produkce potvrdíte podruhé." },
+    { slug: "temper", name: "Temper", role: "Ověření", does: "Ověří scénář v prohlížeči.", decides: "Změny vzhledu schválíte podle snímků." },
+    { slug: "rivet", name: "Rivet", role: "Nasazení", does: "Nasadí jen ověřenou a schválenou verzi.", decides: "Zkontrolujete verzi i cílové prostředí." },
   ],
-  base: { slug: "harness", name: "Cognera Harness", role: "Základ", does: "Agenta vyberete sami nebo podle doporučení." },
+  base: { slug: "harness", name: "Cognera Harness", role: "Základ", headline: "Společný základ pro Forge i moduly.", does: "Agenta vybere Harness nebo ho určíte sami." },
   /** What each stop's still shows: the five steps in order, then the whole line. */
   stills: [
     "Měchy Bellows a za nimi obrazovka Důkazy z internetu se třemi ověřenými zdroji.",

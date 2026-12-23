@@ -1,0 +1,29 @@
+# AI Software Factory
+
+> Forge je AI továrna na software od Cognery. Forge is the AI software factory from Cognera.
+
+## Česky
+
+- [AI továrna na software | Forge od Cognery](https://aisoftwarefactory.cz/) Forge je AI továrna na software od Cognery. Propojuje zadání, prototypy, vývoj, testy a nasazení. Přes Cognera Harness zapojíte i vlastní AI harness.
+- [Forge od zadání po otestovaný kód](https://aisoftwarefactory.cz/forge/) Forge propojí zadání z GitHubu s kódem a testy. Návrh můžete vyzkoušet na prototypu. U změny dohledáte i připomínky a výsledky kontrol.
+- [Moduly Forge pro vývoj a provoz softwaru](https://aisoftwarefactory.cz/moduly/) (Intake, Bellows, Anvil, Temper, Rivet, Marketing) Šest volitelných modulů Forge propojuje požadavky z GitHubu, průzkum, zadání, testy v prohlížeči, nasazení a produktové kampaně.
+- [Cognera Harness propojuje AI harnessy](https://aisoftwarefactory.cz/harness/) (Claude Code, Codex, OpenCode, Antigravity) Cognera Harness vybírá agenty pro vývoj. Forge můžete ovládat z libovolného harnessu s přístupem k příkazové řádce Forge nebo soukromému API Supervisoru.
+- [Forge v jedné minutě](https://aisoftwarefactory.cz/video/) Jak zabránit tomu, aby po druhém pokusu o export vznikla dvě PDF? Podívejte se, jak Forge dovede požadavek přes vývoj a test až k nasazení.
+- [Provozovatel a soukromí](https://aisoftwarefactory.cz/provozovatel/) Kdo provozuje web aisoftwarefactory.cz, jak nakládá s údaji o návštěvách a jak můžete změnit svůj souhlas s měřením.
+
+### Ovládejte Forge z libovolného harnessu.
+
+Zeptejte se na výsledky testů nebo schvalte další krok přímo tam, kde pracujete. S přístupem k Forge vám poslouží třeba Codex, Claude Code, T3 Code, ChatGPT Dots, Grok Bot nebo Muse. Váš agent potřebuje oprávnění používat příkazovou řádku Forge přímo na počítači, kde Forge běží, nebo volat soukromé API Supervisoru ve vaší síti. Vlastní plugin k tomu nepotřebujete.
+
+## English
+
+- [AI software factory | Forge by Cognera](https://aisoftwarefactory.cz/en/) Forge is Cognera’s AI software factory. It coordinates agents across the AI harnesses you already use, from brief and prototype to testing and deployment.
+- [Forge from GitHub issue to tested code](https://aisoftwarefactory.cz/en/forge/) Forge connects a GitHub issue with code and tests. Try an optional prototype and trace the change back to the brief, review comments and results.
+- [Forge modules for software delivery](https://aisoftwarefactory.cz/en/modules/) (Intake, Bellows, Anvil, Temper, Rivet, Marketing) Six optional Forge modules connect GitHub requests, research, specifications, browser tests, deployment and product marketing.
+- [Cognera Harness connects AI agent harnesses](https://aisoftwarefactory.cz/en/harness/) (Claude Code, Codex, OpenCode, Antigravity) Cognera Harness selects a coding agent for each step. Control Forge from any harness with access to the Forge CLI or the private Supervisor API.
+- [Forge in one minute](https://aisoftwarefactory.cz/en/video/) How do you stop a second export attempt from creating a duplicate PDF? Watch Forge take one request through development, testing and deployment.
+- [Operator and privacy](https://aisoftwarefactory.cz/en/operator/) Who operates aisoftwarefactory.cz, how your visit data is used, and how to change your analytics consent.
+
+### Control Forge from any harness.
+
+Ask about test results or approve the next step wherever you work. With authorised access to Forge, you can use Codex, Claude Code, T3 Code, ChatGPT Dots, Grok Bot or Muse. Your agent needs permission to run the Forge CLI on the machine hosting Forge or call the private Supervisor API on your network. Neither route requires a custom plugin.

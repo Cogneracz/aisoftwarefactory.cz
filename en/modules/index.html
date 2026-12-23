@@ -4,8 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forge modules: from research to deployment | AI Software Factory</title>
-<meta name="description" content="Bellows, Anvil, Temper, Rivet, and Cognera Harness: five modules that add research, specs, verification, deployment, and a shared foundation to Forge.">
+<title>Forge modules for software delivery | AI Software Factory</title>
+<meta name="description" content="Six optional Forge modules connect GitHub requests, research, specifications, browser tests, deployment and product marketing.">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://aisoftwarefactory.cz/en/modules/">
 <link rel="alternate" hreflang="cs" href="https://aisoftwarefactory.cz/moduly/">
 <link rel="alternate" hreflang="en" href="https://aisoftwarefactory.cz/en/modules/">
@@ -14,26 +15,33 @@
 <meta property="og:site_name" content="AI Software Factory">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="cs_CZ">
-<meta property="og:title" content="Forge modules: from research to deployment | AI Software Factory">
-<meta property="og:description" content="Bellows, Anvil, Temper, Rivet, and Cognera Harness: five modules that add research, specs, verification, deployment, and a shared foundation to Forge.">
+<meta property="og:title" content="Forge modules for software delivery | AI Software Factory">
+<meta property="og:description" content="Six optional Forge modules connect GitHub requests, research, specifications, browser tests, deployment and product marketing.">
 <meta property="og:url" content="https://aisoftwarefactory.cz/en/modules/">
 <meta property="og:image" content="https://aisoftwarefactory.cz/assets/og-en.png">
+<meta property="og:image:alt" content="Forge by Cognera. The AI software factory where you decide.">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Forge modules for software delivery | AI Software Factory">
+<meta name="twitter:description" content="Six optional Forge modules connect GitHub requests, research, specifications, browser tests, deployment and product marketing.">
+<meta name="twitter:image" content="https://aisoftwarefactory.cz/assets/og-en.png">
+<meta name="twitter:image:alt" content="Forge by Cognera. The AI software factory where you decide.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 <script>(function(d){d.classList.add("js");setTimeout(function(){if(!window.__siteReady)d.classList.remove("js")},4000)})(document.documentElement)</script>
 <script>(function gateTransition(win) {
 var doc = win.document;
 var from = "";
 try {
-from = new URL(doc.referrer).pathname;
+var referrer = new URL(doc.referrer);
+if (referrer.origin === win.location.origin) from = referrer.pathname;
 } catch (e) {
 from = "";
 }
@@ -54,38 +62,93 @@ hold.href = "#konec";
 hold.setAttribute("blocking", "render");
 doc.head.appendChild(hold);
 }
+if (!doc.head || !links.length || !("CSSViewTransitionRule" in win)) return switched;
+var rule;
+var leaving = false;
+function optIn(active) {
+if (!active && rule) {
+rule.remove();
+rule = null;
+}
+if (!active || rule || win.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+rule = doc.createElement("style");
+rule.media = "(prefers-reduced-motion: no-preference)";
+rule.textContent = "@view-transition { navigation: auto; }";
+doc.head.appendChild(rule);
+}
+optIn(switched);
+win.__setLanguageSwitch = function (active) {
+leaving = active;
+optIn(active);
+};
 win.addEventListener("pageswap", function (event) {
-if (event.viewTransition && !win.__lang) event.viewTransition.skipTransition();
-win.__lang = false;
+if (event.viewTransition && !leaving) event.viewTransition.skipTransition();
+leaving = false;
 });
 win.addEventListener("pagereveal", function (event) {
-if (event.viewTransition && !switched) event.viewTransition.skipTransition();
+var transition = event.viewTransition;
+if (transition && !switched) transition.skipTransition();
+function settle() {
+if (!leaving) optIn(false);
+}
+if (transition) transition.finished.then(settle, settle);
+else settle();
 });
 return switched;
 })(window)</script>
-<script type="module" src="/assets/js/site.js?v=3"></script>
-
+<script type="module" src="/assets/js/site.js?v=9"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://aisoftwarefactory.cz/en/modules/#webpage","@type":"CollectionPage","url":"https://aisoftwarefactory.cz/en/modules/","name":"Forge modules for software delivery","description":"Six optional Forge modules connect GitHub requests, research, specifications, browser tests, deployment and product marketing.","inLanguage":"en","dateModified":"2026-12-23","isPartOf":{"@id":"https://aisoftwarefactory.cz/#website"},"publisher":{"@id":"https://cognera.cz/#organization"},"about":{"@id":"https://aisoftwarefactory.cz/forge/#software"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Software Factory","item":"https://aisoftwarefactory.cz/en/"},{"@type":"ListItem","position":2,"name":"Modules","item":"https://aisoftwarefactory.cz/en/modules/"}]},"mainEntity":{"@type":"ItemList","name":"Modules on this page","itemListElement":[{"@type":"ListItem","position":1,"name":"Intake","description":"Connect a client request to internal issues on GitHub.","url":"https://aisoftwarefactory.cz/en/modules/#intake"},{"@type":"ListItem","position":2,"name":"Bellows","description":"Trace a proposal back to the sources behind it.","url":"https://aisoftwarefactory.cz/en/modules/#bellows"},{"@type":"ListItem","position":3,"name":"Anvil","description":"Check the brief against the code and define how to verify the result.","url":"https://aisoftwarefactory.cz/en/modules/#anvil"},{"@type":"ListItem","position":4,"name":"Temper","description":"Run scenarios in a browser and see what still needs a human check.","url":"https://aisoftwarefactory.cz/en/modules/#temper"},{"@type":"ListItem","position":5,"name":"Rivet","description":"Tie the deployment plan to a tested version and check it after release.","url":"https://aisoftwarefactory.cz/en/modules/#rivet"},{"@type":"ListItem","position":6,"name":"Marketing","description":"Connect market research, editorial approval and campaign results.","url":"https://aisoftwarefactory.cz/en/modules/#marketing"}]}},{"@id":"https://cognera.cz/#organization","@type":"Organization","name":"Cognera s.r.o.","alternateName":"Cognera","url":"https://cognera.cz/","address":{"@type":"PostalAddress","streetAddress":"Panská 571","postalCode":"391 55","addressLocality":"Chýnov","addressCountry":"CZ"}},{"@id":"https://aisoftwarefactory.cz/#website","@type":"WebSite","url":"https://aisoftwarefactory.cz/","name":"AI Software Factory","inLanguage":["cs","en"],"publisher":{"@id":"https://cognera.cz/#organization"}},{"@id":"https://aisoftwarefactory.cz/forge/#software","@type":"SoftwareApplication","name":"Forge","applicationCategory":"DeveloperApplication","url":"https://aisoftwarefactory.cz/en/forge/","sameAs":"https://cognera.cz/en/products/forge","publisher":{"@id":"https://cognera.cz/#organization"},"description":"Forge connects a GitHub issue with code and tests. Try an optional prototype and trace the change back to the brief, review comments and results."}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#obsah">Skip to content</a>
 <header class="site-header">
-<nav class="site-nav" aria-label="Main">
+<div class="site-bar">
 <a class="site-nav__brand" href="/en/"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect x="4" y="4" width="504" height="504" rx="112" fill="#ffffff" stroke="rgba(0,0,0,0.1)" stroke-width="8"/><g transform="translate(286 226)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 50)" fill="#9a3412"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#ea580c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 -50)" fill="#f59e0b"/></g></svg><span>AI Software Factory</span></a>
+<span class="site-bar__current" aria-hidden="true">Modules</span>
 <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span></button>
 <div class="site-nav__menu" id="site-menu">
-<ul class="site-nav__links"><li style="--i:0"><a class="site-nav__link" href="/en/forge/">Forge</a></li><li style="--i:1"><a class="site-nav__link" href="/en/modules/" aria-current="page">Modules</a></li><li style="--i:2"><a class="site-nav__link site-nav__lang" href="/moduly/" hreflang="cs" lang="cs" aria-label="Zobrazit tuto stránku česky">CS</a></li></ul>
-<div class="site-nav__action" style="--i:3"><a class="button button--primary button--sm" href="https://cognera.cz/en#contact-form"><span>Book a&nbsp;demo</span></a></div>
-</div>
+<nav class="site-nav" aria-label="Main"><ul class="site-nav__links"><li><a class="site-nav__link" href="/en/">Overview</a></li><li><a class="site-nav__link" href="/en/forge/">Forge</a></li><li><a class="site-nav__link" href="/en/modules/" aria-current="page">Modules</a></li><li><a class="site-nav__link" href="/en/harness/">Harness</a></li><li><a class="site-nav__link" href="/en/video/">Video</a></li><li><a class="site-nav__link" href="/en/operator/">Site info</a></li></ul></nav>
+<div class="site-nav__action"><a class="site-nav__link site-nav__lang" href="/moduly/" hreflang="cs" lang="cs">Česky</a><a class="button button--primary button--sm" href="https://cognera.cz/en#contact-form"><span>Book a&nbsp;demo</span><svg class="icon button__icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
+<nav class="page-nav" aria-label="On this page">
+<span class="page-nav__label" aria-hidden="true">On this page</span>
+<ul><li><a href="#skladani">All modules</a></li><li><a href="#intake">Intake</a></li><li><a href="#bellows">Bellows</a></li><li><a href="#anvil">Anvil</a></li><li><a href="#temper">Temper</a></li><li><a href="#rivet">Rivet</a></li><li><a href="#harness">Agent selection</a></li><li><a href="#marketing">Marketing</a></li><li><a href="#projekty">Projects</a></li></ul>
 </nav>
+</div>
+</div>
 </header>
+<div class="consent-slot">
+<div class="consent-panel" id="measurement-choice" role="complementary" aria-labelledby="measurement-title" data-project="zj7cr7zb5b" data-origin="https://aisoftwarefactory.cz" data-nosnippet hidden>
+<details>
+<summary id="measurement-title">Cookies</summary>
+<p>May we use Microsoft Clarity to see clicks, scrolling and session replays? It uses analytics cookies. <a href="/en/operator/#privacy" class="link">Privacy details</a></p>
+</details>
+<div class="consent-panel__actions">
+<button type="button" data-choice="denied">Decline</button>
+<button type="button" data-choice="granted">Allow analytics</button>
+</div>
+</div>
+</div>
 <main id="obsah">
 <section class="hero hero--plain">
 <div class="container hero__grid">
-<div class="hero__copy"><p class="hero__eyebrow" style="--i:0"><span>Modules</span></p><h1 class="hero__title" style="--i:0"><span class="hero__line">One core.</span> <span class="hero__line">Five modules.</span></h1><p class="hero__lead" style="--i:1.4">The modules add research, specs, verification, and deployment to <a class="link" href="/en/forge/">Forge</a>. They all stand on a&nbsp;shared foundation.</p><div class="hero__actions" style="--i:2.4"><a class="button button--primary button--lg" href="https://cognera.cz/en#contact-form"><span>Book a&nbsp;demo</span><svg class="icon button__icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div></div>
+<div class="hero__copy"><p class="hero__eyebrow" style="--i:0"><span>Forge modules</span></p><h1 class="hero__title" style="--i:0"><span class="hero__line">One core.</span> <span class="hero__line">Six optional modules.</span></h1><p class="hero__lead" style="--i:1.4">Enable the modules your project needs in <a class="link" href="/en/forge/">Forge</a>. <a class="link" href="/en/harness/">Cognera Harness</a> is part of the core. It connects the environments your AI agents work in.</p><div class="hero__actions" style="--i:2.4"><a class="button button--primary button--lg" href="https://cognera.cz/en#contact-form"><span>Book a&nbsp;demo</span><svg class="icon button__icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></div>
 
 </div>
 </section>
-<section class="container module-index" id="skladani" aria-label="Modules on this page"><ul class="module-grid"><li class="module-card-item"><a class="module-card" href="#bellows"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 16L41 25V39L17 48M17 24L41 29M17 32H41M17 40L41 35M41 29H49V35H41" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32H56" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/></svg><span class="module-card__role">Research</span><span class="module-card__name">Bellows</span><span class="module-card__line">Finds what’s worth building.</span></a></li><li class="module-card-item"><a class="module-card" href="#anvil"><svg class="module-card__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(256 229)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="translate(0 56) rotate(45)" fill="#1c1917"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#44403c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="translate(0 -56) rotate(45)" fill="#a8a29e"/></g></svg><span class="module-card__role">Spec</span><span class="module-card__name">Anvil</span><span class="module-card__line">Clarifies the spec before any code is written.</span></a></li><li class="module-card-item"><a class="module-card" href="#temper"><svg class="module-card__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(226 286)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 -50)" fill="#155e75"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#0e7490"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 50)" fill="#22d3ee"/></g></svg><span class="module-card__role">Verify</span><span class="module-card__name">Temper</span><span class="module-card__line">Verifies that your app works.</span></a></li><li class="module-card-item"><a class="module-card" href="#rivet"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 23a15 15 0 0 1 30 0H17Z" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/><path d="M27 25v23m10-23v23M22 48h20M13 35h38" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><path d="M13 41h38" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg><span class="module-card__role">Deploy</span><span class="module-card__name">Rivet</span><span class="module-card__line">Deployment under control.</span></a></li><li class="module-card-item"><a class="module-card" href="#harness"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 22l18-8 18 8-18 8z" fill="none" stroke="#1d1d1f" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 32l18 8 18-8" fill="none" stroke="#86868b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 42l18 8 18-8" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="module-card__role">Foundation</span><span class="module-card__name">Cognera Harness</span><span class="module-card__line">One language for every agent.</span></a></li></ul></section>
+<section class="container module-index" id="skladani" aria-label="Modules on this page"><ul class="module-grid"><li class="module-card-item"><a class="module-card" href="#intake"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d1d1f" d="M21 20h-3L9 37v11a3 3 0 0 0 3 3h40a3 3 0 0 0 3-3V37l-9-17h-3M9 37h14l4 5h10l4-5h14"/><path stroke="#d97706" d="M32 10v21m-8-8 8 8 8-8"/></g></svg><span class="module-card__role">Requests</span><span class="module-card__name">Intake<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Connect a&nbsp;client request to internal issues on GitHub.</span></a></li><li class="module-card-item"><a class="module-card" href="#bellows"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 16L41 25V39L17 48M17 24L41 29M17 32H41M17 40L41 35M41 29H49V35H41" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32H56" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/></svg><span class="module-card__role">Research</span><span class="module-card__name">Bellows<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Trace a&nbsp;proposal back to the sources behind it.</span></a></li><li class="module-card-item"><a class="module-card" href="#anvil"><svg class="module-card__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(256 229)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="translate(0 56) rotate(45)" fill="#1c1917"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#44403c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="translate(0 -56) rotate(45)" fill="#a8a29e"/></g></svg><span class="module-card__role">Spec</span><span class="module-card__name">Anvil<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Check the brief against the code and define how to verify the result.</span></a></li><li class="module-card-item"><a class="module-card" href="#temper"><svg class="module-card__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(226 286)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 -50)" fill="#155e75"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#0e7490"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 50)" fill="#22d3ee"/></g></svg><span class="module-card__role">Verify</span><span class="module-card__name">Temper<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Run scenarios in a&nbsp;browser and see what still needs a&nbsp;human check.</span></a></li><li class="module-card-item"><a class="module-card" href="#rivet"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 23a15 15 0 0 1 30 0H17Z" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/><path d="M27 25v23m10-23v23M22 48h20M13 35h38" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><path d="M13 41h38" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg><span class="module-card__role">Deploy</span><span class="module-card__name">Rivet<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Tie the deployment plan to a&nbsp;tested version and check it after release.</span></a></li><li class="module-card-item"><a class="module-card" href="#marketing"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d1d1f" d="M16 36l4 15h8l-4-15M49 27h7m-8-8 5-4m-5 20 5 4"/><path stroke="#d97706" d="M9 24h14l18-11v30L23 34H9zM23 24v10"/></g></svg><span class="module-card__role">Campaigns</span><span class="module-card__name">Marketing<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Connect market research, editorial approval and campaign results.</span></a></li></ul></section>
+<section class="section module-walk" id="intake" aria-labelledby="intake-title">
+<div class="container module-walk__grid">
+<div class="module-walk__copy">
+<h2 class="module-walk__name" id="intake-title"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d1d1f" d="M21 20h-3L9 37v11a3 3 0 0 0 3 3h40a3 3 0 0 0 3-3V37l-9-17h-3M9 37h14l4 5h10l4-5h14"/><path stroke="#d97706" d="M32 10v21m-8-8 8 8 8-8"/></g></svg>Intake</h2>
+<p class="module-walk__title">The client follows a&nbsp;single request.</p>
+<p>A&nbsp;bug report or feature request can come from a&nbsp;separate repository that contains no source code. Clients get questions and status updates there without needing access to Forge.</p>
+<a class="link link--more" href="/en/forge/">How Forge handles <span class="link__end">a&nbsp;request<svg class="icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
+</div>
+<ol class="module-walk__steps"><li><span aria-hidden="true">01</span><div><h3>Intake</h3><p>When a&nbsp;client replies, you can refresh the request from GitHub immediately. Once the team accepts it, Intake opens an internal issue. Anvil can suggest how to split the work.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h3>Development</h3><p>Forge runs independent tasks in parallel and dependent tasks in sequence. The team can check the combined result against the original request.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h3>Acceptance</h3><p>With an environment connected, Temper verifies the release and Rivet handles deployment. Required manual checks stay open until a&nbsp;person records the result.</p></div></li></ol>
+</div>
+</section>
 <div class="story" id="pribeh" data-story="bellows,anvil,temper,rivet,harness">
 <div class="story__track" style="--chapters: 5">
 <div class="story__stage">
@@ -95,44 +158,68 @@ return switched;
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity"><svg class="story__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 16L41 25V39L17 48M17 24L41 29M17 32H41M17 40L41 35M41 29H49V35H41" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32H56" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/></svg><h2 class="story__name" id="bellows-title">Bellows</h2></div>
-<p class="story__headline">Checks what makes sense to build.</p>
+<p class="story__headline">Follow a&nbsp;claim to its source.</p>
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Research questions</h3></li><li class="story__step"><h3 class="story__step-title">Verified sources</h3></li><li class="story__step"><h3 class="story__step-title">Idea selection</h3></li></ol>
 <a class="link link--out story__more" href="https://cognera.cz/en/products/bellows">More about the Bellows module on <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-b.webp" alt="Research in Bellows: the progress from preparation to assessing the opportunities, and two agents, each with its own topic." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-c.webp" alt="Evidence from the web for an idea in Bellows: for each citation, its verification status, whether it supports the claim, and an excerpt from the source." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-e.webp" alt="A decision on an idea in Bellows: accepted with a reason, saving the decision, and exporting the finished spec." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-b.webp" alt="Research in Bellows: the progress from preparation to assessing the opportunities, and two agents, each with its own topic." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Research questions" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-c.webp" alt="Evidence from the web for an idea in Bellows: for each citation, its verification status, whether it supports the claim, and an excerpt from the source." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Verified sources" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-e.webp" alt="A decision on an idea in Bellows: accepted with a reason, saving the decision, and exporting the finished spec." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Idea selection" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 <section class="story__chapter" id="anvil" aria-labelledby="anvil-title">
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity"><svg class="story__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(256 229)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="translate(0 56) rotate(45)" fill="#1c1917"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#44403c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="translate(0 -56) rotate(45)" fill="#a8a29e"/></g></svg><h2 class="story__name" id="anvil-title">Anvil</h2></div>
-<p class="story__headline">Questions first. Then code.</p>
+<p class="story__headline">Resolve conflicting requirements early.</p>
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Open questions</h3></li><li class="story__step"><h3 class="story__step-title">Proposed changes</h3></li><li class="story__step"><h3 class="story__step-title">Brief for Forge</h3></li></ol>
 <a class="link link--out story__more" href="https://cognera.cz/en/products/anvil">More about the Anvil module on <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-c.webp" alt="Answers to the questions from Anvil: for the export format, the recommended answer, CSV for the accountant, is selected, and next to it the XLSX option and your own answer." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-d-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-d.webp" alt="The proposed new wording of a spec in Anvil, with acceptance criteria. The Continue to write button leads to a confirmation of the write, and Discard throws the proposal away." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-e.webp" alt="Spec #57 in Anvil after the change and a fresh analysis: the verdict Clear, the spec is complete, and the analysis found nothing unclear." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-c.webp" alt="Answers to the questions from Anvil: for the export format, the recommended answer, CSV for the accountant, is selected, and next to it the XLSX option and your own answer." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Open questions" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-d-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-d.webp" alt="The proposed new wording of a spec in Anvil, with acceptance criteria. The Continue to write button leads to a confirmation of the write, and Discard throws the proposal away." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Proposed changes" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-e.webp" alt="Spec #57 in Anvil after the change and a fresh analysis: the verdict Clear, the spec is complete, and the analysis found nothing unclear." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Brief for Forge" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 <section class="story__chapter" id="temper" aria-labelledby="temper-title">
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity"><svg class="story__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(226 286)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 -50)" fill="#155e75"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#0e7490"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 50)" fill="#22d3ee"/></g></svg><h2 class="story__name" id="temper-title">Temper</h2></div>
-<p class="story__headline">What the test saw, you see too.</p>
+<p class="story__headline">See where a&nbsp;test passed or failed.</p>
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Test scenario</h3></li><li class="story__step"><h3 class="story__step-title">Test run</h3></li><li class="story__step"><h3 class="story__step-title">Screenshot comparison</h3></li></ol>
 <a class="link link--out story__more" href="https://cognera.cz/en/products/temper">More about the Temper module on <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-b.webp" alt="Reviewing a recorded test in Temper: nine scenario steps from the recording, the password stays hidden, and a button to save the scenario." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-c.webp" alt="The steps of a run in Temper: each with the result PASSED, and a screenshot of the demo store at the checkpoint step." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-e.webp" alt="Visual snapshots in Temper: a new snapshot of the banner waits for approval, and a person has already approved the catalog and the cart." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-b.webp" alt="Reviewing a recorded test in Temper: nine scenario steps from the recording, the password stays hidden, and a button to save the scenario." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Test scenario" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-c.webp" alt="The steps of a run in Temper: each with the result PASSED, and a screenshot of the demo store at the checkpoint step." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Test run" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-e.webp" alt="Visual snapshots in Temper: a new snapshot of the banner waits for approval, and a person has already approved the catalog and the cart." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Screenshot comparison" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 <section class="story__chapter" id="rivet" aria-labelledby="rivet-title">
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity"><svg class="story__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 23a15 15 0 0 1 30 0H17Z" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/><path d="M27 25v23m10-23v23M22 48h20M13 35h38" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><path d="M13 41h38" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg><h2 class="story__name" id="rivet-title">Rivet</h2></div>
-<p class="story__headline">Exactly what you approved will run.</p>
+<p class="story__headline">Which version is actually running?</p>
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Deployment plan</h3></li><li class="story__step"><h3 class="story__step-title">Release approval</h3></li><li class="story__step"><h3 class="story__step-title">Deployment checks</h3></li></ol>
 <a class="link link--out story__more" href="https://cognera.cz/en/products/rivet">More about the Rivet module on <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-a-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-a.webp" alt="A release plan in Rivet: the environment, the artifact and its exact version, how long the plan is valid, and the record of the plan and production approvals." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-c.webp" alt="Production approval in Rivet: a launch to the production environment is allowed only after a second confirmation that names the environment." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-d-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-d.webp" alt="Deployment progress in Rivet: queued, deployed, verified, checked by Temper, and the result Verified." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-a-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-a.webp" alt="A release plan in Rivet: the environment, the artifact and its exact version, how long the plan is valid, and the record of the plan and production approvals." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Deployment plan" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-c.webp" alt="The manual production approval form in Rivet asks for the target environment name before confirmation." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Release approval" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-d-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-d.webp" alt="Deployment progress in Rivet: queued, deployed, verified, checked by Temper, and the result Verified." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Deployment checks" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 <section class="story__chapter" id="harness" aria-labelledby="harness-title">
@@ -143,11 +230,17 @@ return switched;
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Task brief</h3></li><li class="story__step"><h3 class="story__step-title">Recommended agent</h3></li><li class="story__step"><h3 class="story__step-title">Result check</h3></li></ol>
 <p class="story__practice">
 <span class="story__tools"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect x="4" y="4" width="504" height="504" rx="112" fill="#ffffff" stroke="rgba(0,0,0,0.1)" stroke-width="8"/><g transform="translate(286 226)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 50)" fill="#9a3412"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#ea580c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 -50)" fill="#f59e0b"/></g></svg><img src="/assets/media/t3-code.svg" alt="" aria-hidden="true" width="32" height="32"></span>
-<span><strong>T3&nbsp;Code in Forge</strong> We compare code to the brief.</span>
+<span><strong>One example</strong> We check Forge results in T3&nbsp;Code.</span>
 </p>
 <a class="link link--out story__more" href="https://cognera.cz/en/products/harness">Harness on <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-a-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-a.webp" alt="A routing plan in Harness: tasks from Bellows, Forge, and Temper described by the same fields, complexity, required quality, and reason." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-b.webp" alt="The Harness recommendation for a test run in Temper: recommended, with the reasons why standard quality is enough for the task." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-c.webp" alt="Another attempt in Harness: the result of the first attempt failed verification (verifier_failed), so the second attempt requires higher quality." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-a-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-a.webp" alt="A routing plan in Harness: tasks from Bellows, Forge, and Temper described by the same fields, complexity, required quality, and reason." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Task brief" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-b.webp" alt="Cognera Harness recommends how to run a Temper scenario and shows the complexity, risk and reasons for its choice." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Recommended agent" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-c.webp" alt="Another attempt in Harness: the result of the first attempt failed verification (verifier_failed), so the second attempt requires higher quality." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Enlarge screenshot · Result check" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 </div>
@@ -160,12 +253,31 @@ if (win.matchMedia("(prefers-reduced-motion: reduce)").matches || (nav.connectio
 story.classList.add("is-motion");
 return true;
 })(window,document.currentScript.previousElementSibling)</script>
+<section class="section module-walk" id="marketing" aria-labelledby="marketing-title">
+<div class="container module-walk__grid">
+<div class="module-walk__copy">
+<h2 class="module-walk__name" id="marketing-title"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d1d1f" d="M16 36l4 15h8l-4-15M49 27h7m-8-8 5-4m-5 20 5 4"/><path stroke="#d97706" d="M9 24h14l18-11v30L23 34H9zM23 24v10"/></g></svg>Marketing</h2>
+<p class="module-walk__title">How did customers respond to the release?</p>
+<p>When you announce a&nbsp;feature, build a&nbsp;campaign from approved sources. Compare public posts by topic or brand and choose a&nbsp;measurable goal.</p>
+<a class="link link--more" href="/en/harness/">How agents work across <span class="link__end">modules<svg class="icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
+</div>
+<ol class="module-walk__steps"><li><span aria-hidden="true">01</span><div><h3>Plan</h3><p>Choose an audience and a&nbsp;goal. Use the calculator to estimate the cost of generating images and video clips.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h3>Publish</h3><p>Review the exact copy, image and schedule for a&nbsp;connected LinkedIn account. Editing the post requires fresh approval.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h3>Measure</h3><p>Connect Search Console and GA4 to see how people find your site and which actions they take after following a&nbsp;campaign link.</p></div></li></ol>
+</div>
+</section>
+<section class="section section--surface" id="projekty" aria-labelledby="projekty-title">
+<div class="container">
+<header class="section__head reveal"><p class="eyebrow">Sharing projects</p><h2 class="section__title" id="projekty-title">What do the modules share?</h2><p class="section__lead">Choose which modules to connect for each project. You can link work already in progress and keep its history.</p></header>
+<ul class="features" data-count="3"><li class="feature reveal"><h3 class="feature__title">Compare existing records</h3><p class="feature__body">Forge shows where the project already exists and which details differ. If several records match, you choose the right one.</p></li><li class="feature reveal"><h3 class="feature__title">Link only the projects you select</h3><p class="feature__body">Anvil, Bellows, Temper and Rivet keep their own settings and history. A&nbsp;standalone project, such as a&nbsp;website test in Temper, can stay in that module alone.</p></li><li class="feature reveal"><h3 class="feature__title">Reuse the same repository</h3><p class="feature__body">Bellows and Rivet can work with the repository checkout registered in Forge. Linking it to Rivet does not trigger a&nbsp;deployment.</p></li></ul>
+</div>
+</section>
 <section class="section cta" id="ukazka" aria-labelledby="ukazka-title">
 <div class="container">
 <div class="cta__card reveal">
-<h2 class="cta__title" id="ukazka-title">The whole factory speaks one language.</h2>
-<p class="cta__lead">You can book a&nbsp;demo through the form on cognera.cz.</p>
-<a class="button button--primary button--lg" href="https://cognera.cz/en#contact-form"><span>Book a&nbsp;demo</span><svg class="icon button__icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+<h2 class="cta__title" id="ukazka-title">Where would you start?</h2>
+<p class="cta__lead">Bring a&nbsp;feature request or a&nbsp;scenario you test by hand to the demo.</p>
+<a class="button button--primary button--lg" href="https://cognera.cz/en#contact-form"><span>Book a&nbsp;demo</span><svg class="icon button__icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
 </div>
 </div>
 </section>
@@ -177,26 +289,25 @@ return true;
 <p class="site-footer__statement">Forge is the AI software factory from Cognera.</p>
 </div>
 <nav class="site-footer__nav" aria-label="Footer">
-<div class="site-footer__col"><h2 class="site-footer__heading">Site</h2><ul><li><a class="site-footer__link" href="/en/">Factory</a></li><li><a class="site-footer__link" href="/en/forge/">Forge</a></li><li><a class="site-footer__link" href="/en/modules/">Modules</a></li></ul></div>
-<div class="site-footer__col"><h2 class="site-footer__heading">Modules</h2><ul><li><a class="site-footer__link" href="/en/modules/#bellows">Bellows</a></li><li><a class="site-footer__link" href="/en/modules/#anvil">Anvil</a></li><li><a class="site-footer__link" href="/en/modules/#temper">Temper</a></li><li><a class="site-footer__link" href="/en/modules/#rivet">Rivet</a></li><li><a class="site-footer__link" href="/en/modules/#harness">Cognera Harness</a></li></ul></div>
+<div class="site-footer__col"><h2 class="site-footer__heading">Site</h2><ul><li><a class="site-footer__link" href="/en/">Overview</a></li><li><a class="site-footer__link" href="/en/forge/">Forge</a></li><li><a class="site-footer__link" href="/en/modules/">Modules</a></li><li><a class="site-footer__link" href="/en/harness/">Harness</a></li><li><a class="site-footer__link" href="/en/video/">Video</a></li><li><a class="site-footer__link" href="/en/operator/">Site info</a></li></ul></div>
+<div class="site-footer__col"><h2 class="site-footer__heading">Modules</h2><ul><li><a class="site-footer__link" href="/en/modules/#intake">Intake</a></li><li><a class="site-footer__link" href="/en/modules/#bellows">Bellows</a></li><li><a class="site-footer__link" href="/en/modules/#anvil">Anvil</a></li><li><a class="site-footer__link" href="/en/modules/#temper">Temper</a></li><li><a class="site-footer__link" href="/en/modules/#rivet">Rivet</a></li><li><a class="site-footer__link" href="/en/modules/#marketing">Marketing</a></li></ul></div>
 <div class="site-footer__col"><h2 class="site-footer__heading">Cognera</h2><ul><li><a class="site-footer__link" href="https://cognera.cz/en"><span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li><li><a class="site-footer__link" href="https://cognera.cz/en/references">Case <span class="link__end">studies<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li><li><a class="site-footer__link" href="https://cognera.cz/en/privacy">Privacy <span class="link__end">policy<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li></ul></div>
 </nav>
 <div class="site-footer__legal">
 <p class="site-footer__imprint">Cognera&nbsp;s.r.o., Panská 571, 391&nbsp;55 Chýnov, company ID (IČO) 23743514, VAT ID (DIČ) CZ23743514. The company is registered in the commercial register kept by the Regional Court in České Budějovice, section C, insert 35720.</p>
-<p class="site-footer__meta"><a class="site-footer__link" href="/en/operator/">Operator and privacy</a><button type="button" class="site-footer__link" aria-controls="measurement-choice" aria-expanded="false" data-measurement-settings hidden>Analytics settings</button><span>© 2026 Cognera&nbsp;s.r.o.</span></p>
+<p class="site-footer__meta"><a class="site-footer__link" href="/en/operator/#privacy">Privacy details</a><button type="button" class="site-footer__link" aria-controls="measurement-choice" aria-expanded="false" data-measurement-settings hidden>Analytics settings</button><span>© 2026 Cognera&nbsp;s.r.o.</span></p>
 </div>
 </div>
 </footer>
-<aside class="consent-panel" id="measurement-choice" aria-labelledby="measurement-title" data-project="zj7cr7zb5b" data-origin="https://aisoftwarefactory.cz" hidden>
-<details>
-<summary id="measurement-title">Cookies</summary>
-<p>May we use Microsoft Clarity to see clicks, scrolling and session replays? It uses analytics cookies. <a href="/en/operator/" class="link">Privacy details</a></p>
-</details>
-<div class="consent-panel__actions">
-<button type="button" data-choice="denied">Decline</button>
-<button type="button" data-choice="granted">Allow analytics</button>
+<dialog class="screen-view" aria-labelledby="viewer-label" aria-describedby="viewer-caption">
+<div class="screen-view__header">
+<span id="viewer-label">Product screenshot</span>
+<button type="button" data-zoom="Zoom in" data-fit="Fit to window">Zoom in</button>
+<button type="button" data-close autofocus>Close</button>
 </div>
-</aside>
+<div class="screen-view__viewport" role="region" aria-labelledby="viewer-label" tabindex="0" data-error="The screenshot could not load. Try opening it again."></div>
+<p id="viewer-caption"></p>
+</dialog>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8d0bb44dd8d546cb9e1def25873a4a2b"}'></script>
 <script>(function(){var HANDOVER=0.18;
 function pinnedProgress(sectionTop, sectionHeight, stageTop, stageHeight, from = 0) {

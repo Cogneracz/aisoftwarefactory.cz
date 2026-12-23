@@ -12,7 +12,7 @@ test("expected: Forge's mark is a white tile with three diamonds in its colours"
 });
 
 test("expected: every product has a mark", () => {
-  assert.deepEqual(MARK_SLUGS, ["forge", "bellows", "anvil", "temper", "rivet", "harness"]);
+  assert.deepEqual(MARK_SLUGS, ["forge", "bellows", "anvil", "temper", "rivet", "harness", "intake", "marketing"]);
   for (const slug of MARK_SLUGS) assert.match(productMark(slug), /^<svg[^>]*>.+<\/svg>$/s, slug);
   assert.equal(count(productMark("harness"), "<path"), 3);
   assert.equal(count(productMark("rivet"), "<path"), 3);

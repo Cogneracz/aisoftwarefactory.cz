@@ -3,24 +3,25 @@ import { test } from "node:test";
 import { NAV_EVENTS, navState } from "../assets/js/nav.js";
 import { siteNav } from "../src/components/site-nav.mjs";
 import { PRIMARY_ACTION } from "../src/content/site.mjs";
+import { currentNav as current } from "./lib/pages.mjs";
 
-const current = (html) => [...html.matchAll(/<a[^>]*aria-current="page"[^>]*>(.*?)<\/a>/gs)].map((m) => m[1].replace(/<[^>]+>/g, ""));
-
-test("expected: the bar holds the brand, two page links and the site's one action", () => {
+test("expected: the bar separates page and section navigation and retains the site's one action", () => {
   const html = siteNav({ current: "/moduly/" });
-  assert.equal((html.match(/<nav /g) ?? []).length, 1);
+  assert.equal((html.match(/<nav /g) ?? []).length, 2);
   assert.ok(html.includes('<a class="site-nav__brand" href="/">'));
-  assert.ok(html.includes('href="/forge/"') && html.includes('href="/moduly/"'));
+  for (const path of ["/", "/forge/", "/moduly/", "/harness/", "/video/", "/provozovatel/"]) assert.ok(html.includes(`href="${path}"`), path);
   assert.equal((html.match(/button--primary/g) ?? []).length, 1);
   assert.ok(html.includes(`href="${PRIMARY_ACTION.href}"`) && html.includes(PRIMARY_ACTION.label));
   assert.deepEqual(current(html), ["Moduly"]);
   assert.ok(html.includes('aria-expanded="false" aria-controls="site-menu"') && html.includes('id="site-menu"'));
 });
 
-test("edge: the home page marks the brand; a page outside the bar marks nothing", () => {
-  assert.deepEqual(current(siteNav({ current: "/" })), ["AI Software Factory"]);
-  assert.deepEqual(current(siteNav({ current: "/provozovatel/" })), []);
+test("edge: the overview, film and site information have a current link, the error page has no false selection", () => {
+  assert.deepEqual(current(siteNav({ current: "/" })), ["Přehled"]);
+  assert.deepEqual(current(siteNav({ current: "/video/" })), ["Video"]);
+  assert.deepEqual(current(siteNav({ current: "/provozovatel/" })), ["O webu"]);
   assert.deepEqual(current(siteNav({ current: "/404.html" })), []);
+  assert.doesNotMatch(siteNav({ current: "/404.html" }), /class="page-nav"/);
 });
 
 test("error: an unknown path throws", () => {

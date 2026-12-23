@@ -14,14 +14,14 @@ test("expected: the imprint states the operator in full", () => {
 
 test("expected: the footer links the whole site and Cognera", () => {
   const links = hrefs(siteFooter());
-  for (const href of ["/", "/forge/", "/moduly/", "/provozovatel/", "https://cognera.cz/", "https://cognera.cz/reference", "https://cognera.cz/ochrana-osobnich-udaju"]) assert.ok(links.includes(href), href);
+  for (const href of ["/", "/forge/", "/moduly/", "/harness/", "/video/", "/provozovatel/", "https://cognera.cz/", "https://cognera.cz/reference", "https://cognera.cz/ochrana-osobnich-udaju"]) assert.ok(links.includes(href), href);
 });
 
 test("edge: module anchors run in the family's order; outward links stay in the tab; no contact detail is printed", () => {
   const html = siteFooter();
   assert.deepEqual(
     hrefs(html).filter((h) => h.startsWith("/moduly/#")),
-    ["/moduly/#bellows", "/moduly/#anvil", "/moduly/#temper", "/moduly/#rivet", "/moduly/#harness"],
+    ["/moduly/#intake", "/moduly/#bellows", "/moduly/#anvil", "/moduly/#temper", "/moduly/#rivet", "/moduly/#marketing"],
   );
   assert.ok(hrefs(html).filter((h) => h.startsWith("http")).every((h) => h.startsWith("https://cognera.cz")));
   assert.equal(html.includes("target="), false);

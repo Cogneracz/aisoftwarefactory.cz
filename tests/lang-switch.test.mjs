@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { PLACE_SECTIONS, REFERENCE, UNDER_MENU, fragmentOf, initLang, positionAt } from "../assets/js/lang.js";
+import { PLACE_SECTIONS, REFERENCE, fragmentOf, initLang, positionAt } from "../assets/js/lang.js";
 import { handover, presence, storyPosition } from "../assets/js/story-math.js";
 import { END_ID, END_SCRIPT, HEAD_SCRIPT, STORY_ID, compact, decideStoryMotion, gateTransition, primeStages, restorePlace } from "../src/lib/lang-switch.mjs";
 import { captionAt, pinnedProgress, segmentFill } from "../assets/js/scrub-math.js";
@@ -36,14 +36,21 @@ function el({ id = "", cls = [], rect = { top: 0, height: 0 }, attrs = {}, parts
 /** A stand-in window for the inline functions. */
 function fakeWindow({ hash = "", pathname = "/en/modules/", referrer = "", alternates = [], places = [], selectors = {}, reducedMotion = false, saveData = false, webgl = true, scrollY = 0, innerHeight = 900 } = {}) {
   const listeners = {};
-  const head = { children: [], appendChild: (n) => head.children.push(n) };
+  const head = {
+    children: [],
+    appendChild(n) {
+      n.remove = () => { this.children = this.children.filter((child) => child !== n); };
+      this.children.push(n);
+    },
+  };
   const html = el({ cls: ["js"] });
   const win = {
     scrollY,
     innerHeight,
     scrolled: null,
     replaced: null,
-    location: { hash, pathname, search: "" },
+    location: { hash, pathname, search: "", origin: "http://localhost:4173" },
+    CSSViewTransitionRule: class {},
     history: { replaceState: (_s, _t, url) => { win.replaced = url; } },
     scrollTo: (o) => { win.scrolled = o; },
     navigator: { connection: { saveData } },
@@ -63,7 +70,8 @@ function fakeWindow({ hash = "", pathname = "/en/modules/", referrer = "", alter
 }
 
 const ALTERNATES = ["https://aisoftwarefactory.cz/moduly/", "https://aisoftwarefactory.cz/en/modules/", "https://aisoftwarefactory.cz/moduly/"];
-const transition = () => ({ skipped: false, skipTransition() { this.skipped = true; } });
+const transition = () => ({ skipped: false, finished: Promise.resolve(), skipTransition() { this.skipped = true; } });
+const rules = (win) => win.document.head.children.filter((child) => child.textContent?.includes("@view-transition"));
 
 test("expected: the place is the section under the reference line and the share of it above the line", () => {
   const sections = [{ top: -3000, height: 1000 }, { top: -2000, height: 4000 }, { top: 2000, height: 800 }];
@@ -102,17 +110,24 @@ test("error: a fragment that is no place, or names no section, is left alone; a 
   assert.throws(() => positionAt(null, 900), /a list of sections is required/);
 });
 
-test("expected: a transition runs only for a language switch, and a switch holds the first paint until the page's end", () => {
+test("expected: only a language switch arms capture and the incoming rule expires after the blend", async () => {
   const win = fakeWindow({ hash: "#@1:0.61", referrer: "http://localhost:4173/moduly/", alternates: ALTERNATES });
   assert.equal(gateTransition(win), true);
   const hold = win.document.head.children[0];
   assert.deepEqual([hold.rel, hold.href, hold.attrs.blocking], ["expect", `#${END_ID}`, "render"]);
   // Arriving from the other language: the new page keeps the transition.
   const arriving = transition();
+  assert.equal(rules(win).length, 1);
+  assert.equal(rules(win)[0].media, "(prefers-reduced-motion: no-preference)");
+  assert.match(rules(win)[0].textContent, /navigation:\s*auto/);
   win.fire("pagereveal", { viewTransition: arriving });
   assert.equal(arriving.skipped, false);
+  await arriving.finished;
+  assert.equal(rules(win).length, 0);
   // Leaving by the language link: kept once, then the flag is spent.
-  win.__lang = true;
+  win.__setLanguageSwitch(true);
+  win.__setLanguageSwitch(true);
+  assert.equal(rules(win).length, 1);
   const leaving = transition();
   win.fire("pageswap", { viewTransition: leaving });
   assert.equal(leaving.skipped, false);
@@ -122,7 +137,7 @@ test("expected: a transition runs only for a language switch, and a switch holds
 });
 
 test("edge: another page, the same page, no referrer and a switch without a place do not hold the paint; browsers without transitions are left alone", () => {
-  for (const referrer of ["http://localhost:4173/forge/", "http://localhost:4173/en/modules/", "", "not a url"]) {
+  for (const referrer of ["http://localhost:4173/forge/", "http://localhost:4173/en/modules/", "https://elsewhere.test/moduly/", "", "not a url"]) {
     const win = fakeWindow({ hash: "#@1:0.61", referrer, alternates: ALTERNATES });
     assert.equal(gateTransition(win), false, referrer);
     assert.equal(win.document.head.children.length, 0, referrer);
@@ -131,10 +146,32 @@ test("edge: another page, the same page, no referrer and a switch without a plac
     assert.equal(t.skipped, true, referrer);
   }
   const top = fakeWindow({ hash: "", referrer: "http://localhost:4173/moduly/", alternates: ALTERNATES });
+  delete top.CSSViewTransitionRule;
   assert.equal(gateTransition(top), true);
   assert.equal(top.document.head.children.length, 0, "nothing to restore, nothing to wait for");
-  top.fire("pagereveal", { viewTransition: null });
-  top.fire("pageswap", { viewTransition: null });
+  assert.equal(top.__setLanguageSwitch, undefined);
+});
+
+test("edge: reduced motion restores the same place without enabling either capture", () => {
+  const win = fakeWindow({ hash: "#@1:0.61", referrer: "http://localhost:4173/moduly/", alternates: ALTERNATES, reducedMotion: true });
+  assert.equal(gateTransition(win), true);
+  assert.equal(win.document.head.children[0].rel, "expect");
+  assert.equal(rules(win).length, 0);
+  win.fire("pagereveal", { viewTransition: null });
+  win.__setLanguageSwitch(true);
+  assert.equal(rules(win).length, 0);
+});
+
+test("error: a failed arrival cannot disarm a second switch that has already started", async () => {
+  const win = fakeWindow({ referrer: "http://localhost:4173/moduly/", alternates: ALTERNATES });
+  gateTransition(win);
+  const failed = { ...transition(), finished: Promise.reject(new Error("capture cancelled")) };
+  win.fire("pagereveal", { viewTransition: failed });
+  win.__setLanguageSwitch(true);
+  await failed.finished.catch(() => {});
+  assert.equal(rules(win).length, 1);
+  win.__setLanguageSwitch(false);
+  assert.equal(rules(win).length, 0);
 });
 
 test("expected: the SVG story respects motion and data preferences without a graphics context", () => {
@@ -201,8 +238,7 @@ test("expected: every page carries the gate, the restore and its end mark; the t
       assert.ok(html.includes(`<script>${HEAD_SCRIPT}</script>`), `${key}: the gate`);
       assert.ok(html.indexOf(`<script>${HEAD_SCRIPT}</script>`) < html.indexOf("</head>"));
       assert.ok(html.includes(`<script>${END_SCRIPT}</script>\n<span id="${END_ID}" hidden></span>\n</body>`), `${key}: the restore and the end mark`);
-      // One transition name may be used once per page: at most one scroll scene and one story.
-      assert.ok((html.match(/class="scene__canvas"/g) ?? []).length <= 1, `${key}: one scene`);
+      // The story is the one pinned block whose reading position is transferred.
       assert.ok((html.match(/class="story"/g) ?? []).length <= 1, `${key}: one story`);
     }
     // A place is a section's number on the page, so both languages must have the same sections in the same order.
@@ -212,22 +248,11 @@ test("expected: every page carries the gate, the restore and its end mark; the t
   }
   assert.ok(built("/moduly/").includes(`<div class="story" id="${STORY_ID}"`));
   const css = await readFile(new URL("../src/styles/lang-transition.css", import.meta.url), "utf8");
-  const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  // The opt-in exists once, and only inside the motion query: no transition with reduced motion.
-  assert.equal((code.match(/@view-transition/g) ?? []).length, 1);
-  assert.match(code, /@media \(prefers-reduced-motion: no-preference\) \{\s*@view-transition \{\s*navigation: auto;\s*\}\s*\}/);
-  // The pictures drawn by scripts keep their old frame: named, and not animated.
-  const named = parseRules(css).filter((r) => r.declarations.some((d) => d.prop === "view-transition-name"));
-  const nameOf = (r) => r.declarations.find((d) => d.prop === "view-transition-name").value;
-  assert.deepEqual(named.slice(0, 2).map((r) => [r.selector, nameOf(r)]), [[".scene__canvas", "scene-picture"], [".scene__captions", "scene-captions"]]);
-  // Under the open phone menu none of them is a group of its own.
-  assert.equal(named.length, 3);
-  assert.equal(nameOf(named[2]), "none");
-  assert.deepEqual(named[2].selector.split(", "), [".scene__canvas", ".scene__captions"].map((s) => `html.${UNDER_MENU} ${s}`));
-  // What holds its old frame fades like the page when it has no counterpart on the other side.
-  const hold = parseRules(css).filter((r) => r.selector.includes("(scene-picture)"));
-  assert.deepEqual(hold.map((r) => r.declarations.find((d) => d.prop === "animation").value), ["none", "fade var(--dur-move) var(--ease) both", "fade var(--dur-move) var(--ease) reverse both"]);
-  assert.ok(hold.slice(1).every((r) => r.selector.split(", ").every((s) => s.endsWith(":only-child"))));
+  const blend = parseRules(css).find((rule) => rule.selector.includes("::view-transition-new(root)"));
+  assert.ok(blend.selector.includes("::view-transition-old(root)"));
+  assert.ok(blend.selector.includes("::view-transition-group(root)"));
+  assert.ok(blend.context.includes("@media (prefers-reduced-motion: no-preference)"));
+  assert.equal(blend.declarations.find((d) => d.prop === "animation-duration").value, "var(--dur-press)");
 });
 
 test("error: compact refuses a function whose source it could damage", () => {
@@ -242,18 +267,26 @@ test("error: compact refuses a function whose source it could damage", () => {
 });
 
 /** Runs `initLang` against a stand-in page with one language link and returns what a test needs to drive it. */
-function langPage({ href = "/en/modules/", sections = [], menuOpen = false } = {}) {
+function langPage({ href = "/en/modules/", sections = [], menuOpen = false, chapter, active, transcript = false, hash } = {}) {
   const handlers = {};
   const attrs = new Map([["href", href]]);
   const link = { getAttribute: (k) => attrs.get(k) ?? null, setAttribute: (k, v) => attrs.set(k, v), addEventListener: (type, fn) => { handlers[type] = fn; } };
-  const root = el({ cls: menuOpen ? ["js", "is-menu-open"] : ["js"] });
   const timers = [];
-  const shown = {};
-  const before = { document: globalThis.document, window: globalThis.window, setTimeout: globalThis.setTimeout };
-  globalThis.document = { documentElement: root, querySelectorAll: (sel) => (sel === "a.site-nav__lang" ? [link] : sel === PLACE_SECTIONS ? sections.map((rect) => el({ rect })) : []) };
-  globalThis.window = { innerHeight: 1000, addEventListener: (type, fn) => { shown[type] = fn; } };
-  // The timer stays a stand-in until the test restores the globals: the click handler sets one too.
+  const before = { document: globalThis.document, window: globalThis.window, setTimeout: globalThis.setTimeout, clearTimeout: globalThis.clearTimeout };
+  const win = fakeWindow({ hash, innerHeight: 1000, alternates: ALTERNATES, places: sections.map((rect) => el({ rect })), selectors: { "a.site-nav__lang": [link] } });
+  if (menuOpen) win.document.documentElement.classList.add("is-menu-open");
+  const lookup = win.document.querySelector;
+  win.document.querySelector = (sel) => {
+    if (sel === '.watch__index [aria-current="time"]' && chapter) return { dataset: { filmAt: chapter } };
+    if (sel === '.page-nav [aria-current="location"]' && active) return { hash: active };
+    if (sel === ".watch__transcript[open]" && transcript) return { open: true };
+    return lookup(sel);
+  };
+  gateTransition(win);
+  globalThis.document = win.document;
+  globalThis.window = win;
   globalThis.setTimeout = (fn) => timers.push(fn);
+  globalThis.clearTimeout = (id) => { if (id) timers[id - 1] = null; };
   const restore = () => Object.assign(globalThis, before);
   try {
     initLang();
@@ -261,20 +294,56 @@ function langPage({ href = "/en/modules/", sections = [], menuOpen = false } = {
     restore();
     throw error;
   }
-  return { handlers, link, root, timers, shown, win: globalThis.window, restore };
+  return { handlers, link, timers, win, restore };
 }
 const click = (extra = {}) => ({ button: 0, metaKey: false, ctrlKey: false, shiftKey: false, altKey: false, ...extra });
+
+function filmLink(options) {
+  const page = langPage({ href: "/en/video/", chapter: "8", ...options });
+  try {
+    page.handlers.click(click());
+    return page.link.getAttribute("href");
+  } finally {
+    page.restore();
+  }
+}
+
+test("language switching keeps the active film section and the chapter time together", () => {
+  assert.equal(filmLink({ active: "#prepis", transcript: true }), "/en/video/?t=8#prepis");
+  assert.equal(filmLink({ active: "#kapitoly" }), "/en/video/?t=8#kapitoly");
+  assert.equal(filmLink({ active: "#film", hash: "#film" }), "/en/video/?t=8#film");
+});
+
+test("a closed transcript and a player simply visible at the top do not force a scroll", () => {
+  assert.equal(filmLink({ active: "#prepis", hash: "#prepis" }), "/en/video/?t=8");
+  assert.equal(filmLink({ active: "#film" }), "/en/video/?t=8");
+});
+
+test("unrecognised fragments cannot override the reading position in the scene guide", () => {
+  assert.equal(filmLink({ active: "#prepis?x=1", transcript: true, sections: [{ top: 0, height: 1000 }] }), "/en/video/?t=8#@0:0.35");
+});
+
+test("the film language link carries only an active chapter time, alongside the restored reading position", () => {
+  for (const [chapter, suffix] of [["8", "?t=8"], ["0", ""], ["8&x=1", ""], ["-1", ""]]) {
+    const page = langPage({ href: "/en/video/", sections: [{ top: 0, height: 1000 }], chapter });
+    try {
+      page.handlers.contextmenu();
+      assert.equal(page.link.getAttribute("href"), `/en/video/${suffix}#@0:0.35`);
+    } finally {
+      page.restore();
+    }
+  }
+});
 
 test("expected: a click on the language link appends the place and marks the navigation as the switch", () => {
   const page = langPage({ sections: [{ top: -3000, height: 1000 }, { top: -2000, height: 4000 }] });
   try {
     page.handlers.click(click());
     assert.equal(page.link.getAttribute("href"), "/en/modules/#@1:0.5875");
-    assert.equal(page.win.__lang, true);
-    assert.equal(page.root.has(UNDER_MENU), false);
+    assert.equal(rules(page.win).length, 1);
     // The mark does not outlive the navigation it was set for.
     page.timers[0]();
-    assert.equal(page.win.__lang, false);
+    assert.equal(rules(page.win).length, 0);
     // A second click from another place replaces the first place, it does not add to it.
     page.handlers.click(click());
     assert.equal(page.link.getAttribute("href"), "/en/modules/#@1:0.5875");
@@ -283,29 +352,28 @@ test("expected: a click on the language link appends the place and marks the nav
   }
 });
 
-test("edge: under the open phone menu the switch is remembered as covered; a click into a new tab keeps the place but marks nothing", () => {
+test("edge: returning to the phone menu clears capture and a new tab carries only the place", () => {
   const phone = langPage({ menuOpen: true });
   try {
     phone.handlers.click(click());
     assert.equal(phone.link.getAttribute("href"), "/en/modules/", "above the first section there is no place to append");
-    assert.equal(phone.root.has(UNDER_MENU), true);
-    // Back from the back-forward cache the page starts clean; an ordinary show changes nothing.
-    phone.win.__lang = true;
-    phone.shown.pageshow({ persisted: false });
-    assert.equal(phone.root.has(UNDER_MENU), true);
-    phone.shown.pageshow({ persisted: true });
-    assert.deepEqual([phone.root.has(UNDER_MENU), phone.win.__lang], [false, false]);
+    assert.equal(rules(phone.win).length, 1);
+    phone.win.fire("pageshow", { persisted: false });
+    assert.equal(rules(phone.win).length, 1);
+    phone.win.fire("pageshow", { persisted: true });
+    assert.equal(rules(phone.win).length, 0);
+    assert.equal(phone.timers[0], null);
   } finally {
     phone.restore();
   }
   const tab = langPage({ sections: [{ top: 0, height: 1000 }], menuOpen: true });
   try {
-    for (const extra of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { button: 1 }]) tab.handlers.click(click(extra));
+    for (const extra of [{ metaKey: true }, { ctrlKey: true }, { shiftKey: true }, { altKey: true }, { defaultPrevented: true }, { button: 1 }]) tab.handlers.click(click(extra));
     tab.handlers.auxclick();
     tab.handlers.contextmenu();
     assert.equal(tab.link.getAttribute("href"), "/en/modules/#@0:0.35");
-    assert.equal(tab.win.__lang, undefined);
-    assert.equal(tab.root.has(UNDER_MENU), false);
+    assert.equal(rules(tab.win).length, 0);
+    assert.equal(tab.timers.length, 0);
   } finally {
     tab.restore();
   }

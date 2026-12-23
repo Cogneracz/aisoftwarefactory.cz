@@ -1,0 +1,191 @@
+/* One small example of the interface a client can review before development. */
+.prototype {
+  background: var(--panel);
+}
+
+.prototype__grid,
+.prototype__copy {
+  display: grid;
+  align-items: center;
+  gap: var(--spacing-400);
+}
+
+.prototype__copy {
+  align-content: center;
+  justify-items: start;
+  gap: var(--spacing-200);
+  color: var(--ink-2);
+  font: var(--body-3);
+}
+
+.prototype__copy .section__head {
+  margin-bottom: var(--spacing-0);
+  color: var(--ink);
+}
+
+.invoice {
+  position: relative;
+  min-inline-size: 0;
+  width: 100%;
+  margin: 0;
+  padding: var(--spacing-200);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-3xl);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: var(--body-5);
+  font-variant-numeric: tabular-nums;
+}
+
+.invoice legend,
+.invoice__option {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.invoice__head,
+.invoice table,
+.invoice__total,
+.invoice__note {
+  grid-column: 1 / -1;
+}
+
+.invoice__head,
+.invoice__total {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--spacing-75);
+}
+
+.invoice__head {
+  margin-bottom: var(--spacing-300);
+}
+
+.invoice__head h3,
+.invoice__total strong {
+  font: var(--heading-5);
+  color: var(--ink);
+  letter-spacing: var(--tracking-tight);
+}
+
+.invoice label {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: var(--spacing-75);
+  background: var(--floor);
+  border-radius: var(--radius-xl);
+  color: var(--ink-2);
+  text-align: center;
+  font: var(--button-sm);
+  cursor: pointer;
+}
+
+.invoice__option:checked + label {
+  background: var(--ink);
+  color: var(--panel);
+}
+
+.invoice__option:focus-visible + label {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.invoice table {
+  width: 100%;
+  margin-block: var(--spacing-200);
+  border-spacing: 0 var(--spacing-50);
+  text-align: left;
+}
+
+.invoice :is(th, td) {
+  padding: var(--spacing-100) var(--spacing-50);
+  font: var(--body-5);
+  text-align: left;
+}
+
+.invoice :is(td, th):last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.invoice tbody :is(th, td) {
+  background: var(--panel);
+}
+
+.invoice tbody th {
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  color: var(--ink);
+  font: var(--body-4);
+}
+
+.invoice tbody td:last-child {
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+.invoice__unpaid td:first-of-type {
+  color: var(--accent);
+}
+
+.invoice__paid,
+.invoice tfoot,
+#invoice-paid:checked ~ table .invoice__unpaid,
+#invoice-paid:checked ~ output .invoice__full {
+  display: none;
+}
+
+#invoice-paid:checked ~ table tfoot {
+  display: table-footer-group;
+  color: var(--ink-2);
+}
+
+#invoice-paid:checked ~ output .invoice__paid {
+  display: inline;
+}
+
+.invoice__total {
+  color: var(--ink);
+  font: var(--body-1);
+}
+
+.invoice__note {
+  margin-top: var(--spacing-100);
+  color: var(--ink-3);
+  font: var(--caption-1);
+}
+
+@media (min-width: 480px) {
+  .invoice {
+    padding: var(--spacing-400);
+  }
+
+  .invoice :is(th, td) {
+    padding-inline: var(--spacing-100);
+  }
+}
+
+@media (min-width: 900px) {
+  .prototype__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--spacing-700);
+  }
+
+  .prototype__copy .section__title {
+    font: var(--display-3);
+  }
+}
+
+@media (forced-colors: active) {
+  .invoice__option:checked + label {
+    outline: 2px solid Highlight;
+    text-decoration: underline;
+  }
+}

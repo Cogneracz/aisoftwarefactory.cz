@@ -1,4 +1,4 @@
-/* The bar floats off the top edge, centred and sized to its content. */
+/* One floating header. Only the second row changes as the reader moves between pages. */
 .site-header {
   position: sticky;
   z-index: 50;
@@ -10,37 +10,47 @@
   pointer-events: none;
 }
 
-.site-nav {
+.site-bar {
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: var(--spacing-75) var(--spacing-200);
-  max-width: 100%;
+  width: min(100%, 980px);
   padding: var(--spacing-75);
   border: 1px solid var(--line);
   border-radius: var(--radius-2xl);
   pointer-events: auto;
 }
 
-/* The translucent surface is a layer of its own: a backdrop filter on the bar itself would trap the fixed phone panel. */
-.site-nav::before {
+.site-bar:has(.page-nav) {
+  padding-bottom: 0;
+}
+
+/* Keeping the filter on a separate layer leaves the phone panel fixed to the viewport. */
+.site-bar::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: var(--spacing-0);
   border-radius: inherit;
-  background: var(--bg-veil);
+  background: var(--bg-panel);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
   backdrop-filter: blur(16px) saturate(1.4);
 }
 
-.site-nav__brand {
+.site-nav__brand,
+.site-nav__action,
+.site-nav__links,
+.page-nav,
+.page-nav ul {
   display: flex;
   align-items: center;
   gap: var(--spacing-75);
+}
+
+.site-nav__brand {
   padding: var(--spacing-50) var(--spacing-100) var(--spacing-50) var(--spacing-50);
   border-radius: var(--radius-lg);
   font: var(--body-4);
@@ -49,20 +59,27 @@
 }
 
 .site-nav__menu {
-  display: flex;
+  display: contents;
+}
+
+.site-nav__toggle,
+.site-bar__current {
+  display: none;
+}
+
+.site-nav__links,
+.page-nav ul {
+  justify-content: center;
   flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-75) var(--spacing-200);
+  gap: 0 var(--spacing-50);
 }
 
-.site-nav__links {
-  display: flex;
-  gap: var(--spacing-50);
-}
-
-.site-nav__link {
+.site-nav__link,
+.page-nav a {
   position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: var(--spacing-75) var(--spacing-100);
   border-radius: var(--radius-lg);
   font: var(--title-4);
@@ -76,12 +93,50 @@
 .site-nav__link::after {
   content: "";
   position: absolute;
-  inset: calc(-1 * var(--spacing-50));
+  inset: calc(-1 * var(--spacing-50)) 0;
 }
 
 .site-nav__link[aria-current="page"] {
-  background: var(--surface);
+  background: var(--floor);
+  font: var(--body-4);
   color: var(--ink);
+}
+
+.site-nav__lang {
+  color: var(--ink-3);
+}
+
+.page-nav {
+  position: relative;
+  grid-column: 1 / -1;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 var(--spacing-200);
+}
+
+.page-nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--spacing-100) auto;
+  height: 1px;
+  background: var(--line);
+}
+
+.page-nav__label {
+  color: var(--ink-3);
+  font: var(--caption-2);
+}
+
+.page-nav a {
+  min-height: 44px;
+  padding-inline: var(--spacing-75);
+}
+
+.page-nav a[aria-current="location"] {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: var(--spacing-50);
+  text-decoration-thickness: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -89,30 +144,74 @@
     background: var(--surface);
     color: var(--ink);
   }
+
+  .page-nav a:hover {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: var(--spacing-50);
+  }
 }
 
-.site-nav__link:active {
+.site-nav__link:active,
+.page-nav a:active {
   background: var(--line);
 }
 
-/* The way to the page's other language: its short code, quieter than the page links. */
-.site-nav__lang {
-  color: var(--ink-3);
+@media (min-width: 64em) and (min-height: 40em) {
+  .site-header {
+    top: var(--spacing-50);
+  }
+
+  .site-bar:has(.page-nav) {
+    padding-top: var(--spacing-50);
+    row-gap: var(--spacing-50);
+  }
 }
 
-.site-nav__toggle {
-  display: none;
-}
-
-/* Phones with scripts: the links move into a full-height panel behind the bar. */
-@media (max-width: 767px) {
-  .js .site-header {
+/* The compact layout and the script use the same threshold, including short landscape windows. */
+@media (width < 64em), (height < 40em) {
+  .site-header {
     padding-inline: var(--spacing-100);
   }
 
-  .js .site-nav {
-    flex-wrap: nowrap;
+  .site-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
     width: 100%;
+    gap: var(--spacing-75);
+  }
+
+  html:not(.js) .site-header {
+    position: static;
+  }
+
+  html:not(.js) .site-nav,
+  html:not(.js) .page-nav {
+    width: 100%;
+  }
+
+  html:not(.js) .site-nav__action {
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .js .site-bar {
+    flex-wrap: nowrap;
+    padding-bottom: var(--spacing-75);
+  }
+
+  .js .site-bar__current {
+    display: block;
+    margin-right: auto;
+    padding: var(--spacing-50) var(--spacing-75);
+    color: var(--accent);
+    font: var(--body-4);
+  }
+
+  .js .site-nav__brand {
+    padding-right: var(--spacing-50);
   }
 
   .js .site-nav__toggle {
@@ -120,29 +219,19 @@
     display: grid;
     place-content: center;
     gap: var(--spacing-50);
-    width: 40px;
-    height: 40px;
-    padding: var(--spacing-0);
+    width: 44px;
+    height: 44px;
+    flex: none;
+    padding: 0;
     border: 0;
     border-radius: var(--radius-lg);
     background: transparent;
     color: var(--ink);
     cursor: pointer;
-    transition: background-color var(--dur-fade) var(--ease);
-  }
-
-  .js .site-nav__toggle::after {
-    content: "";
-    position: absolute;
-    inset: calc(-1 * var(--spacing-25));
   }
 
   .js .site-nav__toggle:hover {
     background: var(--surface);
-  }
-
-  .js .site-nav__toggle:active {
-    background: var(--line);
   }
 
   .site-nav__toggle span {
@@ -165,17 +254,16 @@
   .js .site-nav__menu {
     position: fixed;
     z-index: -2;
-    inset: var(--spacing-0);
+    inset: 0;
+    display: flex;
     flex-direction: column;
-    flex-wrap: nowrap;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: var(--spacing-600);
-    padding: var(--spacing-900) var(--spacing-300) var(--spacing-400);
+    align-items: center;
+    gap: var(--spacing-200);
+    padding: var(--spacing-900) var(--spacing-200) var(--spacing-300);
     overflow-y: auto;
-    background: var(--bg-panel);
-    -webkit-backdrop-filter: blur(16px);
-    backdrop-filter: blur(16px);
+    overscroll-behavior: contain;
+    scroll-padding-top: var(--spacing-900);
+    background: var(--panel);
     opacity: 0;
     visibility: hidden;
     transition:
@@ -186,45 +274,132 @@
   .js .site-nav__menu.is-open {
     opacity: 1;
     visibility: visible;
-    transition:
-      opacity var(--dur-fade) var(--ease),
-      visibility 0s var(--ease);
+    transition: opacity var(--dur-fade) var(--ease);
   }
 
-  .js .site-nav__links {
-    flex-direction: column;
+  /* When the bar collapses, keep the focused link until the breakpoint handler can focus the toggle. */
+  .js .site-nav__menu:focus-within:not([inert]) {
+    visibility: visible;
+  }
+
+  .js .site-nav__menu > * {
+    width: min(100%, 640px);
+    flex: none;
+  }
+
+  .js .site-nav__links,
+  .js .page-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--spacing-50);
+  }
+
+  .js .site-nav__link,
+  .js .page-nav a {
+    min-height: 44px;
+    justify-content: flex-start;
+    font: var(--title-3);
+    overflow-wrap: anywhere;
+  }
+
+  .js .site-nav__links .site-nav__link {
+    font: var(--heading-6);
+  }
+
+  .js .site-nav__link::after {
+    display: none;
+  }
+
+  .js .site-nav__action {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .js .site-nav__lang {
+    color: var(--ink-2);
+    text-decoration: underline;
+    text-underline-offset: var(--spacing-50);
+  }
+
+  .js .page-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-75);
-    padding-top: var(--spacing-400);
+    padding-top: var(--spacing-200);
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
-  .js .site-nav__link {
-    padding: var(--spacing-100) var(--spacing-200);
-    font: var(--heading-4);
-    color: var(--ink);
+  .js .page-nav__label {
+    padding-inline: var(--spacing-75);
+    font: var(--body-4);
   }
-
-  .js .site-nav__action .button {
-    width: 100%;
-    font: var(--button-lg);
-  }
-
-  /* The panel's fade is the menu's one entrance: its links are already in place (a menu opened many times a day is
-     not staggered; emilkowalski/skills choreograph, hard rules 1-2). */
 }
 
-@media (min-width: 768px) {
-  .site-nav {
-    flex-wrap: nowrap;
+@media (width < 23em) {
+  .js .site-bar:has(.site-bar__current) .site-nav__brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+}
+
+@media (height < 40em) {
+  .js .site-nav__menu {
+    padding-block: var(--spacing-800) var(--spacing-75);
+    gap: var(--spacing-75);
+  }
+
+  .js .site-nav__links,
+  .js .page-nav ul {
+    row-gap: 0;
+  }
+
+  .js .page-nav {
+    gap: 0;
+    padding-top: var(--spacing-75);
+  }
+
+  .js .page-nav a {
+    font: var(--title-4);
+  }
+}
+
+@media (min-width: 38em) and (height < 40em) {
+  .js .site-nav__menu {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    justify-items: center;
+    gap: var(--spacing-75) var(--spacing-300);
+    padding-block: var(--spacing-800) var(--spacing-75);
+  }
+
+  .js .site-nav__links .site-nav__link {
+    font: var(--body-1);
+  }
+
+  .js .page-nav {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding-top: 0;
+  }
+
+  .js .page-nav::before,
+  .js .page-nav__label {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-nav__toggle span {
+  .site-nav__toggle span,
+  .js .site-nav__menu {
     transition: none;
   }
 }
 
-/* Touch: the brand is a 44 px tall target. */
 @media (pointer: coarse) {
   .site-nav__brand {
     position: relative;

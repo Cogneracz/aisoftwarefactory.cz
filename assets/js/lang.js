@@ -37,17 +37,22 @@ export function fragmentOf(position) {
   return `#@${position.index}:${share}`;
 }
 
+// On the film page, the player, timeline and transcript sit outside the numbered sections.
+function filmPlace() {
+  const active = document.querySelector('.page-nav [aria-current="location"]')?.hash;
+  if (active === "#prepis" && document.querySelector(".watch__transcript[open]")) return active;
+  if (active === "#kapitoly" || (active === "#film" && window.location.hash === active)) return active;
+  return "";
+}
+
 /** How long after the click the navigation may still be the language switch, in milliseconds. */
 const SWITCH_WINDOW = 3000;
 
-/** On the root while a switch started under the open phone menu is leaving the page (styles/lang-transition.css). */
-export const UNDER_MENU = "is-lang-under-menu";
-
 export function initLang() {
-  const root = document.documentElement;
+  let timeout;
   const settle = () => {
-    window.__lang = false;
-    root.classList.remove(UNDER_MENU);
+    clearTimeout(timeout);
+    window.__setLanguageSwitch?.(false);
   };
   // A page that comes back from the back-forward cache starts clean.
   window.addEventListener("pageshow", (event) => {
@@ -61,16 +66,18 @@ export function initLang() {
         const r = el.getBoundingClientRect();
         return { top: r.top, height: r.height };
       });
-      link.setAttribute("href", plain.split("#")[0] + fragmentOf(positionAt(sections, window.innerHeight)));
+      const chapter = document.querySelector('.watch__index [aria-current="time"]')?.dataset.filmAt;
+      const time = /^[1-9]\d*$/.test(chapter) ? `?t=${chapter}` : "";
+      const place = filmPlace() || fragmentOf(positionAt(sections, window.innerHeight));
+      link.setAttribute("href", plain.split("#")[0] + time + place);
     };
     link.addEventListener("click", (event) => {
       mark();
-      // Only a plain click navigates this page: that navigation is the one that may blend (the head's gate reads the flag).
-      if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
-        window.__lang = true;
-        // The menu closes on this same click, after this handler: what it covered is remembered here.
-        root.classList.toggle(UNDER_MENU, root.classList.contains("is-menu-open"));
-        setTimeout(settle, SWITCH_WINDOW);
+      // Only an unmodified activation in this tab needs to capture the outgoing page.
+      if (window.__setLanguageSwitch && !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+        clearTimeout(timeout);
+        window.__setLanguageSwitch(true);
+        timeout = setTimeout(settle, SWITCH_WINDOW);
       }
     });
     // A new tab or a copied link keeps the place too.

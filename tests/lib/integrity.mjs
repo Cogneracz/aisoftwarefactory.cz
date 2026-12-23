@@ -3,6 +3,8 @@
  * described pictures). Each function returns one line per problem.
  */
 
+import { CHAPTER_STARTS } from "../../src/content/film-chapters.mjs";
+
 /** The one outside script a page may load: Cloudflare's cookieless beacon, exactly as Cloudflare gives it. */
 export const BEACON_TAG = /^<script type="module" src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js" data-cf-beacon='\{"token": "[a-f0-9]{32}"\}'>$/;
 
@@ -69,7 +71,11 @@ export function pageProblems(html, { path, origin, files, idsOf, allowedHosts, n
     else if (href.startsWith("#")) {
       if (!ids(html).has(href.slice(1))) say(`an anchor without a target: ${href}`);
     } else if (/^\/(?!\/)/.test(href)) {
-      const [target, hash] = href.split("#");
+      const [address, hash] = href.split("#");
+      const [target, query] = address.split("?");
+      if (query !== undefined && (!/^\/(?:en\/)?video\/$/.test(target) || !CHAPTER_STARTS.some((t) => address === `${target}?t=${t}`))) {
+        say(`an unknown internal query: ${href}`);
+      }
       if (/\sdownload(?:\s|=|>)/.test(tag)) {
         if (!files.has(target)) say(`a download is missing on disk: ${target}`);
       } else if (!idsOf.has(target)) say(`a link to a page that does not exist: ${href}`);

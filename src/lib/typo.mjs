@@ -14,6 +14,7 @@ export function typo(text) {
   for (let pass = 0; pass < 2; pass += 1) out = out.replace(ONE_LETTER, `$1$2${NBSP}`);
   return out
     .replace(/\bT3 (?=Code\b)/g, `T3${NBSP}`)
+    .replace(/\b(ChatGPT Dots|Grok Bot|Claude Code)\b/g, (name) => name.replace(" ", NBSP))
     .replace(/\b(IČO|DIČ) (?=\S)/g, `$1${NBSP}`)
     .replace(/(\d) (?=\d)/g, `$1${NBSP}`)
     .replace(/ (s\.r\.o\.)/g, `${NBSP}$1`);

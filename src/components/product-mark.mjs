@@ -1,10 +1,9 @@
 /**
- * The marks of Forge and its modules as inline SVG, the same marks as on cognera.cz: three stacked diamonds for Forge,
- * Temper and Anvil; a rivet, bellows and three plates for the others.
+ * The Cognera marks plus an inbox and a megaphone drawn for this site to match the concepts in Forge navigation.
  */
 import { attrs } from "../lib/html.mjs";
 
-export const MARK_SLUGS = ["forge", "bellows", "anvil", "temper", "rivet", "harness"];
+export const MARK_SLUGS = ["forge", "bellows", "anvil", "temper", "rivet", "harness", "intake", "marketing"];
 
 const TILE = { fill: "#ffffff", stroke: "rgba(0,0,0,0.1)" };
 
@@ -17,6 +16,8 @@ const LAYER_COLOURS = {
 
 /** Stroke colours: primary, secondary, tertiary. */
 const LINE_COLOURS = {
+  intake: ["#1d1d1f", "#d97706"],
+  marketing: ["#d97706", "#1d1d1f"],
   rivet: ["#d97706", "#1d1d1f"],
   bellows: ["#d97706", "#1d1d1f"],
   harness: ["#1d1d1f", "#86868b", "#d97706"],
@@ -42,6 +43,12 @@ const tile = (size, rx) => {
 
 function strokes(slug) {
   const [a, b, c] = LINE_COLOURS[slug];
+  if (slug === "intake") {
+    return `<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="${a}" d="M21 20h-3L9 37v11a3 3 0 0 0 3 3h40a3 3 0 0 0 3-3V37l-9-17h-3M9 37h14l4 5h10l4-5h14"/><path stroke="${b}" d="M32 10v21m-8-8 8 8 8-8"/></g>`;
+  }
+  if (slug === "marketing") {
+    return `<g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="${b}" d="M16 36l4 15h8l-4-15M49 27h7m-8-8 5-4m-5 20 5 4"/><path stroke="${a}" d="M9 24h14l18-11v30L23 34H9zM23 24v10"/></g>`;
+  }
   if (slug === "rivet") {
     return `<path d="M17 23a15 15 0 0 1 30 0H17Z" fill="none" stroke="${a}" stroke-width="4" stroke-linejoin="round"/><path d="M27 25v23m10-23v23M22 48h20M13 35h38" fill="none" stroke="${a}" stroke-width="4" stroke-linecap="round"/><path d="M13 41h38" stroke="${b}" stroke-width="3" stroke-linecap="round"/>`;
   }

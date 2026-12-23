@@ -1,20 +1,24 @@
+/* Use the space above the heading so late loading of the controls cannot move the page. */
+.js .consent-slot {
+  display: grid;
+  place-items: center;
+  min-height: var(--spacing-800);
+  padding-block: var(--spacing-75);
+}
+
+.js .consent-slot + main > :is(.hero, .watch):first-child {
+  padding-top: 0;
+}
+
+/* Keep the choice in the document flow, clear of links and playback controls at every zoom level. */
 .consent-panel {
-  position: fixed;
-  z-index: 60;
-  bottom: var(--spacing-200);
-  left: var(--spacing-200);
   display: flex;
   align-items: center;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: var(--spacing-75) var(--spacing-200);
+  gap: var(--spacing-75) var(--spacing-100);
   width: fit-content;
-  max-width: min(26rem, calc(100% - 2 * var(--spacing-200)));
-  max-height: 85dvh;
-  overflow: auto;
-  padding: var(--spacing-75) var(--spacing-100);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-2xl);
-  background: var(--panel);
+  max-width: min(var(--measure), 100% - 2 * var(--spacing-100));
   color: var(--ink-2);
   font: var(--body-6);
 }
@@ -28,18 +32,25 @@
   cursor: pointer;
 }
 
-.consent-panel details[open] { flex-basis: 100%; }
+.consent-panel details[open] {
+  flex-basis: 100%;
+  padding-bottom: var(--spacing-75);
+}
+
+.consent-panel details[open] summary {
+  margin-inline: auto;
+}
 
 .consent-panel__actions {
   display: flex;
-  flex: 1 1 auto;
+  flex-wrap: wrap;
   gap: var(--spacing-75);
 }
 
 .consent-panel__actions button {
   flex: 1 1 auto;
   min-height: 44px;
-  padding: var(--spacing-75) var(--spacing-100);
+  padding: var(--spacing-75);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--panel);
@@ -48,7 +59,7 @@
   cursor: pointer;
 }
 
-.consent-panel__actions button:hover { background: var(--bg); }
+.consent-panel__actions button:hover { background: var(--floor); }
 
 button[data-measurement-settings] {
   min-height: 44px;

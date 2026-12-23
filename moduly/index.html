@@ -4,8 +4,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moduly Forge: od průzkumu po nasazení | AI Software Factory</title>
-<meta name="description" content="Bellows, Anvil, Temper, Rivet a Cognera Harness: pět modulů, které k Forge přidávají průzkum, zadání, ověření, nasazení a společný základ.">
+<title>Moduly Forge pro vývoj a provoz softwaru | AI Software Factory</title>
+<meta name="description" content="Šest volitelných modulů Forge propojuje požadavky z GitHubu, průzkum, zadání, testy v prohlížeči, nasazení a produktové kampaně.">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://aisoftwarefactory.cz/moduly/">
 <link rel="alternate" hreflang="cs" href="https://aisoftwarefactory.cz/moduly/">
 <link rel="alternate" hreflang="en" href="https://aisoftwarefactory.cz/en/modules/">
@@ -14,26 +15,33 @@
 <meta property="og:site_name" content="AI Software Factory">
 <meta property="og:locale" content="cs_CZ">
 <meta property="og:locale:alternate" content="en_US">
-<meta property="og:title" content="Moduly Forge: od průzkumu po nasazení | AI Software Factory">
-<meta property="og:description" content="Bellows, Anvil, Temper, Rivet a Cognera Harness: pět modulů, které k Forge přidávají průzkum, zadání, ověření, nasazení a společný základ.">
+<meta property="og:title" content="Moduly Forge pro vývoj a provoz softwaru | AI Software Factory">
+<meta property="og:description" content="Šest volitelných modulů Forge propojuje požadavky z GitHubu, průzkum, zadání, testy v prohlížeči, nasazení a produktové kampaně.">
 <meta property="og:url" content="https://aisoftwarefactory.cz/moduly/">
 <meta property="og:image" content="https://aisoftwarefactory.cz/assets/og.png">
+<meta property="og:image:alt" content="Forge od Cognery. AI továrna na software, ve které rozhodujete vy.">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Moduly Forge pro vývoj a provoz softwaru | AI Software Factory">
+<meta name="twitter:description" content="Šest volitelných modulů Forge propojuje požadavky z GitHubu, průzkum, zadání, testy v prohlížeči, nasazení a produktové kampaně.">
+<meta name="twitter:image" content="https://aisoftwarefactory.cz/assets/og.png">
+<meta name="twitter:image:alt" content="Forge od Cognery. AI továrna na software, ve které rozhodujete vy.">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/manrope-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/site.css?v=8">
 <script>(function(d){d.classList.add("js");setTimeout(function(){if(!window.__siteReady)d.classList.remove("js")},4000)})(document.documentElement)</script>
 <script>(function gateTransition(win) {
 var doc = win.document;
 var from = "";
 try {
-from = new URL(doc.referrer).pathname;
+var referrer = new URL(doc.referrer);
+if (referrer.origin === win.location.origin) from = referrer.pathname;
 } catch (e) {
 from = "";
 }
@@ -54,38 +62,93 @@ hold.href = "#konec";
 hold.setAttribute("blocking", "render");
 doc.head.appendChild(hold);
 }
+if (!doc.head || !links.length || !("CSSViewTransitionRule" in win)) return switched;
+var rule;
+var leaving = false;
+function optIn(active) {
+if (!active && rule) {
+rule.remove();
+rule = null;
+}
+if (!active || rule || win.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+rule = doc.createElement("style");
+rule.media = "(prefers-reduced-motion: no-preference)";
+rule.textContent = "@view-transition { navigation: auto; }";
+doc.head.appendChild(rule);
+}
+optIn(switched);
+win.__setLanguageSwitch = function (active) {
+leaving = active;
+optIn(active);
+};
 win.addEventListener("pageswap", function (event) {
-if (event.viewTransition && !win.__lang) event.viewTransition.skipTransition();
-win.__lang = false;
+if (event.viewTransition && !leaving) event.viewTransition.skipTransition();
+leaving = false;
 });
 win.addEventListener("pagereveal", function (event) {
-if (event.viewTransition && !switched) event.viewTransition.skipTransition();
+var transition = event.viewTransition;
+if (transition && !switched) transition.skipTransition();
+function settle() {
+if (!leaving) optIn(false);
+}
+if (transition) transition.finished.then(settle, settle);
+else settle();
 });
 return switched;
 })(window)</script>
-<script type="module" src="/assets/js/site.js?v=3"></script>
-
+<script type="module" src="/assets/js/site.js?v=9"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://aisoftwarefactory.cz/moduly/#webpage","@type":"CollectionPage","url":"https://aisoftwarefactory.cz/moduly/","name":"Moduly Forge pro vývoj a provoz softwaru","description":"Šest volitelných modulů Forge propojuje požadavky z GitHubu, průzkum, zadání, testy v prohlížeči, nasazení a produktové kampaně.","inLanguage":"cs","dateModified":"2026-12-23","isPartOf":{"@id":"https://aisoftwarefactory.cz/#website"},"publisher":{"@id":"https://cognera.cz/#organization"},"about":{"@id":"https://aisoftwarefactory.cz/forge/#software"},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AI Software Factory","item":"https://aisoftwarefactory.cz/"},{"@type":"ListItem","position":2,"name":"Moduly","item":"https://aisoftwarefactory.cz/moduly/"}]},"mainEntity":{"@type":"ItemList","name":"Moduly na této stránce","itemListElement":[{"@type":"ListItem","position":1,"name":"Intake","description":"Propojí požadavek zákazníka s interními úkoly na GitHubu.","url":"https://aisoftwarefactory.cz/moduly/#intake"},{"@type":"ListItem","position":2,"name":"Bellows","description":"Dohledá zdroje, o které se můžete při rozhodování opřít.","url":"https://aisoftwarefactory.cz/moduly/#bellows"},{"@type":"ListItem","position":3,"name":"Anvil","description":"Porovná zadání s kódem a navrhne, jak ověřit výsledek.","url":"https://aisoftwarefactory.cz/moduly/#anvil"},{"@type":"ListItem","position":4,"name":"Temper","description":"Projde scénáře v prohlížeči a ukáže, co zbývá ověřit ručně.","url":"https://aisoftwarefactory.cz/moduly/#temper"},{"@type":"ListItem","position":5,"name":"Rivet","description":"Spojí plán nasazení s ověřenou verzí a zkontroluje její běh.","url":"https://aisoftwarefactory.cz/moduly/#rivet"},{"@type":"ListItem","position":6,"name":"Marketing","description":"Propojí průzkum trhu, schvalování příspěvků a výsledky kampaně.","url":"https://aisoftwarefactory.cz/moduly/#marketing"}]}},{"@id":"https://cognera.cz/#organization","@type":"Organization","name":"Cognera s.r.o.","alternateName":"Cognera","url":"https://cognera.cz/","address":{"@type":"PostalAddress","streetAddress":"Panská 571","postalCode":"391 55","addressLocality":"Chýnov","addressCountry":"CZ"}},{"@id":"https://aisoftwarefactory.cz/#website","@type":"WebSite","url":"https://aisoftwarefactory.cz/","name":"AI Software Factory","inLanguage":["cs","en"],"publisher":{"@id":"https://cognera.cz/#organization"}},{"@id":"https://aisoftwarefactory.cz/forge/#software","@type":"SoftwareApplication","name":"Forge","applicationCategory":"DeveloperApplication","url":"https://aisoftwarefactory.cz/forge/","sameAs":"https://cognera.cz/forge","publisher":{"@id":"https://cognera.cz/#organization"},"description":"Forge propojí zadání z GitHubu s kódem a testy. Návrh můžete vyzkoušet na prototypu. U změny dohledáte i připomínky a výsledky kontrol."}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
 <header class="site-header">
-<nav class="site-nav" aria-label="Hlavní">
+<div class="site-bar">
 <a class="site-nav__brand" href="/"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect x="4" y="4" width="504" height="504" rx="112" fill="#ffffff" stroke="rgba(0,0,0,0.1)" stroke-width="8"/><g transform="translate(286 226)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 50)" fill="#9a3412"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#ea580c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 -50)" fill="#f59e0b"/></g></svg><span>AI Software Factory</span></a>
+<span class="site-bar__current" aria-hidden="true">Moduly</span>
 <button class="site-nav__toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu"><span></span><span></span></button>
 <div class="site-nav__menu" id="site-menu">
-<ul class="site-nav__links"><li style="--i:0"><a class="site-nav__link" href="/forge/">Forge</a></li><li style="--i:1"><a class="site-nav__link" href="/moduly/" aria-current="page">Moduly</a></li><li style="--i:2"><a class="site-nav__link site-nav__lang" href="/en/modules/" hreflang="en" lang="en" aria-label="View this page in English">EN</a></li></ul>
-<div class="site-nav__action" style="--i:3"><a class="button button--primary button--sm" href="https://cognera.cz/#contact-form"><span>Domluvit ukázku</span></a></div>
-</div>
+<nav class="site-nav" aria-label="Hlavní"><ul class="site-nav__links"><li><a class="site-nav__link" href="/">Přehled</a></li><li><a class="site-nav__link" href="/forge/">Forge</a></li><li><a class="site-nav__link" href="/moduly/" aria-current="page">Moduly</a></li><li><a class="site-nav__link" href="/harness/">Harness</a></li><li><a class="site-nav__link" href="/video/">Video</a></li><li><a class="site-nav__link" href="/provozovatel/">O&nbsp;webu</a></li></ul></nav>
+<div class="site-nav__action"><a class="site-nav__link site-nav__lang" href="/en/modules/" hreflang="en" lang="en">English</a><a class="button button--primary button--sm" href="https://cognera.cz/#contact-form"><span>Domluvit ukázku</span><svg class="icon button__icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div>
+<nav class="page-nav" aria-label="Na této stránce">
+<span class="page-nav__label" aria-hidden="true">Na této stránce</span>
+<ul><li><a href="#skladani">Přehled modulů</a></li><li><a href="#intake">Intake</a></li><li><a href="#bellows">Bellows</a></li><li><a href="#anvil">Anvil</a></li><li><a href="#temper">Temper</a></li><li><a href="#rivet">Rivet</a></li><li><a href="#harness">Výběr agenta</a></li><li><a href="#marketing">Marketing</a></li><li><a href="#projekty">Projekty</a></li></ul>
 </nav>
+</div>
+</div>
 </header>
+<div class="consent-slot">
+<div class="consent-panel" id="measurement-choice" role="complementary" aria-labelledby="measurement-title" data-project="zj7cr7zb5b" data-origin="https://aisoftwarefactory.cz" data-nosnippet hidden>
+<details>
+<summary id="measurement-title">Cookies</summary>
+<p>Můžeme pomocí Microsoft Clarity sledovat kliknutí, posouvání stránek a&nbsp;přehrávat průběh návštěv? Měření používá cookies. <a href="/provozovatel/#soukromi" class="link">Podrobnosti o&nbsp;soukromí</a></p>
+</details>
+<div class="consent-panel__actions">
+<button type="button" data-choice="denied">Odmítnout</button>
+<button type="button" data-choice="granted">Povolit měření</button>
+</div>
+</div>
+</div>
 <main id="obsah">
 <section class="hero hero--plain">
 <div class="container hero__grid">
-<div class="hero__copy"><p class="hero__eyebrow" style="--i:0"><span>Moduly</span></p><h1 class="hero__title" style="--i:0"><span class="hero__line">Jedno jádro.</span> <span class="hero__line">Pět modulů.</span></h1><p class="hero__lead" style="--i:1.4">Moduly přidávají k <a class="link" href="/forge/">Forge</a> průzkum, zadání, ověření a&nbsp;nasazení. Všechny stojí na společném základu.</p><div class="hero__actions" style="--i:2.4"><a class="button button--primary button--lg" href="https://cognera.cz/#contact-form"><span>Domluvit ukázku</span><svg class="icon button__icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></div></div>
+<div class="hero__copy"><p class="hero__eyebrow" style="--i:0"><span>Moduly Forge</span></p><h1 class="hero__title" style="--i:0"><span class="hero__line">Jedno jádro.</span> <span class="hero__line">Šest volitelných modulů.</span></h1><p class="hero__lead" style="--i:1.4">Ve <a class="link" href="/forge/">Forge</a> zapnete jen moduly, které váš projekt potřebuje. <a class="link" href="/harness/">Cognera Harness</a> je součástí jádra. Propojuje prostředí, ve kterých pracují vaši AI agenti.</p><div class="hero__actions" style="--i:2.4"><a class="button button--primary button--lg" href="https://cognera.cz/#contact-form"><span>Domluvit ukázku</span><svg class="icon button__icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a></div></div>
 
 </div>
 </section>
-<section class="container module-index" id="skladani" aria-label="Moduly na této stránce"><ul class="module-grid"><li class="module-card-item"><a class="module-card" href="#bellows"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 16L41 25V39L17 48M17 24L41 29M17 32H41M17 40L41 35M41 29H49V35H41" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32H56" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/></svg><span class="module-card__role">Průzkum</span><span class="module-card__name">Bellows</span><span class="module-card__line">Najde, co stojí za to postavit.</span></a></li><li class="module-card-item"><a class="module-card" href="#anvil"><svg class="module-card__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(256 229)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="translate(0 56) rotate(45)" fill="#1c1917"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#44403c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="translate(0 -56) rotate(45)" fill="#a8a29e"/></g></svg><span class="module-card__role">Zadání</span><span class="module-card__name">Anvil</span><span class="module-card__line">Ujasní zadání dřív, než vznikne kód.</span></a></li><li class="module-card-item"><a class="module-card" href="#temper"><svg class="module-card__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(226 286)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 -50)" fill="#155e75"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#0e7490"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 50)" fill="#22d3ee"/></g></svg><span class="module-card__role">Ověření</span><span class="module-card__name">Temper</span><span class="module-card__line">Ověří, že aplikace funguje.</span></a></li><li class="module-card-item"><a class="module-card" href="#rivet"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 23a15 15 0 0 1 30 0H17Z" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/><path d="M27 25v23m10-23v23M22 48h20M13 35h38" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><path d="M13 41h38" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg><span class="module-card__role">Nasazení</span><span class="module-card__name">Rivet</span><span class="module-card__line">Nasazení pod kontrolou.</span></a></li><li class="module-card-item"><a class="module-card" href="#harness"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 22l18-8 18 8-18 8z" fill="none" stroke="#1d1d1f" stroke-width="3.5" stroke-linejoin="round"/><path d="M14 32l18 8 18-8" fill="none" stroke="#86868b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 42l18 8 18-8" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="module-card__role">Základ</span><span class="module-card__name">Cognera Harness</span><span class="module-card__line">Jeden jazyk pro všechny agenty.</span></a></li></ul></section>
+<section class="container module-index" id="skladani" aria-label="Moduly na této stránce"><ul class="module-grid"><li class="module-card-item"><a class="module-card" href="#intake"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d1d1f" d="M21 20h-3L9 37v11a3 3 0 0 0 3 3h40a3 3 0 0 0 3-3V37l-9-17h-3M9 37h14l4 5h10l4-5h14"/><path stroke="#d97706" d="M32 10v21m-8-8 8 8 8-8"/></g></svg><span class="module-card__role">Požadavky</span><span class="module-card__name">Intake<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Propojí požadavek zákazníka s&nbsp;interními úkoly na GitHubu.</span></a></li><li class="module-card-item"><a class="module-card" href="#bellows"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 16L41 25V39L17 48M17 24L41 29M17 32H41M17 40L41 35M41 29H49V35H41" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32H56" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/></svg><span class="module-card__role">Průzkum</span><span class="module-card__name">Bellows<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Dohledá zdroje, o&nbsp;které se můžete při rozhodování opřít.</span></a></li><li class="module-card-item"><a class="module-card" href="#anvil"><svg class="module-card__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(256 229)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="translate(0 56) rotate(45)" fill="#1c1917"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#44403c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="translate(0 -56) rotate(45)" fill="#a8a29e"/></g></svg><span class="module-card__role">Specifikace</span><span class="module-card__name">Anvil<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Porovná zadání s&nbsp;kódem a&nbsp;navrhne, jak ověřit výsledek.</span></a></li><li class="module-card-item"><a class="module-card" href="#temper"><svg class="module-card__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(226 286)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 -50)" fill="#155e75"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#0e7490"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 50)" fill="#22d3ee"/></g></svg><span class="module-card__role">Ověření</span><span class="module-card__name">Temper<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Projde scénáře v&nbsp;prohlížeči a&nbsp;ukáže, co zbývá ověřit ručně.</span></a></li><li class="module-card-item"><a class="module-card" href="#rivet"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 23a15 15 0 0 1 30 0H17Z" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/><path d="M27 25v23m10-23v23M22 48h20M13 35h38" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><path d="M13 41h38" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg><span class="module-card__role">Nasazení</span><span class="module-card__name">Rivet<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Spojí plán nasazení s&nbsp;ověřenou verzí a&nbsp;zkontroluje její běh.</span></a></li><li class="module-card-item"><a class="module-card" href="#marketing"><svg class="module-card__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d1d1f" d="M16 36l4 15h8l-4-15M49 27h7m-8-8 5-4m-5 20 5 4"/><path stroke="#d97706" d="M9 24h14l18-11v30L23 34H9zM23 24v10"/></g></svg><span class="module-card__role">Kampaně</span><span class="module-card__name">Marketing<svg class="module-card__down" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span><span class="module-card__line">Propojí průzkum trhu, schvalování příspěvků a&nbsp;výsledky kampaně.</span></a></li></ul></section>
+<section class="section module-walk" id="intake" aria-labelledby="intake-title">
+<div class="container module-walk__grid">
+<div class="module-walk__copy">
+<h2 class="module-walk__name" id="intake-title"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d1d1f" d="M21 20h-3L9 37v11a3 3 0 0 0 3 3h40a3 3 0 0 0 3-3V37l-9-17h-3M9 37h14l4 5h10l4-5h14"/><path stroke="#d97706" d="M32 10v21m-8-8 8 8 8-8"/></g></svg>Intake</h2>
+<p class="module-walk__title">Zákazník sleduje jeden požadavek.</p>
+<p>Hlášení chyby nebo návrh změny může přijít z&nbsp;odděleného repozitáře bez zdrojového kódu. Zákazník v&nbsp;něm dostane otázky i&nbsp;zprávy o&nbsp;postupu. Přístup do Forge nepotřebuje.</p>
+<a class="link link--more" href="/forge/">Jak Forge zpracuje <span class="link__end">zadání<svg class="icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
+</div>
+<ol class="module-walk__steps"><li><span aria-hidden="true">01</span><div><h3>Přijetí</h3><p>Po odpovědi zákazníka můžete hned načíst změny z&nbsp;GitHubu. Jakmile tým požadavek přijme, Intake založí interní úkol. Anvil může navrhnout, jak ho rozdělit.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h3>Vývoj</h3><p>Forge řeší nezávislé části souběžně a&nbsp;navazující části postupně. Výsledek se kontroluje i&nbsp;jako celek.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h3>Převzetí</h3><p>U&nbsp;propojeného prostředí naváže ověření v&nbsp;Temperu a&nbsp;nasazení přes Rivet. Povinné ruční kontroly čekají na záznam od člověka.</p></div></li></ol>
+</div>
+</section>
 <div class="story" id="pribeh" data-story="bellows,anvil,temper,rivet,harness">
 <div class="story__track" style="--chapters: 5">
 <div class="story__stage">
@@ -95,44 +158,68 @@ return switched;
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity"><svg class="story__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 16L41 25V39L17 48M17 24L41 29M17 32H41M17 40L41 35M41 29H49V35H41" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32H56" stroke="#1d1d1f" stroke-width="4" stroke-linecap="round"/></svg><h2 class="story__name" id="bellows-title">Bellows</h2></div>
-<p class="story__headline">Ověří, co má smysl postavit.</p>
+<p class="story__headline">Od tvrzení přímo ke zdroji.</p>
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Směry průzkumu</h3></li><li class="story__step"><h3 class="story__step-title">Ověřené zdroje</h3></li><li class="story__step"><h3 class="story__step-title">Výběr nápadu</h3></li></ol>
 <a class="link link--out story__more" href="https://cognera.cz/bellows">Více o&nbsp;modulu Bellows na <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-b.webp" alt="Výzkum v Bellows: průběh od přípravy po posouzení příležitostí a dva agenti, každý s vlastním tématem." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-c.webp" alt="Důkazy z internetu u nápadu v Bellows: u každé citace stav ověření, podpora tvrzení a úryvek ze zdroje." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-e.webp" alt="Rozhodnutí o nápadu v Bellows: přijato s důvodem, uložení rozhodnutí a export hotového zadání." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-b.webp" alt="Výzkum v Bellows: průběh od přípravy po posouzení příležitostí a dva agenti, každý s vlastním tématem." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Směry průzkumu" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-c.webp" alt="Důkazy z internetu u nápadu v Bellows: u každé citace stav ověření, podpora tvrzení a úryvek ze zdroje." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Ověřené zdroje" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/bellows-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/bellows-step-e.webp" alt="Rozhodnutí o nápadu v Bellows: přijato s důvodem, uložení rozhodnutí a export hotového zadání." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Výběr nápadu" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 <section class="story__chapter" id="anvil" aria-labelledby="anvil-title">
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity"><svg class="story__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(256 229)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="translate(0 56) rotate(45)" fill="#1c1917"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#44403c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="translate(0 -56) rotate(45)" fill="#a8a29e"/></g></svg><h2 class="story__name" id="anvil-title">Anvil</h2></div>
-<p class="story__headline">Nejdřív otázky. Potom kód.</p>
+<p class="story__headline">Vyjasní rozpory ještě před vývojem.</p>
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Otevřené otázky</h3></li><li class="story__step"><h3 class="story__step-title">Návrh změn</h3></li><li class="story__step"><h3 class="story__step-title">Zadání pro Forge</h3></li></ol>
 <a class="link link--out story__more" href="https://cognera.cz/anvil">Více o&nbsp;modulu Anvil na <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-c.webp" alt="Odpovědi na otázky Anvilu: k formátu exportu je vybraná doporučená odpověď CSV pro účetní, vedle ní možnost XLSX a vlastní odpověď." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-d-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-d.webp" alt="Navržené nové znění zadání v Anvilu s kritérii přijetí. Tlačítko Continue to write vede k potvrzení zápisu, Discard návrh zahodí." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-e.webp" alt="Zadání #57 po úpravě a novém rozboru v Anvilu: verdikt Clear, zadání je úplné a rozbor už nenašel nic nejasného." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-c.webp" alt="Odpovědi na otázky Anvilu: k formátu exportu je vybraná doporučená odpověď CSV pro účetní, vedle ní možnost XLSX a vlastní odpověď." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Otevřené otázky" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-d-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-d.webp" alt="Navržené nové znění zadání v Anvilu s kritérii přijetí. Tlačítko Continue to write vede k potvrzení zápisu, Discard návrh zahodí." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Návrh změn" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/anvil-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/anvil-step-e.webp" alt="Zadání #57 po úpravě a novém rozboru v Anvilu: verdikt Clear, zadání je úplné a rozbor už nenašel nic nejasného." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Zadání pro Forge" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 <section class="story__chapter" id="temper" aria-labelledby="temper-title">
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity"><svg class="story__logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><g transform="translate(226 286)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 -50)" fill="#155e75"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#0e7490"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 50)" fill="#22d3ee"/></g></svg><h2 class="story__name" id="temper-title">Temper</h2></div>
-<p class="story__headline">Co test viděl, uvidíte i&nbsp;vy.</p>
+<p class="story__headline">Uvidíte, kde test prošel a&nbsp;kde selhal.</p>
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Testovací scénář</h3></li><li class="story__step"><h3 class="story__step-title">Průběh testu</h3></li><li class="story__step"><h3 class="story__step-title">Porovnání snímků</h3></li></ol>
 <a class="link link--out story__more" href="https://cognera.cz/temper">Více o&nbsp;modulu Temper na <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-b.webp" alt="Kontrola nahraného testu v Temperu: devět kroků scénáře z nahrávky, heslo zůstává skryté, a tlačítko pro uložení scénáře." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-c.webp" alt="Kroky běhu v Temperu: u každého výsledek PASSED a u kontrolního kroku snímek obrazovky ukázkového obchodu." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-e.webp" alt="Vizuální snímky v Temperu: nový snímek banneru čeká na schválení, katalog a košík už člověk schválil." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-b.webp" alt="Kontrola nahraného testu v Temperu: devět kroků scénáře z nahrávky, heslo zůstává skryté, a tlačítko pro uložení scénáře." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Testovací scénář" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-c.webp" alt="Kroky běhu v Temperu: u každého výsledek PASSED a u kontrolního kroku snímek obrazovky ukázkového obchodu." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Průběh testu" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/temper-step-e-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/temper-step-e.webp" alt="Vizuální snímky v Temperu: nový snímek banneru čeká na schválení, katalog a košík už člověk schválil." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Porovnání snímků" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 <section class="story__chapter" id="rivet" aria-labelledby="rivet-title">
 <div class="container story__grid">
 <div class="story__copy">
 <div class="story__identity"><svg class="story__logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M17 23a15 15 0 0 1 30 0H17Z" fill="none" stroke="#d97706" stroke-width="4" stroke-linejoin="round"/><path d="M27 25v23m10-23v23M22 48h20M13 35h38" fill="none" stroke="#d97706" stroke-width="4" stroke-linecap="round"/><path d="M13 41h38" stroke="#1d1d1f" stroke-width="3" stroke-linecap="round"/></svg><h2 class="story__name" id="rivet-title">Rivet</h2></div>
-<p class="story__headline">Poběží přesně to, co jste schválili.</p>
+<p class="story__headline">Která verze skutečně běží?</p>
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Plán nasazení</h3></li><li class="story__step"><h3 class="story__step-title">Schválení verze</h3></li><li class="story__step"><h3 class="story__step-title">Kontrola po nasazení</h3></li></ol>
 <a class="link link--out story__more" href="https://cognera.cz/rivet">Více o&nbsp;modulu Rivet na <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-a-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-a.webp" alt="Plán vydání v Rivetu: prostředí, artefakt a jeho přesná verze, platnost plánu a záznam o schválení plánu i produkce." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-c.webp" alt="Schválení produkce v Rivetu: spuštění do produkčního prostředí povolí až druhé potvrzení s názvem prostředí." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-d-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-d.webp" alt="Průběh nasazení v Rivetu: zařazení do fronty, nasazení, ověření, kontrola Temperem a výsledek Ověřeno." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-a-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-a.webp" alt="Plán vydání v Rivetu: prostředí, artefakt a jeho přesná verze, platnost plánu a záznam o schválení plánu i produkce." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Plán nasazení" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-c.webp" alt="Formulář pro ruční schválení produkce v Rivetu. Před potvrzením je třeba zadat název cílového prostředí." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Schválení verze" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/rivet-step-d-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/rivet-step-d.webp" alt="Průběh nasazení v Rivetu: zařazení do fronty, nasazení, ověření, kontrola Temperem a výsledek Ověřeno." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Kontrola po nasazení" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 <section class="story__chapter" id="harness" aria-labelledby="harness-title">
@@ -143,11 +230,17 @@ return switched;
 <ol class="story__steps"><li class="story__step is-current"><h3 class="story__step-title">Popis úlohy</h3></li><li class="story__step"><h3 class="story__step-title">Doporučený agent</h3></li><li class="story__step"><h3 class="story__step-title">Kontrola výsledku</h3></li></ol>
 <p class="story__practice">
 <span class="story__tools"><svg class="mark" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><rect x="4" y="4" width="504" height="504" rx="112" fill="#ffffff" stroke="rgba(0,0,0,0.1)" stroke-width="8"/><g transform="translate(286 226)"><rect x="-120" y="-120" width="240" height="240" rx="30" transform="rotate(45) translate(0 50)" fill="#9a3412"/><rect x="-100" y="-100" width="200" height="200" rx="25" transform="rotate(45)" fill="#ea580c"/><rect x="-78" y="-78" width="156" height="156" rx="20" transform="rotate(45) translate(0 -50)" fill="#f59e0b"/></g></svg><img src="/assets/media/t3-code.svg" alt="" aria-hidden="true" width="32" height="32"></span>
-<span><strong>T3&nbsp;Code ve Forge</strong> Kód porovnáváme se zadáním.</span>
+<span><strong>Jeden z&nbsp;příkladů</strong> V&nbsp;T3&nbsp;Code ověřujeme výsledky Forge.</span>
 </p>
 <a class="link link--out story__more" href="https://cognera.cz/harness">Více o&nbsp;Harnessu na <span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a>
 </div>
-<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-a-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-a.webp" alt="Plán směrování v Harnessu: úlohy z Bellows, Forge a Temperu popsané stejnými poli, složitostí, požadovanou kvalitou a důvodem." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-b.webp" alt="Doporučení Harnessu pro běh testu v Temperu: doporučeno, s důvody, proč úloze stačí standardní kvalita." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-c.webp" alt="Další pokus v Harnessu: výsledek prvního pokusu neprošel ověřením (verifier_failed), proto druhý pokus požaduje vyšší kvalitu." width="1920" height="1200" loading="lazy" decoding="async"></picture></figure></div>
+<div class="story__screens"><figure class="screen story__screen is-current"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-a-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-a.webp" alt="Plán směrování v Harnessu: úlohy z Bellows, Forge a Temperu popsané stejnými poli, složitostí, požadovanou kvalitou a důvodem." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Popis úlohy" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-b-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-b.webp" alt="Cognera Harness doporučuje, jak spustit scénář v Temperu. Uvádí složitost, riziko a důvody výběru." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Doporučený agent" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure><figure class="screen story__screen"><picture><source media="(max-width: 767px)" srcset="/assets/media/screens/harness-step-c-mobile.webp" width="1080" height="1350" type="image/webp"><img src="/assets/media/screens/harness-step-c.webp" alt="Další pokus v Harnessu: výsledek prvního pokusu neprošel ověřením (verifier_failed), proto druhý pokus požaduje vyšší kvalitu." width="1920" height="1200" loading="lazy" decoding="async"></picture><button type="button" class="screen__zoom" aria-haspopup="dialog" aria-label="Zvětšit snímek · Kontrola výsledku" hidden>
+<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6M10 7v6"/></svg>
+</button></figure></div>
 </div>
 </section>
 </div>
@@ -160,12 +253,31 @@ if (win.matchMedia("(prefers-reduced-motion: reduce)").matches || (nav.connectio
 story.classList.add("is-motion");
 return true;
 })(window,document.currentScript.previousElementSibling)</script>
+<section class="section module-walk" id="marketing" aria-labelledby="marketing-title">
+<div class="container module-walk__grid">
+<div class="module-walk__copy">
+<h2 class="module-walk__name" id="marketing-title"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="#1d1d1f" d="M16 36l4 15h8l-4-15M49 27h7m-8-8 5-4m-5 20 5 4"/><path stroke="#d97706" d="M9 24h14l18-11v30L23 34H9zM23 24v10"/></g></svg>Marketing</h2>
+<p class="module-walk__title">Co přinesla nová funkce zákazníkům?</p>
+<p>Když funkci představujete veřejně, připravíte kampaň ze schválených podkladů. Veřejné příspěvky můžete porovnat podle tématu nebo značky a&nbsp;stanovit si měřitelný cíl.</p>
+<a class="link link--more" href="/harness/">Jak pracují agenti <span class="link__end">v&nbsp;modulech<svg class="icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span></a>
+</div>
+<ol class="module-walk__steps"><li><span aria-hidden="true">01</span><div><h3>Plán</h3><p>Vyberete publikum a&nbsp;cíl. V&nbsp;kalkulátoru odhadnete, kolik bude stát příprava obrázků a&nbsp;videí.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h3>Publikace</h3><p>Pro připojený účet na LinkedIn schválíte přesné znění, obrázek a&nbsp;termín. Úprava příspěvku vyžaduje nové schválení.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h3>Měření</h3><p>Po připojení Search Console a&nbsp;GA4 vidíte, jak lidé web hledají a&nbsp;jaké akce po příchodu z&nbsp;kampaně provedli.</p></div></li></ol>
+</div>
+</section>
+<section class="section section--surface" id="projekty" aria-labelledby="projekty-title">
+<div class="container">
+<header class="section__head reveal"><p class="eyebrow">Sdílení projektů</p><h2 class="section__title" id="projekty-title">Co se mezi moduly sdílí?</h2><p class="section__lead">U&nbsp;každého projektu si vyberete, které moduly ho mají znát. Můžete propojit i&nbsp;rozpracovaný projekt a&nbsp;zachovat jeho dosavadní historii.</p></header>
+<ul class="features" data-count="3"><li class="feature reveal"><h3 class="feature__title">Nejdřív porovnáte záznamy</h3><p class="feature__body">Forge ukáže, kde už projekt existuje a&nbsp;v&nbsp;čem se jednotlivé záznamy liší. Pokud najde víc možných shod, zvolíte tu správnou.</p></li><li class="feature reveal"><h3 class="feature__title">Propojíte jen vybrané projekty</h3><p class="feature__body">Anvil, Bellows, Temper a&nbsp;Rivet si ponechají vlastní nastavení a&nbsp;historii. Samostatný projekt, třeba test webu v&nbsp;Temperu, může zůstat jen v&nbsp;daném modulu.</p></li><li class="feature reveal"><h3 class="feature__title">Znovu použijete stejný repozitář</h3><p class="feature__body">Bellows a&nbsp;Rivet mohou pracovat přímo s&nbsp;kopií repozitáře registrovanou ve Forge. Propojením s&nbsp;Rivetem ještě žádné nasazení nespouštíte.</p></li></ul>
+</div>
+</section>
 <section class="section cta" id="ukazka" aria-labelledby="ukazka-title">
 <div class="container">
 <div class="cta__card reveal">
-<h2 class="cta__title" id="ukazka-title">Celá továrna mluví jedním jazykem.</h2>
-<p class="cta__lead">Ukázku domluvíte přes formulář na cognera.cz.</p>
-<a class="button button--primary button--lg" href="https://cognera.cz/#contact-form"><span>Domluvit ukázku</span><svg class="icon button__icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a>
+<h2 class="cta__title" id="ukazka-title">Kde chcete začít?</h2>
+<p class="cta__lead">Na ukázku si můžete přinést konkrétní požadavek nebo scénář, který dnes testujete ručně.</p>
+<a class="button button--primary button--lg" href="https://cognera.cz/#contact-form"><span>Domluvit ukázku</span><svg class="icon button__icon" viewBox="0 0 256 256" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></a>
 </div>
 </div>
 </section>
@@ -177,26 +289,25 @@ return true;
 <p class="site-footer__statement">Forge je AI továrna na software od Cognery.</p>
 </div>
 <nav class="site-footer__nav" aria-label="Patička">
-<div class="site-footer__col"><h2 class="site-footer__heading">Web</h2><ul><li><a class="site-footer__link" href="/">Továrna</a></li><li><a class="site-footer__link" href="/forge/">Forge</a></li><li><a class="site-footer__link" href="/moduly/">Moduly</a></li></ul></div>
-<div class="site-footer__col"><h2 class="site-footer__heading">Moduly</h2><ul><li><a class="site-footer__link" href="/moduly/#bellows">Bellows</a></li><li><a class="site-footer__link" href="/moduly/#anvil">Anvil</a></li><li><a class="site-footer__link" href="/moduly/#temper">Temper</a></li><li><a class="site-footer__link" href="/moduly/#rivet">Rivet</a></li><li><a class="site-footer__link" href="/moduly/#harness">Cognera Harness</a></li></ul></div>
+<div class="site-footer__col"><h2 class="site-footer__heading">Web</h2><ul><li><a class="site-footer__link" href="/">Přehled</a></li><li><a class="site-footer__link" href="/forge/">Forge</a></li><li><a class="site-footer__link" href="/moduly/">Moduly</a></li><li><a class="site-footer__link" href="/harness/">Harness</a></li><li><a class="site-footer__link" href="/video/">Video</a></li><li><a class="site-footer__link" href="/provozovatel/">O&nbsp;webu</a></li></ul></div>
+<div class="site-footer__col"><h2 class="site-footer__heading">Moduly</h2><ul><li><a class="site-footer__link" href="/moduly/#intake">Intake</a></li><li><a class="site-footer__link" href="/moduly/#bellows">Bellows</a></li><li><a class="site-footer__link" href="/moduly/#anvil">Anvil</a></li><li><a class="site-footer__link" href="/moduly/#temper">Temper</a></li><li><a class="site-footer__link" href="/moduly/#rivet">Rivet</a></li><li><a class="site-footer__link" href="/moduly/#marketing">Marketing</a></li></ul></div>
 <div class="site-footer__col"><h2 class="site-footer__heading">Cognera</h2><ul><li><a class="site-footer__link" href="https://cognera.cz/"><span class="link__end">cognera.cz<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li><li><a class="site-footer__link" href="https://cognera.cz/reference"><span class="link__end">Reference<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li><li><a class="site-footer__link" href="https://cognera.cz/ochrana-osobnich-udaju">Zásady ochrany osobních <span class="link__end">údajů<svg class="icon" viewBox="0 0 256 256" width="12" height="12" fill="currentColor" aria-hidden="true" focusable="false"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"/></svg></span></a></li></ul></div>
 </nav>
 <div class="site-footer__legal">
 <p class="site-footer__imprint">Cognera&nbsp;s.r.o., Panská 571, 391&nbsp;55 Chýnov, IČO&nbsp;23743514, DIČ&nbsp;CZ23743514. Společnost je zapsána v&nbsp;obchodním rejstříku vedeném Krajským soudem v&nbsp;Českých Budějovicích, oddíl C, vložka 35720.</p>
-<p class="site-footer__meta"><a class="site-footer__link" href="/provozovatel/">Provozovatel a&nbsp;soukromí</a><button type="button" class="site-footer__link" aria-controls="measurement-choice" aria-expanded="false" data-measurement-settings hidden>Nastavení měření</button><span>© 2026 Cognera&nbsp;s.r.o.</span></p>
+<p class="site-footer__meta"><a class="site-footer__link" href="/provozovatel/#soukromi">Podrobnosti o&nbsp;soukromí</a><button type="button" class="site-footer__link" aria-controls="measurement-choice" aria-expanded="false" data-measurement-settings hidden>Nastavení měření</button><span>© 2026 Cognera&nbsp;s.r.o.</span></p>
 </div>
 </div>
 </footer>
-<aside class="consent-panel" id="measurement-choice" aria-labelledby="measurement-title" data-project="zj7cr7zb5b" data-origin="https://aisoftwarefactory.cz" hidden>
-<details>
-<summary id="measurement-title">Cookies</summary>
-<p>Můžeme pomocí Microsoft Clarity sledovat kliknutí, posouvání stránek a&nbsp;přehrávat průběh návštěv? Měření používá cookies. <a href="/provozovatel/" class="link">Podrobnosti o&nbsp;soukromí</a></p>
-</details>
-<div class="consent-panel__actions">
-<button type="button" data-choice="denied">Odmítnout</button>
-<button type="button" data-choice="granted">Povolit měření</button>
+<dialog class="screen-view" aria-labelledby="viewer-label" aria-describedby="viewer-caption">
+<div class="screen-view__header">
+<span id="viewer-label">Ukázka z&nbsp;aplikace</span>
+<button type="button" data-zoom="Zvětšit" data-fit="Přizpůsobit">Zvětšit</button>
+<button type="button" data-close autofocus>Zavřít</button>
 </div>
-</aside>
+<div class="screen-view__viewport" role="region" aria-labelledby="viewer-label" tabindex="0" data-error="Snímek se nepodařilo načíst. Zkuste ho otevřít znovu."></div>
+<p id="viewer-caption"></p>
+</dialog>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8d0bb44dd8d546cb9e1def25873a4a2b"}'></script>
 <script>(function(){var HANDOVER=0.18;
 function pinnedProgress(sectionTop, sectionHeight, stageTop, stageHeight, from = 0) {
